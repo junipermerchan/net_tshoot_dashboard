@@ -238,6 +238,83 @@ class WebApp {
         });
     }
 
+    renderVendorGuiGuide(step) {
+        const container = document.getElementById('vendor-gui-guide-container');
+        if (!container) return;
+
+        const gui = step && step.gui_steps && step.gui_steps[this.activeVendor];
+        if (!gui) {
+            container.classList.add('hidden');
+            container.innerHTML = '';
+            this._activeGuiGuide = null;
+            return;
+        }
+
+        this._activeGuiGuide = gui;
+        container.classList.remove('hidden');
+
+        // Format menu paths into visual breadcrumb chips
+        const pathGroups = (gui.menu_path || '').split('|').map(p => p.trim()).filter(Boolean);
+        const pathsHtml = pathGroups.map(group => {
+            const crumbs = group.split('>').map(c => `<span class="gui-crumb">${this.escapeHtml(c.trim())}</span>`).join('<span class="gui-sep">›</span>');
+            return `<div class="gui-breadcrumb-row">${crumbs}</div>`;
+        }).join('');
+
+        // Format numbered checklist steps with dynamic variables substituted
+        const stepsHtml = (gui.steps || []).map((st, idx) => {
+            const applied = this.applyVariablesToText(st);
+            return `
+                <label class="gui-step-item">
+                    <input type="checkbox" class="gui-step-checkbox" onchange="this.closest('.gui-step-item').classList.toggle('checked', this.checked)">
+                    <span class="gui-step-num">${idx + 1}</span>
+                    <span class="gui-step-text">${this.replaceMarkdown(applied)}</span>
+                </label>
+            `;
+        }).join('');
+
+        const verifyText = this.applyVariablesToText(gui.verify || '');
+        const tipText = this.applyVariablesToText(gui.tip || '');
+
+        container.innerHTML = `
+            <div class="vendor-gui-header">
+                <div class="vendor-gui-title-wrap">
+                    <span class="vendor-gui-badge">🖥️ DASHBOARD WEBADMIN</span>
+                    <h4>${this.escapeHtml(gui.version || 'WebAdmin Paso a Paso')}</h4>
+                </div>
+                <button type="button" class="btn-gui-copy" onclick="app.copyGuiGuideToClipboard(this)">📋 Copiar paso a paso</button>
+            </div>
+            <div class="vendor-gui-paths">
+                <span class="gui-paths-label">Ruta en WebAdmin:</span>
+                ${pathsHtml}
+            </div>
+            <div class="vendor-gui-steps-list">
+                ${stepsHtml}
+            </div>
+            ${verifyText ? `<div class="vendor-gui-verify"><strong>✅ Qué verificar en el Dashboard:</strong> ${this.replaceMarkdown(verifyText)}</div>` : ''}
+            ${tipText ? `<div class="vendor-gui-tip"><strong>💡 Tip SFOS v22:</strong> ${this.replaceMarkdown(tipText)}</div>` : ''}
+        `;
+    }
+
+    copyGuiGuideToClipboard(btn) {
+        if (!this._activeGuiGuide) return;
+        const g = this._activeGuiGuide;
+        let text = `=== ${g.version || 'WebAdmin Dashboard'} ===\n`;
+        text += `Ruta: ${g.menu_path}\n\n`;
+        (g.steps || []).forEach((s, i) => {
+            text += `${i + 1}. ${this.applyVariablesToText(s).replace(/\*\*/g, '')}\n`;
+        });
+        if (g.verify) text += `\nVerificación: ${this.applyVariablesToText(g.verify)}\n`;
+        if (g.tip) text += `Tip: ${this.applyVariablesToText(g.tip)}\n`;
+
+        navigator.clipboard.writeText(text).then(() => {
+            if (btn) {
+                const orig = btn.innerText;
+                btn.innerText = '✓ Guía copiada';
+                setTimeout(() => { btn.innerText = orig; }, 1600);
+            }
+        });
+    }
+
     showView(viewName) {
         this.activeView = viewName;
         document.querySelectorAll('.content-view').forEach(view => {
@@ -986,6 +1063,9 @@ class WebApp {
             }).join('');
             terminalCodeEl.innerHTML = codeHtml;
         }
+
+        // Render Vendor WebAdmin / Dashboard GUI Step-by-Step Guide (e.g., Sophos SFOS v22)
+        this.renderVendorGuiGuide(step);
         
         // Expected outcome
         const appliedExpected = this.applyVariablesToText(this.getLocalizedText({expected: stepExpected}, 'expected') || 'N/A');

@@ -570,7 +570,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Control center  |  System > Health check",
+              "steps": [
+                "Abre **Monitor & analyze > Control center** para obtener una vista 360° de CPU, memoria, interfaces, túneles VPN, amenazas y usuarios activos.",
+                "Revisa **System > Health check** (SFOS v22) para detectar alertas de configuración, interfaces caídas o servicios degradados.",
+                "Verifica estado de puertos en **Configure > Network > Interfaces** y gateways en **Configure > Routing > Gateways**."
+              ],
+              "verify": "Control center y Health check sin alertas críticas, interfaces y gateways WAN en verde.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_transceiver_optics": {
           "title": "2. Diagnóstico Óptico & Verificación de Transceivers (Rx/Tx dBm)",
@@ -1009,7 +1022,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > System graphs",
+              "steps": [
+                "Ve a **Configure > Network > Interfaces** para confirmar velocidad negociada y estado Connected del puerto SFP/SFP+.",
+                "En **Monitor & analyze > Diagnostics > System graphs > Interface**, revisa errores de transmisión/recepción.",
+                "Para niveles exactos de potencia óptica Rx/Tx (dBm), ejecuta `ethtool -m PortX` desde Advanced Shell (CLI)."
+              ],
+              "verify": "Enlace SFP estable sin flaps ni errores de interfaz y potencia óptica dentro de rango.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_ont_gpon_mgmt": {
           "title": "3. Gestión & Aprovisionamiento ONT/ONU FTTH en OLT",
@@ -1455,7 +1481,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Control center  |  System > Health check  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Revisa salud general del firewall en **Monitor & analyze > Control center** y **System > Health check**.",
+                "Comprueba estado de puertos en **Configure > Network > Interfaces** y gateways en **Configure > Routing > Gateways**.",
+                "Ejecuta pruebas de alcance en **Monitor & analyze > Diagnostics > Tools** (Ping, Traceroute, Route lookup, Packet capture)."
+              ],
+              "verify": "Operación estable sin alertas críticas y trazabilidad completa en Control center.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_ce_provisioning": {
           "title": "4. Diagnóstico de Equipos Customer Edge (CE) & Demarcación L2/L3",
@@ -1928,7 +1967,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Protect > Rules and policies  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Valida la interfaz WAN/LAN del cliente en **Configure > Network > Interfaces** y su gateway en **Configure > Routing > Gateways**.",
+                "Verifica reglas de acceso y NAT en **Protect > Rules and policies > Firewall rules / NAT rules**.",
+                "Ejecuta **Ping**, **Traceroute** y **Route lookup** desde **Monitor & analyze > Diagnostics > Tools** para certificar la demarcación L3."
+              ],
+              "verify": "Conectividad extremo a extremo certificada desde Tools y tráfico contabilizado en Live connections.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_handover_checklist": {
           "title": "5. Checklist de Entrega Final a Cliente (Service Handover Checklist)",
@@ -2367,7 +2419,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Control center  |  System > Health check  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Revisa salud general del firewall en **Monitor & analyze > Control center** y **System > Health check**.",
+                "Comprueba estado de puertos en **Configure > Network > Interfaces** y gateways en **Configure > Routing > Gateways**.",
+                "Ejecuta pruebas de alcance en **Monitor & analyze > Diagnostics > Tools** (Ping, Traceroute, Route lookup, Packet capture)."
+              ],
+              "verify": "Operación estable sin alertas críticas y trazabilidad completa en Control center.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -2751,7 +2816,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_health": {
           "title": "Salud general MPLS",
@@ -3058,7 +3135,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_ctrl_sig": {
           "title": "2. Protocolo de Señalización (LDP / RSVP / SR)",
@@ -3414,7 +3503,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_ctrl_down": {
           "title": "2.1 Vecinos de Señalización DOWN",
@@ -3791,7 +3892,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_ctrl_nolabel": {
           "title": "2.2 Vecinos UP pero Label Binding falla",
@@ -4137,7 +4250,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_policies": {
           "title": "2.3 Políticas/Filtros de Labels",
@@ -4502,7 +4627,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_igp_sync": {
           "title": "2.4 Sincronización IGP ↔ MPLS",
@@ -4883,7 +5020,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_data_fwd": {
           "title": "3. Plano de Datos MPLS (LFIB / MTU / Stack)",
@@ -5237,7 +5386,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_data_mtu": {
           "title": "3.1 Problemas de MTU en MPLS",
@@ -5565,7 +5726,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_data_blackhole": {
           "title": "3.2 Blackholing / Tráfico Droppeado con Labels",
@@ -5889,7 +6062,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_te_path": {
           "title": "3.3 RSVP-TE Path / Reservas",
@@ -6197,7 +6382,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Sophos Firewall actúa como CE/Edge frente a la red MPLS del operador: valida el enlace hacia el PE en **Configure > Network > Interfaces** y **Configure > Routing > Gateways**.",
+                "Comprueba los prefijos aprendidos del MPLS en **Configure > Routing > Information** (BGP/OSPF/Static) y valida el MTU con **Diagnostics > Tools > Ping**."
+              ],
+              "verify": "Conectividad CE↔PE activa, prefijos MPLS en la RIB y tráfico pasando sin fragmentación.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -6523,7 +6720,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_ce_pe": {
           "title": "2. CE-PE Routing",
@@ -6917,7 +7126,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_encap": {
           "title": "2.A Troubleshooting de Encapsulación L2 en CE-PE",
@@ -7209,7 +7430,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_ce_pe_down": {
           "title": "2.1 Vecindad CE-PE DOWN",
@@ -7567,7 +7800,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_redist": {
           "title": "2.2 Redistribución CE→PE en VRF",
@@ -7950,7 +8195,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_policies": {
           "title": "2.3 Políticas / Route-maps (RD/RT / SOO)",
@@ -8323,7 +8580,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_mpbgp": {
           "title": "3. MP-BGP VPNv4/v6 entre PEs",
@@ -8695,7 +8964,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_mpbgp_down": {
           "title": "3.1 Peers MP-BGP caídos o sin VPNv4",
@@ -9041,7 +9322,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_mpbgp_noroutes": {
           "title": "3.2 Peers UP pero sin intercambio de rutas VPN",
@@ -9337,7 +9630,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_vrf_fwd": {
           "title": "4. VRF Forwarding / Data Plane",
@@ -9687,7 +9992,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Como equipo CE/Edge de una L3VPN, verifica el peering BGP/OSPF hacia el PE en **Configure > Routing > BGP / OSPF**.",
+                "Valida las rutas de sedes remotas en **Configure > Routing > Information** y prueba conectividad con **Diagnostics > Tools > Ping / Traceroute**."
+              ],
+              "verify": "Rutas de todas las sedes L3VPN visibles en Routing > Information y tráfico bidireccional operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -16741,7 +17058,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y confirma el **Router ID** global y que las **Areas** y **Networks** coincidan con las subredes activas.",
+                "Ve a **System > Administration > Device access** y verifica que **Dynamic routing** esté marcado en la zona de la interfaz OSPF.",
+                "Consulta **Configure > Routing > Information** para confirmar si las rutas OSPF (`O` / `O IA` / `O E2`) aparecen en la tabla."
+              ],
+              "verify": "OSPF activo, Dynamic routing habilitado en la zona y rutas OSPF visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_neighbor": {
           "title": "2. Vecindades OSPF caídas",
@@ -17087,7 +17417,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  Monitor & analyze > Diagnostics > Packet capture",
+              "steps": [
+                "En **Configure > Routing > OSPF**, revisa las **Areas**, **Networks** y la configuración de **Interfaces** (timers Hello/Dead, prioridad, autenticación).",
+                "Verifica el **MTU** de la interfaz en **Configure > Network > Interfaces** (desajuste de MTU detiene OSPF en ExStart/Exchange).",
+                "Ejecuta **Monitor & analyze > Diagnostics > Packet capture** con filtro `proto 89` para confirmar intercambio bidireccional de paquetes OSPF Hello/DBD."
+              ],
+              "verify": "Paquetes proto 89 bidireccionales, MTU/Area/Timers idénticos y adyacencia en estado FULL.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_auth": {
           "title": "2.A Autenticación, MTU, Timers y Hello/Dead",
@@ -17380,7 +17723,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF (Interfaces)  |  Configure > Network > Interfaces",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y edita la interfaz OSPF para validar tipo de autenticación (None / Simple / MD5), clave, **Hello interval** y **Dead interval**.",
+                "Ve a **Configure > Network > Interfaces**, selecciona la interfaz y verifica que el **MTU** coincida exactamente con el router vecino."
+              ],
+              "verify": "Autenticación, timers Hello/Dead y MTU homologados; desaparecen los errores en Log viewer > Routing.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_database": {
           "title": "3. Base de datos OSPF y RIB",
@@ -17695,7 +18050,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y verifica que todas las redes a anunciar estén listadas en **Networks** y en el **Area ID** correcto.",
+                "Comprueba en **Configure > Routing > Information** si los prefijos OSPF están instalados en la RIB o desplazados por una ruta estática/SD-WAN de mayor precedencia."
+              ],
+              "verify": "Rutas OSPF presentes en Routing > Information y seleccionadas en Route lookup.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_area": {
           "title": "4. Problemas de Área (Stub / NSSA / Virtual-Link)",
@@ -17996,7 +18363,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Packet capture",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y revisa Router ID, Areas, Networks y parámetros de interfaz (timers/autenticación).",
+                "Confirma **Dynamic routing** habilitado en **System > Administration > Device access** y MTU coincidente en **Configure > Network > Interfaces**.",
+                "Verifica rutas en **Configure > Routing > Information** y tráfico `proto 89` en **Diagnostics > Packet capture**."
+              ],
+              "verify": "Adyacencia OSPF FULL y rutas OSPF visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_redist": {
           "title": "5. Redistribución en OSPF",
@@ -18282,7 +18662,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Packet capture",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y revisa Router ID, Areas, Networks y parámetros de interfaz (timers/autenticación).",
+                "Confirma **Dynamic routing** habilitado en **System > Administration > Device access** y MTU coincidente en **Configure > Network > Interfaces**.",
+                "Verifica rutas en **Configure > Routing > Information** y tráfico `proto 89` en **Diagnostics > Packet capture**."
+              ],
+              "verify": "Adyacencia OSPF FULL y rutas OSPF visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_spf": {
           "title": "6. SPF Tree, CPU alta y Database Overflow",
@@ -18569,7 +18962,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Packet capture",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y revisa Router ID, Areas, Networks y parámetros de interfaz (timers/autenticación).",
+                "Confirma **Dynamic routing** habilitado en **System > Administration > Device access** y MTU coincidente en **Configure > Network > Interfaces**.",
+                "Verifica rutas en **Configure > Routing > Information** y tráfico `proto 89` en **Diagnostics > Packet capture**."
+              ],
+              "verify": "Adyacencia OSPF FULL y rutas OSPF visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_bfd_gr": {
           "title": "7. BFD, GR/NSF y OSPF Flapping",
@@ -18857,7 +19263,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Packet capture",
+              "steps": [
+                "Ve a **Configure > Routing > OSPF** y revisa Router ID, Areas, Networks y parámetros de interfaz (timers/autenticación).",
+                "Confirma **Dynamic routing** habilitado en **System > Administration > Device access** y MTU coincidente en **Configure > Network > Interfaces**.",
+                "Verifica rutas en **Configure > Routing > Information** y tráfico `proto 89` en **Diagnostics > Packet capture**."
+              ],
+              "verify": "Adyacencia OSPF FULL y rutas OSPF visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -19190,7 +19609,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "SFOS v22 utiliza BGP/OSPF/RIP/Static en el WebAdmin (IS-IS no es nativo en GUI); valida conectividad hacia el dominio IS-IS en **Configure > Routing > Information** y **Diagnostics > Tools**."
+              ],
+              "verify": "Alcanzabilidad confirmada hacia el borde del dominio IS-IS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "isis_adj": {
           "title": "2. Adyacencias IS-IS",
@@ -19502,7 +19932,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "SFOS v22 utiliza BGP/OSPF/RIP/Static en el WebAdmin (IS-IS no es nativo en GUI); valida conectividad hacia el dominio IS-IS en **Configure > Routing > Information** y **Diagnostics > Tools**."
+              ],
+              "verify": "Alcanzabilidad confirmada hacia el borde del dominio IS-IS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "isis_database": {
           "title": "3. LSP Database y RIB",
@@ -19831,7 +20272,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "SFOS v22 utiliza BGP/OSPF/RIP/Static en el WebAdmin (IS-IS no es nativo en GUI); valida conectividad hacia el dominio IS-IS en **Configure > Routing > Information** y **Diagnostics > Tools**."
+              ],
+              "verify": "Alcanzabilidad confirmada hacia el borde del dominio IS-IS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "isis_metric": {
           "title": "4. Métricas Wide / Overload / Attached",
@@ -20137,7 +20589,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "SFOS v22 utiliza BGP/OSPF/RIP/Static en el WebAdmin (IS-IS no es nativo en GUI); valida conectividad hacia el dominio IS-IS en **Configure > Routing > Information** y **Diagnostics > Tools**."
+              ],
+              "verify": "Alcanzabilidad confirmada hacia el borde del dominio IS-IS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -20518,7 +20981,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Configure > Routing > Information  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "Ve a **Configure > Routing > BGP** y verifica que **Global configuration** tenga el **Router ID** y **Local AS** correctos.",
+                "En la tabla **Neighbors**, confirma la IP del vecino (`<peer-ip>`), su **Remote AS** y si la interfaz de peering está habilitada.",
+                "Ve a **Configure > Routing > Information** para confirmar si existen prefijos aprendidos por BGP en la tabla de rutas.",
+                "Abre **Monitor & analyze > Log viewer** y filtra por módulo **Routing** para ver notificaciones BGP (`BGP_UP` / `BGP_DOWN` / `Notification`)."
+              ],
+              "verify": "Proceso BGP habilitado con Local AS / Router ID correctos y vecinos listados sin errores de notificación en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_neighbor": {
           "title": "2. Peers BGP caídos",
@@ -20861,7 +21338,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP (Neighbors)  |  Monitor & analyze > Diagnostics > Packet capture",
+              "steps": [
+                "Ve a **Configure > Routing > BGP** y revisa en **Neighbors** el registro de `<peer-ip>` (Remote AS, contraseña MD5, eBGP multihop, timers Keepalive/Hold).",
+                "Ve a **System > Administration > Device access** y confirma que **Dynamic routing** esté habilitado en la **Zona** donde reside el vecino BGP (requisito crítico en SFOS).",
+                "Valida conectividad L3 hacia `<peer-ip>` en **Monitor & analyze > Diagnostics > Tools > Ping**.",
+                "Abre **Monitor & analyze > Diagnostics > Packet capture** con filtro `host <peer-ip> and port 179` para confirmar el handshake TCP 179 y mensajes BGP OPEN."
+              ],
+              "verify": "Dynamic routing habilitado en Device access, TCP 179 bidireccional en Packet capture y sesión en estado Established.",
+              "tip": "Error muy común en Sophos SFOS: olvidar marcar la casilla 'Dynamic routing' en System > Administration > Device access para la zona WAN/VPN/LAN del vecino."
+            }
+          }
         },
         "bgp_routes": {
           "title": "3. Peer UP pero sin intercambio de rutas",
@@ -21213,7 +21704,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP (Networks / Neighbors)  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > BGP** y revisa la sección **Networks** para confirmar que los prefijos locales estén declarados exactamente como existen en la RIB.",
+                "Verifica si hay **Prefix lists** o **Route maps** aplicados en entrada/salida del vecino.",
+                "Consulta **Configure > Routing > Information** y **Monitor & analyze > Diagnostics > Tools > Route lookup** para comprobar si el prefijo recibido tiene un Next-Hop alcanzable."
+              ],
+              "verify": "Prefijos anunciados en Networks y rutas BGP instaladas en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_path": {
           "title": "4. Path Selection / Bestpath",
@@ -21551,7 +22055,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Configure > Routing > Information  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "Ve a **Configure > Routing > BGP** y valida Router ID, Local AS, Neighbors y Networks.",
+                "Confirma en **System > Administration > Device access** que **Dynamic routing** esté habilitado en la zona del peering.",
+                "Verifica prefijos instalados en **Configure > Routing > Information** y eventos en **Monitor & analyze > Log viewer > Routing**."
+              ],
+              "verify": "Sesión BGP estable y prefijos presentes en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_rr": {
           "title": "5. Route Reflectors y Confederations",
@@ -21884,7 +22401,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Configure > Routing > Information  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "Ve a **Configure > Routing > BGP** y valida Router ID, Local AS, Neighbors y Networks.",
+                "Confirma en **System > Administration > Device access** que **Dynamic routing** esté habilitado en la zona del peering.",
+                "Verifica prefijos instalados en **Configure > Routing > Information** y eventos en **Monitor & analyze > Log viewer > Routing**."
+              ],
+              "verify": "Sesión BGP estable y prefijos presentes en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_policies": {
           "title": "6. Políticas / Communities / AS-Path filters",
@@ -22231,7 +22761,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "En **Configure > Routing > BGP**, revisa la configuración de **Networks** y filtros/políticas aplicadas al vecino.",
+                "Para políticas avanzadas (Route-Maps, AS-Path prepending, Communities, Local-Preference), aplica en **CLI Console > Option 3 (Route Configuration) > bgp** y valida el efecto en **Configure > Routing > Information**."
+              ],
+              "verify": "Atributos BGP aplicados y mejor ruta seleccionada reflejada en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -25776,7 +26318,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Gateways  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "En SFOS v22 valida detección rápida de fallas en **Configure > Routing > Gateways** (intervalos de health-check) y en **BGP/OSPF** (timers Keepalive/Hold y Hello/Dead).",
+                "Revisa eventos de caída/recuperación en **Monitor & analyze > Log viewer > Routing / System**."
+              ],
+              "verify": "Detección rápida de fallas de enlace y failover validados en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bfd_down": {
           "title": "2. Sesión BFD caída",
@@ -26095,7 +26649,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Gateways  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "En SFOS v22 valida detección rápida de fallas en **Configure > Routing > Gateways** (intervalos de health-check) y en **BGP/OSPF** (timers Keepalive/Hold y Hello/Dead).",
+                "Revisa eventos de caída/recuperación en **Monitor & analyze > Log viewer > Routing / System**."
+              ],
+              "verify": "Detección rápida de fallas de enlace y failover validados en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bfd_flap": {
           "title": "3. BFD Flapping",
@@ -26407,7 +26973,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Gateways  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "En SFOS v22 valida detección rápida de fallas en **Configure > Routing > Gateways** (intervalos de health-check) y en **BGP/OSPF** (timers Keepalive/Hold y Hello/Dead).",
+                "Revisa eventos de caída/recuperación en **Monitor & analyze > Log viewer > Routing / System**."
+              ],
+              "verify": "Detección rápida de fallas de enlace y failover validados en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bfd_client": {
           "title": "4. Protocolo cliente no reacciona a BFD",
@@ -26724,7 +27302,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Gateways  |  Monitor & analyze > Log viewer (Routing)",
+              "steps": [
+                "En SFOS v22 valida detección rápida de fallas en **Configure > Routing > Gateways** (intervalos de health-check) y en **BGP/OSPF** (timers Keepalive/Hold y Hello/Dead).",
+                "Revisa eventos de caída/recuperación en **Monitor & analyze > Log viewer > Routing / System**."
+              ],
+              "verify": "Detección rápida de fallas de enlace y failover validados en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -30057,7 +30647,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP  |  Monitor & analyze > Log viewer (DHCP)",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y confirma que el servidor DHCP para la interfaz/VLAN esté **Enabled**.",
+                "Haz clic en **Leases** (arriba a la derecha) para ver las direcciones IP asignadas, MACs y tiempo de expiración.",
+                "Abre **Monitor & analyze > Log viewer** y filtra por módulo **DHCP** para observar mensajes `DISCOVER / OFFER / REQUEST / ACK`."
+              ],
+              "verify": "Servidor DHCP activo, leases emitidos y secuencia DORA completa en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_noffer": {
           "title": "2. Cliente no recibe OFFER",
@@ -30335,7 +30938,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP  |  System > Administration > Device access  |  Diagnostics > Packet capture",
+              "steps": [
+                "En **Configure > Network > DHCP**, confirma que la interfaz correcta esté asociada al servidor DHCP y el rango de IPs sea válido.",
+                "En **System > Administration > Device access**, confirma que el servicio **DHCP** no esté bloqueado en la zona LAN/VLAN.",
+                "Ejecuta **Monitor & analyze > Diagnostics > Packet capture** con filtro `port 67 or port 68` para verificar si el DHCP DISCOVER llega al firewall."
+              ],
+              "verify": "Paquetes UDP 67/68 recibidos y respuesta DHCP OFFER enviada hacia el cliente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_relay": {
           "title": "3. DHCP Relay",
@@ -30617,7 +31233,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP > Relay",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y desplázate hasta la sección **Relay**.",
+                "Haz clic en **Add**, selecciona la interfaz/VLAN donde están los clientes e ingresa la IP del **DHCP Server** central.",
+                "Asegúrate de que exista ruta y regla Firewall permitiendo UDP 67/68 hacia el servidor DHCP."
+              ],
+              "verify": "Relay DHCP configurado en la interfaz cliente y solicitudes reenviadas correctamente al servidor central.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_opt82": {
           "title": "4. Option 82 / Circuit-ID",
@@ -30884,7 +31513,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP  |  Monitor & analyze > Log viewer (DHCP)",
+              "steps": [
+                "Revisa el estado del servidor o relay en **Configure > Network > DHCP** y consulta **Leases** activos.",
+                "Valida eventos DORA en **Monitor & analyze > Log viewer > DHCP** o captura `port 67 or port 68` en **Diagnostics > Packet capture**."
+              ],
+              "verify": "Clientes recibiendo dirección IP, máscara, gateway y DNS correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_pool": {
           "title": "5. DHCP Pool Agotado",
@@ -31142,7 +31783,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP > Leases",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y haz clic en **Leases** para revisar cuántas IPs del rango están ocupadas.",
+                "Edita el servidor DHCP para ampliar el **Dynamic IP lease range**, reducir el **Default lease time** o eliminar leases obsoletos."
+              ],
+              "verify": "Rango DHCP con direcciones libres disponibles y nuevos clientes obteniendo IP inmediatamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -35066,7 +35719,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde de Interconexión",
           "network_domain_en": "Access & Interconnection Border",
           "methodology": "Aislar por Dominio (Tablas de traducción, agotamiento de puertos y ruteo asimétrico)",
-          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)"
+          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > NAT rules  |  Monitor & analyze > Current activities > Live connections",
+              "steps": [
+                "Ve a **Protect > Rules and policies > NAT rules** y revisa el orden de evaluación (de arriba hacia abajo) y los contadores de tráfico (**Usage / Hits**) de cada regla.",
+                "Verifica que la regla NAT tenga la **Original source**, **Original destination**, **Translated source (SNAT/MASQ)** o **Translated destination (DNAT)** correctos.",
+                "Ve a **Monitor & analyze > Current activities > Live connections**, filtra por `<ip-privada>` y confirma el **NAT Rule ID** aplicado a la sesión.",
+                "Revisa **Monitor & analyze > Log viewer** (módulo **Firewall / NAT**) para ver la IP traducida real."
+              ],
+              "verify": "Hits incrementando en la regla NAT correcta y traducción confirmada en Live connections.",
+              "tip": "Recuerda que en SFOS v18–v22 las reglas NAT están desacopladas de las Firewall rules: se requiere tanto la regla Firewall (permitir tráfico) como la regla NAT."
+            }
+          }
         },
         "nat_tshoot_exhaustion": {
           "title": "2. Diagnóstico de agotamiento de puertos (Port Exhaustion / PAT Limits)",
@@ -35383,7 +36050,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde de Interconexión",
           "network_domain_en": "Access & Interconnection Border",
           "methodology": "Aislar por Dominio (Tablas de traducción, agotamiento de puertos y ruteo asimétrico)",
-          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)"
+          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > NAT rules  |  Monitor & analyze > Diagnostics > System graphs",
+              "steps": [
+                "En **Monitor & analyze > Current activities > Live connections**, ordena o filtra por IP origen para detectar hosts consumiendo exceso de conexiones simultáneas.",
+                "Ve a **Protect > Rules and policies > NAT rules** y verifica si el pool SNAT usa una sola IP (`MASQ`) o un rango de IPs públicas (**Translated source**).",
+                "Revisa **Monitor & analyze > Diagnostics > System graphs > Connections** para evaluar picos de sesiones y consumo de memoria/CPU."
+              ],
+              "verify": "Identificación de top-talkers y verificación de capacidad de pool SNAT/sesiones.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "nat_tshoot_debug": {
           "title": "3. Depuración y captura de flujos en tiempo real (Flow Trace / Packet Capture)",
@@ -35740,7 +36420,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde de Interconexión",
           "network_domain_en": "Access & Interconnection Border",
           "methodology": "Aislar por Dominio (Tablas de traducción, agotamiento de puertos y ruteo asimétrico)",
-          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)"
+          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Diagnostics > Packet capture  |  Monitor & analyze > Diagnostics > Policy tester",
+              "steps": [
+                "Abre **Monitor & analyze > Diagnostics > Packet capture**, configura el filtro `host <ip-privada>` y activa **Capture**.",
+                "Verifica si el paquete entra por la interfaz LAN y sale traducido por la interfaz WAN (o si aparece **Violation / Dropped**).",
+                "Usa **Monitor & analyze > Diagnostics > Policy tester** para validar qué Firewall Rule y NAT Rule coinciden con el flujo."
+              ],
+              "verify": "Traza de paquete confirmando traducción SNAT/DNAT en interfaz de salida sin drops.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -36104,7 +36797,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > Static routing** y revisa las rutas IPv4/IPv6 configuradas (Destination IP/Netmask, Gateway, Interface, Distance).",
+                "Consulta **Configure > Routing > Information** y **Monitor & analyze > Diagnostics > Tools > Route lookup** para confirmar si la ruta está activa en la FIB."
+              ],
+              "verify": "Ruta estática presente y seleccionada por Route lookup.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "static_recursive": {
           "title": "2. Diagnóstico de Siguiente Salto e Inalcanzabilidad",
@@ -36327,7 +37032,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing  |  Configure > Routing > Information",
+              "steps": [
+                "Revisa las rutas estáticas y sus distancias en **Configure > Routing > Static routing**.",
+                "Confirma la ruta efectiva en **Configure > Routing > Information** y **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Ruta estática activa y next-hop alcanzable.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "static_floating": {
           "title": "3. Rutas Estáticas Flotantes y Distancia Administrativa",
@@ -36550,7 +37267,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing (Distance / Metric)",
+              "steps": [
+                "En **Configure > Routing > Static routing**, edita la ruta primaria (Distance menor, ej. `10`) y la ruta flotante de respaldo (Distance mayor, ej. `200`).",
+                "Verifica la precedencia global en CLI (`system route_precedence show`) si compite contra SD-WAN o VPN."
+              ],
+              "verify": "Ruta primaria instalada por defecto y ruta flotante asumiendo automáticamente al caer la interfaz primaria.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "static_ecmp": {
           "title": "4. Balanceo de Carga Estático (ECMP)",
@@ -36773,7 +37502,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing  |  Configure > Routing > Information",
+              "steps": [
+                "Revisa las rutas estáticas y sus distancias en **Configure > Routing > Static routing**.",
+                "Confirma la ruta efectiva en **Configure > Routing > Information** y **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Ruta estática activa y next-hop alcanzable.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -37091,7 +37832,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing > Add",
+              "steps": [
+                "Ve a **Configure > Routing > Static routing** y haz clic en **Add** (en IPv4 unicast route o IPv6 unicast route).",
+                "Ingresa **Destination IP / Netmask**, **Gateway** (next-hop), **Interface** de salida y **Distance** (ej. `10`).",
+                "Haz clic en **Save** y valida con **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Ruta estática creada y activa en Configure > Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "static_config_floating": {
           "title": "2. Configuración de Rutas Estáticas Flotantes",
@@ -37312,7 +38066,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing > Add",
+              "steps": [
+                "Ve a **Configure > Routing > Static routing** y haz clic en **Add**.",
+                "Ingresa red destino, máscara, gateway, interfaz y distancia administrativa; haz clic en **Save**.",
+                "Comprueba en **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Ruta instalada correctamente en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "static_config_ecmp": {
           "title": "3. Configuración de Balanceo de Carga Multipath (ECMP)",
@@ -37547,7 +38314,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing > Add",
+              "steps": [
+                "Ve a **Configure > Routing > Static routing** y haz clic en **Add**.",
+                "Ingresa red destino, máscara, gateway, interfaz y distancia administrativa; haz clic en **Save**.",
+                "Comprueba en **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Ruta instalada correctamente en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "static_config_bfd": {
           "title": "4. Configuración de Trackeo SLA / BFD para Rutas Estáticas",
@@ -37794,7 +38574,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de Next-Hops y trackeo BFD/SLA)",
-          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)"
+          "methodology_en": "Baseline Comparison (Next-Hop verification and BFD/SLA tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing > Add",
+              "steps": [
+                "Ve a **Configure > Routing > Static routing** y haz clic en **Add**.",
+                "Ingresa red destino, máscara, gateway, interfaz y distancia administrativa; haz clic en **Save**.",
+                "Comprueba en **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Ruta instalada correctamente en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -38049,7 +38842,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > RIP** y verifica las redes anunciadas, versión (RIPv2) y autenticación.",
+                "Confirma **Dynamic routing** en **System > Administration > Device access** y revisa rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Rutas RIPv2 presentes en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "rip_neighbor": {
           "title": "2. Diagnóstico de Vecinos y Autenticación RIP",
@@ -38274,7 +39079,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > RIP** y verifica las redes anunciadas, versión (RIPv2) y autenticación.",
+                "Confirma **Dynamic routing** en **System > Administration > Device access** y revisa rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Rutas RIPv2 presentes en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "rip_routes": {
           "title": "3. Diagnóstico de Prefijos y Métrica 16 (Poisoned)",
@@ -38507,7 +39324,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > RIP** y verifica las redes anunciadas, versión (RIPv2) y autenticación.",
+                "Confirma **Dynamic routing** en **System > Administration > Device access** y revisa rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Rutas RIPv2 presentes en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "rip_timers": {
           "title": "4. Sincronización y Ajuste de Timers",
@@ -38728,7 +39557,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  Configure > Routing > Information",
+              "steps": [
+                "Ve a **Configure > Routing > RIP** y verifica las redes anunciadas, versión (RIPv2) y autenticación.",
+                "Confirma **Dynamic routing** en **System > Administration > Device access** y revisa rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Rutas RIPv2 presentes en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -39285,7 +40126,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  System > Administration  |  System > Backup & firmware",
+              "steps": [
+                "Configura interfaces, VLANs y zonas en **Configure > Network > Interfaces**.",
+                "Ajusta NTP, SNMP, Syslog y acceso administrativo en **System > Administration** y **Configure > System services > Log settings**.",
+                "Configura políticas base en **Protect > Rules and policies** y genera respaldo inicial en **System > Backup & firmware**."
+              ],
+              "verify": "Equipo aprovisionado con monitoreo, NTP/SNMP/Syslog y respaldo activo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_config_security": {
           "title": "2. Hardening de Seguridad Básica & Gestión de Acceso (Estilo CCNA/CCNP)",
@@ -39794,7 +40648,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  System > Administration  |  System > Backup & firmware",
+              "steps": [
+                "Configura interfaces, VLANs y zonas en **Configure > Network > Interfaces**.",
+                "Ajusta NTP, SNMP, Syslog y acceso administrativo en **System > Administration** y **Configure > System services > Log settings**.",
+                "Configura políticas base en **Protect > Rules and policies** y genera respaldo inicial en **System > Backup & firmware**."
+              ],
+              "verify": "Equipo aprovisionado con monitoreo, NTP/SNMP/Syslog y respaldo activo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_config_monitoring": {
           "title": "3. Servicios de Monitoreo & Telemetría NOC (NTP, Syslog, SNMP)",
@@ -40317,7 +41184,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  System > Administration  |  System > Backup & firmware",
+              "steps": [
+                "Configura interfaces, VLANs y zonas en **Configure > Network > Interfaces**.",
+                "Ajusta NTP, SNMP, Syslog y acceso administrativo en **System > Administration** y **Configure > System services > Log settings**.",
+                "Configura políticas base en **Protect > Rules and policies** y genera respaldo inicial en **System > Backup & firmware**."
+              ],
+              "verify": "Equipo aprovisionado con monitoreo, NTP/SNMP/Syslog y respaldo activo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_config_ce_delivery": {
           "title": "4. Configuración Paso a Paso de Equipo CE (Customer Edge) para Cliente",
@@ -40872,7 +41752,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  System > Administration  |  System > Backup & firmware",
+              "steps": [
+                "Configura interfaces, VLANs y zonas en **Configure > Network > Interfaces**.",
+                "Ajusta NTP, SNMP, Syslog y acceso administrativo en **System > Administration** y **Configure > System services > Log settings**.",
+                "Configura políticas base en **Protect > Rules and policies** y genera respaldo inicial en **System > Backup & firmware**."
+              ],
+              "verify": "Equipo aprovisionado con monitoreo, NTP/SNMP/Syslog y respaldo activo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_config_ont_provisioning": {
           "title": "5. Aprovisionamiento Paso a Paso de ONT/ONU en OLT GPON",
@@ -41328,7 +42221,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  System > Administration  |  System > Backup & firmware",
+              "steps": [
+                "Configura interfaces, VLANs y zonas en **Configure > Network > Interfaces**.",
+                "Ajusta NTP, SNMP, Syslog y acceso administrativo en **System > Administration** y **Configure > System services > Log settings**.",
+                "Configura políticas base en **Protect > Rules and policies** y genera respaldo inicial en **System > Backup & firmware**."
+              ],
+              "verify": "Equipo aprovisionado con monitoreo, NTP/SNMP/Syslog y respaldo activo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "noc_config_commit": {
           "title": "6. Validación Final & Respaldo de Configuración de Entrega",
@@ -41757,7 +42663,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Borde de Red",
           "network_domain_en": "Core & Network Edge",
           "methodology": "Aislar por Dominio y Enfoque Bottom-Up",
-          "methodology_en": "Domain Isolation and Bottom-Up Approach"
+          "methodology_en": "Domain Isolation and Bottom-Up Approach",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  System > Administration  |  System > Backup & firmware",
+              "steps": [
+                "Configura interfaces, VLANs y zonas en **Configure > Network > Interfaces**.",
+                "Ajusta NTP, SNMP, Syslog y acceso administrativo en **System > Administration** y **Configure > System services > Log settings**.",
+                "Configura políticas base en **Protect > Rules and policies** y genera respaldo inicial en **System > Backup & firmware**."
+              ],
+              "verify": "Equipo aprovisionado con monitoreo, NTP/SNMP/Syslog y respaldo activo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -42159,7 +43078,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers  |  Monitor & analyze > Current activities > Live users",
+              "steps": [
+                "En **Configure > Authentication > Servers**, valida el puerto de **Accounting** (RADIUS UDP 1813) y el mapeo de grupos.",
+                "Verifica sesiones autenticadas activas en **Monitor & analyze > Current activities > Live users**."
+              ],
+              "verify": "Usuarios visibles en Live users con el grupo correcto y registros de accounting enviados.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "aaa_ts_auth": {
           "body": "**Objetivo:** Diagnosticar por qué un usuario no puede autenticarse.\n\n**Problemas comunes:**\n- Usuario no existe en servidor AAA.\n- Fallback a local no configurado: si el servidor cae, nadie puede ingresar.\n- Privilegio incorrecto: usuario autentica pero no tiene permisos.\n\n**Verificar:**\n- Method list: orden de métodos (tacacs+ local none).\n- Estado de fallback cuando AAA server no responde.\n- Logs de login success/failure.",
@@ -42601,7 +43532,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Log viewer (Authentication)  |  Configure > Authentication > Servers",
+              "steps": [
+                "Abre **Monitor & analyze > Log viewer**, selecciona el módulo **Authentication** y revisa el motivo exacto del rechazo (`Invalid credentials`, `Timeout`, `Shared secret mismatch`).",
+                "En **Configure > Authentication > Services**, verifica que exista **Local** como método de respaldo (fallback) para evitar pérdida de acceso administrativo."
+              ],
+              "verify": "Causa de rechazo identificada en Log viewer y fallback local operativo.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "aaa_ts_doc": {
           "body": "**Objetivo:** Registrar hallazgos y definir siguiente paso si el problema persiste.\n\n**Acciones:**\n- Recopilar capturas de TACACS+ y RADIUS.\n- Documentar method lists, keys y timeouts.\n- Verificar licencias de servidor AAA si aplica.",
@@ -43010,7 +43953,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers / Services  |  Monitor & analyze > Log viewer (Authentication)",
+              "steps": [
+                "Valida conectividad con **Test connection** en **Configure > Authentication > Servers**.",
+                "Confirma el orden de servidores en **Configure > Authentication > Services** y revisa rechazos en **Log viewer > Authentication**."
+              ],
+              "verify": "Autenticación externa exitosa y usuarios visibles en Live users.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "aaa_ts_start": {
           "body": "**Objetivo:** Confirmar que los servidores TACACS+/RADIUS son alcanzables y responden.\n\n**Problemas comunes:**\n- Servidor no alcanzable: firewall bloqueando puertos 49 (TACACS+) o 1812/1813 (RADIUS).\n- Key/secret mismatch: paquetes descartados por firma incorrecta.\n- Timeouts: servidor sobrecargado o ruta asimétrica.\n\n**Verificar:**\n- Ping y traceroute al servidor AAA.\n- Estado de la sesión TCP/UDP en el router.\n- Logs de authentication failure.",
@@ -43519,7 +44474,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers  |  Configure > Authentication > Services",
+              "steps": [
+                "Ve a **Configure > Authentication > Servers** y selecciona tu servidor **RADIUS**, **TACACS+** o **Active Directory**.",
+                "Haz clic en **Test connection** con un usuario de prueba para validar conectividad, puerto (1812/49/389/636) y Shared Secret.",
+                "Ve a **Configure > Authentication > Services** para confirmar que el servidor esté seleccionado en el orden de autenticación del servicio (Firewall, VPN, WebAdmin)."
+              ],
+              "verify": "Test connection exitoso (`Connection to server succeeded`) y servidor listado en Authentication > Services.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -44026,7 +44994,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers > Add  |  Configure > Authentication > Services",
+              "steps": [
+                "Ve a **Configure > Authentication > Servers > Add** y registra tu servidor RADIUS, TACACS+ o AD/LDAP.",
+                "Ejecuta **Test connection** para validar credenciales y puerto.",
+                "Activa el servidor en **Configure > Authentication > Services** para los módulos deseados (Firewall, VPN, Admin)."
+              ],
+              "verify": "Servidor AAA integrado y verificado con Test connection.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "aaa_config_commit": {
           "body": "Persistir.",
@@ -44440,7 +45421,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers > Add  |  Configure > Authentication > Services",
+              "steps": [
+                "Ve a **Configure > Authentication > Servers > Add** y registra tu servidor RADIUS, TACACS+ o AD/LDAP.",
+                "Ejecuta **Test connection** para validar credenciales y puerto.",
+                "Activa el servidor en **Configure > Authentication > Services** para los módulos deseados (Firewall, VPN, Admin)."
+              ],
+              "verify": "Servidor AAA integrado y verificado con Test connection.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "aaa_config_radius": {
           "body": "**Objetivo:** Configurar RADIUS para autenticación.\n\n**Puertos:** Auth 1812/UDP, Accounting 1813/UDP.\n**Attributes:** Service-Type=6 (Administrative).",
@@ -44924,7 +45918,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers > Add  |  Configure > Authentication > Services",
+              "steps": [
+                "Ve a **Configure > Authentication > Servers > Add** y registra tu servidor RADIUS, TACACS+ o AD/LDAP.",
+                "Ejecuta **Test connection** para validar credenciales y puerto.",
+                "Activa el servidor en **Configure > Authentication > Services** para los módulos deseados (Firewall, VPN, Admin)."
+              ],
+              "verify": "Servidor AAA integrado y verificado con Test connection.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "aaa_config_start": {
           "body": "**Objetivo:** Centralizar autenticación de administradores.\n\n**Componentes:**\n- Server group: uno o más servidores TACACS+.\n- Key: secreto compartido.\n- Method list: orden de métodos (tacacs+ local none).",
@@ -45463,7 +46470,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Gestión y Borde de Acceso",
           "network_domain_en": "Management & Access Edge",
           "methodology": "Enfoque Bottom-Up (Conectividad IP -> Servidor AAA -> Fallback Local)",
-          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)"
+          "methodology_en": "Bottom-Up Approach (IP Link -> AAA Server -> Local Fallback)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Authentication > Servers > Add  |  Configure > Authentication > Services",
+              "steps": [
+                "Ve a **Configure > Authentication > Servers > Add** y registra tu servidor RADIUS, TACACS+ o AD/LDAP.",
+                "Ejecuta **Test connection** para validar credenciales y puerto.",
+                "Activa el servidor en **Configure > Authentication > Services** para los módulos deseados (Firewall, VPN, Admin)."
+              ],
+              "verify": "Servidor AAA integrado y verificado con Test connection.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -45911,7 +46931,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Gateways  |  Configure > Routing > BGP / OSPF",
+              "steps": [
+                "Ajusta intervalos agresivos de monitoreo en **Configure > Routing > Gateways > Failover rules** (ej. cada 5 s, 3 reintentos).",
+                "En protocolos dinámicos, ajusta timers en **Configure > Routing > BGP / OSPF** o habilita BFD desde CLI (`vtysh`) si tu topología lo requiere."
+              ],
+              "verify": "Failover rápido configurado y probado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bfd_config_proto": {
           "body": "**Objetivo:** Acelerar convergencia de protocolos usando BFD como fast-detector.\n\nBFD detecta la falla y notifica al protocolo para que reconverja inmediatamente.",
@@ -46410,7 +47442,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Gateways  |  Configure > Routing > BGP / OSPF",
+              "steps": [
+                "Ajusta intervalos agresivos de monitoreo en **Configure > Routing > Gateways > Failover rules** (ej. cada 5 s, 3 reintentos).",
+                "En protocolos dinámicos, ajusta timers en **Configure > Routing > BGP / OSPF** o habilita BFD desde CLI (`vtysh`) si tu topología lo requiere."
+              ],
+              "verify": "Failover rápido configurado y probado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bfd_config_start": {
           "body": "**Objetivo:** Detectar fallas de enlace en sub-segundo con BFD.\n\nConfigurar intervalos deseado/mínimo de tx/rx y multiplicador de multiplicidad.",
@@ -46878,7 +47922,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Timers de detección rápidos vs falsos positivos)",
-          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)"
+          "methodology_en": "Baseline Comparison (Fast detection timers vs false positives)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Gateways  |  Configure > Routing > BGP / OSPF",
+              "steps": [
+                "Ajusta intervalos agresivos de monitoreo en **Configure > Routing > Gateways > Failover rules** (ej. cada 5 s, 3 reintentos).",
+                "En protocolos dinámicos, ajusta timers en **Configure > Routing > BGP / OSPF** o habilita BFD desde CLI (`vtysh`) si tu topología lo requiere."
+              ],
+              "verify": "Failover rápido configurado y probado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -47334,7 +48390,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_attrs": {
           "body": "**Objetivo:** Manipular atributos BGP para influir en el path selection.\n\n**Local Preference (LOCAL_PREF):**\n- Valor por defecto: 100.\n- A mayor valor, mayor preferencia (usado solo en iBGP).\n- Comúnmente usado para influir en salida de tráfico (preferir un upstream sobre otro).\n\n**Multi-Exit Discriminator (MED):**\n- Valor por defecto: 0 (o heredado de IGP metric).\n- A menor valor, mayor preferencia (usado entre ASes diferentes, siempre que `always-compare-med` esté habilitado).\n- Influencia tráfico entrante hacia el AS.\n\n**AS-Path:**\n- A menor longitud, mayor preferencia.\n- AS-Path prepending: insertar el propio AS múltiples veces para hacer un path menos atractivo.\n\n**Communities:**\n- Standard (4 bytes): usadas para marcar rutas y aplicar policies por grupo.\n- Extended (8 bytes): usadas en VPNs (RT, SOO).\n- Large (12 bytes): formato moderno para ASes de 4 bytes.\n\n**Next-Hop:**\n- `next-hop-self`: cambia el next-hop al local router (iBGP).\n- `next-hop-unchanged`: preserva el next-hop original (útil en eBGP para VPNs).",
@@ -47827,7 +48897,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_bfd": {
           "body": "**Objetivo:** Detectar fallas de peer BGP en sub-segundo con BFD.\n\nBFD detecta la caída del enlace/túnel y notifica a BGP para reconverger inmediatamente.\n\n**Parámetros típicos:**\n- Tx/Rx interval: 300ms\n- Multiplier: 3\n- Detection time: ~900ms",
@@ -48241,7 +49325,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_commit": {
           "body": "**Objetivo:** Persistir la configuración BGP y verificar estado tras reload.\n\nVerificar que todos los peers se restablecen con las mismas capabilities y atributos.",
@@ -48598,7 +49696,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_confed": {
           "body": "**Objetivo:** Dividir un AS grande en sub-ASes más pequeños para reducir la complejidad de iBGP full-mesh.\n\n**Conceptos clave:**\n- **Confederation AS:** El AS externo que otros ASes ven.\n- **Member AS:** Sub-ASes internos (privados, usualmente del rango 64512-65534).\n- **Confederation eBGP:** Peering entre member-ASes; mantiene next-hop y no modifica MED.\n- **Confederation iBGP:** Peering dentro de un member-AS; requiere full-mesh o RR.\n\n**Ventajas:**\n- Reduce número de sesiones iBGP.\n- Aísla cambios de routing dentro de un member-AS.\n- Simplifica policies por región.",
@@ -49051,7 +50163,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_gr_addpath": {
           "body": "**Graceful Restart (RFC 4724):**\n- Permite que un router reinicie su proceso BGP sin afectar el forwarding.\n- El peer mantiene las rutas durante el restart (stale routes).\n- Roles: Restarting (el que reinicia) o Receiving (el que mantiene rutas).\n\n**Add-Path (RFC 7911):**\n- Permite anunciar múltiples paths por el mismo prefijo.\n- Útil para load-balancing ECMP o fast reroute (FRR) en BGP.\n- Capabilities: `receive` o `send`.\n\n**Best practices:**\n- Activar Graceful Restart en todos los peers de una red MPLS.\n- Usar Add-Path receive en los PEs para ECMP hacia los RRs.",
@@ -49499,7 +50625,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_ibgp": {
           "body": "**Objetivo:** Configurar iBGP interno y, si aplica, designar Route Reflectors.\n\n**iBGP Full-Mesh:**\n- Requiere n*(n-1)/2 sesiones. No escala.\n- Requiere `next-hop-self` o MPLS para alcanzar next-hops.\n\n**Route Reflector (RFC 4456):**\n- Rompe la regla de split-horizon iBGP.\n- Un RR refleja rutas entre clientes y non-clients.\n- **Cluster:** Grupo de RRs que comparten clients. Evita loops con `cluster-id`.\n- **Orig-ID:** Atributo que previene que el originador reciba su propia ruta reflejada.\n\n**Best practices:**\n- Usar loopback como update-source.\n- Configurar `route-reflector-client` solo hacia los peers que son clients.\n- En redes grandes, usar múltiples clusters con diferentes cluster-ids.",
@@ -49999,7 +51139,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_policies": {
           "body": "**Objetivo:** Filtrar prefijos, modificar atributos y aplicar prefix-lists.\n\n**Operaciones comunes:**\n- Filtrar por prefix-length (evitar > /24 en Internet).\n- Aplicar communities para downstream control (no-export, no-advertise).\n- Rate-limiting: aplicar maximum-prefix para protección.\n- Conditional advertisement: anunciar solo si cierta ruta existe.",
@@ -50532,7 +51686,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_start": {
           "body": "**Objetivo:** Definir router-id, AS local y peer remoto.\n\n**Verificar antes:** Reachability L3 al neighbor.\n**Best practices:**\n- Usar `update-source` para peers loopback-to-loopback (iBGP).\n- Configurar `ebgp-multihop` si el eBGP peer no es directamente conectado.\n- Establecer `password` (MD5/SHA) para autenticación si es requerido.",
@@ -51026,7 +52194,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_hybrid": {
           "title_ipv6": "3.A Peering IPv6 sobre Sesión IPv4 (Híbrido)",
@@ -51375,7 +52557,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "bgp_config_linklocal": {
           "title_ipv6": "3.B Peering BGP usando Direcciones Link-Local",
@@ -51707,7 +52903,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Tránsito/Peering (Borde de Red)",
           "network_domain_en": "Core & Transit/Peering (Network Edge)",
           "methodology": "Aislar por Dominio (Políticas de Ruta y Atributos BGP)",
-          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)"
+          "methodology_en": "Domain Isolation (Route policies and BGP Attributes)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  System > Administration > Device access",
+              "steps": [
+                "Ve a **System > Administration > Device access** y habilita **Dynamic routing** en la zona de la interfaz de peering.",
+                "Ve a **Configure > Routing > BGP**, configura **Router ID** y **Local AS** en Global configuration y haz clic en **Apply**.",
+                "En **Neighbors > Add**, registra la IP del vecino y su **Remote AS**; en **Networks > Add**, agrega los prefijos a anunciar.",
+                "Valida las rutas aprendidas en **Configure > Routing > Information**."
+              ],
+              "verify": "Peering BGP configurado, guardado y prefijos intercambiados correctamente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -52057,7 +53267,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP > Add",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y haz clic en **Add**.",
+                "Selecciona la interfaz/VLAN, define **Dynamic IP lease range**, **Subnet mask**, **Gateway** y **DNS servers**.",
+                "Haz clic en **Save** y confirma concesiones en **Leases**."
+              ],
+              "verify": "Servidor DHCP habilitado y entregando leases en la subred configurada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_config_opts": {
           "body": "**Objetivo:** Insertar Option 82 (Agent Remote ID / Circuit ID) o habilitar boot filename para PXE.\n\nÚtil en redes de acceso para identificar el origen del cliente.",
@@ -52412,7 +53635,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP > Add",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y haz clic en **Add**.",
+                "Selecciona la interfaz/VLAN, define **Dynamic IP lease range**, **Subnet mask**, **Gateway** y **DNS servers**.",
+                "Haz clic en **Save** y confirma concesiones en **Leases**."
+              ],
+              "verify": "Servidor DHCP habilitado y entregando leases en la subred configurada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_config_relay": {
           "body": "**Objetivo:** Reenviar peticiones DHCP desde una subred sin servidor local hacia un servidor remoto.\n\nSe configura en la interfaz de entrada del cliente (SVI o física).",
@@ -52759,7 +53995,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP > Add",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y haz clic en **Add**.",
+                "Selecciona la interfaz/VLAN, define **Dynamic IP lease range**, **Subnet mask**, **Gateway** y **DNS servers**.",
+                "Haz clic en **Save** y confirma concesiones en **Leases**."
+              ],
+              "verify": "Servidor DHCP habilitado y entregando leases en la subred configurada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dhcp_config_start": {
           "body": "**Objetivo:** Asignar IPs dinámicas desde un pool local en el router.\n\nIncluya gateway, DNS, lease-time y exclusiones si aplica.",
@@ -53156,7 +54405,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso (Entrega de Direccionamiento)",
           "network_domain_en": "Access (IP Addressing Allocation)",
           "methodology": "Enfoque Bottom-Up (Conectividad física -> DHCP Relay -> DHCP Server Pool)",
-          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)"
+          "methodology_en": "Bottom-Up Approach (Physical Link -> DHCP Relay -> Server Pool)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > DHCP > Add",
+              "steps": [
+                "Ve a **Configure > Network > DHCP** y haz clic en **Add**.",
+                "Selecciona la interfaz/VLAN, define **Dynamic IP lease range**, **Subnet mask**, **Gateway** y **DNS servers**.",
+                "Haz clic en **Save** y confirma concesiones en **Leases**."
+              ],
+              "verify": "Servidor DHCP habilitado y entregando leases en la subred configurada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -53550,7 +54812,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections  |  Monitor & analyze > Current activities > IPsec connections",
+              "steps": [
+                "En SFOS v22, el diagnóstico de túneles VPN Hub-Spoke / Route-Based (XFRM) se realiza en **Configure > VPN > IPsec connections**.",
+                "Revisa estado de Fase 1 (IKE) y Fase 2 (IPsec) en **Monitor & analyze > Current activities > IPsec connections**.",
+                "Consulta eventos IKE/ESP en **Monitor & analyze > Log viewer > VPN** y valida la interfaz virtual `xfrm` en **Configure > Network > Interfaces**."
+              ],
+              "verify": "Túnel IPsec/XFRM en estado activo (verde) y tráfico cifrado fluyendo sin drops.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_ts_ipsec": {
           "body": "**Objetivo:** Diagnosticar fallas de cifrado IPSec o distribución de claves GDOI.\n\n**Problemas comunes:**\n- IPSec SA no establecida: IKEv2 failure, PSK mismatch, certificado expirado.\n- GDOI rekey failure: KS no alcanzable, GMs sin claves actualizadas.\n- NAT-T no negociado: puerto 4500 UDP bloqueado.\n\n**Verificar:**\n- Fase 1 (IKE) y Fase 2 (IPSec) establecidas.\n- SAs instaladas en dataplane.\n- GDOI rekey messages recibidos.",
@@ -53959,7 +55234,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections  |  Monitor & analyze > Current activities > IPsec connections",
+              "steps": [
+                "En SFOS v22, el diagnóstico de túneles VPN Hub-Spoke / Route-Based (XFRM) se realiza en **Configure > VPN > IPsec connections**.",
+                "Revisa estado de Fase 1 (IKE) y Fase 2 (IPsec) en **Monitor & analyze > Current activities > IPsec connections**.",
+                "Consulta eventos IKE/ESP en **Monitor & analyze > Log viewer > VPN** y valida la interfaz virtual `xfrm` en **Configure > Network > Interfaces**."
+              ],
+              "verify": "Túnel IPsec/XFRM en estado activo (verde) y tráfico cifrado fluyendo sin drops.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_ts_routing": {
           "body": "**Objetivo:** Confirmar que el protocolo de routing (EIGRP/OSPF/BGP) funciona sobre el túnel.\n\n**Problemas comunes:**\n- Neighbor no establecido: multicast/broadcast no permitido en mGRE.\n- Split-horizon: EIGRP no readvertise rutas por misma interfaz.\n- NHRP redirect/cache miss: tráfico hub-spoke subóptimo.\n\n**Verificar:**\n- Vecinos de routing en interfaz Tunnel.\n- Tabla de rutas con next-hop correcto.\n- NHRP shortcut switching.",
@@ -54382,7 +55670,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections  |  Monitor & analyze > Current activities > IPsec connections",
+              "steps": [
+                "En SFOS v22, el diagnóstico de túneles VPN Hub-Spoke / Route-Based (XFRM) se realiza en **Configure > VPN > IPsec connections**.",
+                "Revisa estado de Fase 1 (IKE) y Fase 2 (IPsec) en **Monitor & analyze > Current activities > IPsec connections**.",
+                "Consulta eventos IKE/ESP en **Monitor & analyze > Log viewer > VPN** y valida la interfaz virtual `xfrm` en **Configure > Network > Interfaces**."
+              ],
+              "verify": "Túnel IPsec/XFRM en estado activo (verde) y tráfico cifrado fluyendo sin drops.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_ts_start": {
           "body": "**Objetivo:** Confirmar que el túnel mGRE está UP y NHRP está registrando peers.\n\n**Problemas comunes:**\n- Túnel DOWN: interface source no alcanzable o NHRP mapping incomplete.\n- NHRP registration failed: NBMA address no responde.\n- MTU issues: mGRE + IPSec overhead supera 1500 bytes.\n\n**Verificar:**\n- Estado de interfaz Tunnel.\n- Registros NHRP (NHS, NHC).\n- Reachability NBMA (underlay IP).",
@@ -54828,7 +56129,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections  |  Monitor & analyze > Current activities > IPsec connections",
+              "steps": [
+                "En SFOS v22, el diagnóstico de túneles VPN Hub-Spoke / Route-Based (XFRM) se realiza en **Configure > VPN > IPsec connections**.",
+                "Revisa estado de Fase 1 (IKE) y Fase 2 (IPsec) en **Monitor & analyze > Current activities > IPsec connections**.",
+                "Consulta eventos IKE/ESP en **Monitor & analyze > Log viewer > VPN** y valida la interfaz virtual `xfrm` en **Configure > Network > Interfaces**."
+              ],
+              "verify": "Túnel IPsec/XFRM en estado activo (verde) y tráfico cifrado fluyendo sin drops.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -55202,7 +56516,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections > Add (Route-based VPN / XFRM)",
+              "steps": [
+                "Ve a **Configure > VPN > IPsec connections > Add** y selecciona **Connection type: Tunnel interface** (crea interfaz `xfrm` para enrutamiento dinámico).",
+                "Configura la interfaz `xfrm` con su IP de tránsito en **Configure > Network > Interfaces**.",
+                "Enruta los prefijos por el túnel usando **Configure > Routing > Static routing / BGP / OSPF** y permite el tráfico en **Firewall rules**."
+              ],
+              "verify": "Interfaz túnel XFRM activa y enrutamiento operativo sobre IPsec.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_config_getvpn": {
           "body": "**Objetivo:** Crear una VPN grupal.\n\n**Componentes:**\n- KS (Key Server): distribuye claves.\n- GM (Group Member): aplica políticas.\n- GDOI: protocolo para distribuir SA groups.",
@@ -55688,7 +57015,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections > Add (Route-based VPN / XFRM)",
+              "steps": [
+                "Ve a **Configure > VPN > IPsec connections > Add** y selecciona **Connection type: Tunnel interface** (crea interfaz `xfrm` para enrutamiento dinámico).",
+                "Configura la interfaz `xfrm` con su IP de tránsito en **Configure > Network > Interfaces**.",
+                "Enruta los prefijos por el túnel usando **Configure > Routing > Static routing / BGP / OSPF** y permite el tráfico en **Firewall rules**."
+              ],
+              "verify": "Interfaz túnel XFRM activa y enrutamiento operativo sobre IPsec.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_config_ipsec": {
           "body": "**Objetivo:** Proteger tunnels GRE con IPSec.\n\n**Consideraciones:**\n- IKEv2 recomendado.\n- PFS: añade seguridad pero consume CPU.\n- NAT-T (UDP 4500): requerido si hay NAT.",
@@ -56254,7 +57594,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections > Add (Route-based VPN / XFRM)",
+              "steps": [
+                "Ve a **Configure > VPN > IPsec connections > Add** y selecciona **Connection type: Tunnel interface** (crea interfaz `xfrm` para enrutamiento dinámico).",
+                "Configura la interfaz `xfrm` con su IP de tránsito en **Configure > Network > Interfaces**.",
+                "Enruta los prefijos por el túnel usando **Configure > Routing > Static routing / BGP / OSPF** y permite el tráfico en **Firewall rules**."
+              ],
+              "verify": "Interfaz túnel XFRM activa y enrutamiento operativo sobre IPsec.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_config_spoke": {
           "body": "**Objetivo:** Configurar un spoke DMVPN.",
@@ -56760,7 +58113,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections > Add (Route-based VPN / XFRM)",
+              "steps": [
+                "Ve a **Configure > VPN > IPsec connections > Add** y selecciona **Connection type: Tunnel interface** (crea interfaz `xfrm` para enrutamiento dinámico).",
+                "Configura la interfaz `xfrm` con su IP de tránsito en **Configure > Network > Interfaces**.",
+                "Enruta los prefijos por el túnel usando **Configure > Routing > Static routing / BGP / OSPF** y permite el tráfico en **Firewall rules**."
+              ],
+              "verify": "Interfaz túnel XFRM activa y enrutamiento operativo sobre IPsec.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "dmvpn_config_start": {
           "body": "**Objetivo:** Configurar el hub DMVPN.\n\n**mGRE:** multipoint GRE.\n**NHRP:** Next Hop Resolution Protocol.\n**Fases:** 1=spoke-to-hub, 2=spoke-to-spoke directo, 3=spoke-to-spoke con NHRP redirect.",
@@ -57299,7 +58665,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
-          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)"
+          "methodology_en": "Bottom-Up Approach (Underlay IP -> IPsec SAs -> NHRP mappings -> Overlay Routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections > Add (Route-based VPN / XFRM)",
+              "steps": [
+                "Ve a **Configure > VPN > IPsec connections > Add** y selecciona **Connection type: Tunnel interface** (crea interfaz `xfrm` para enrutamiento dinámico).",
+                "Configura la interfaz `xfrm` con su IP de tránsito en **Configure > Network > Interfaces**.",
+                "Enruta los prefijos por el túnel usando **Configure > Routing > Static routing / BGP / OSPF** y permite el tráfico en **Firewall rules**."
+              ],
+              "verify": "Interfaz túnel XFRM activa y enrutamiento operativo sobre IPsec.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -57665,7 +59044,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "EIGRP es protocolo Cisco (no nativo en SFOS v22); valida el intercambio de rutas en frontera desde **Configure > Routing > OSPF / BGP / Information**."
+              ],
+              "verify": "Rutas redistribuidas visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "eigrp_ts_sia": {
           "body": "**Objetivo:** Diagnosticar SIA y mejorar tiempos de convergencia.\n\n**Problemas comunes:**\n- SIA: router no recibe reply de successor dentro del tiempo activo.\n- Causas: enlace inestable, vecino congestionado, o timer SIA muy bajo.\n\n**Verificar:**\n- Logs de SIA.\n- Timers active-time y hello-interval.\n- Calidad de enlaces (packet loss, delay).",
@@ -58013,7 +59403,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "EIGRP es protocolo Cisco (no nativo en SFOS v22); valida el intercambio de rutas en frontera desde **Configure > Routing > OSPF / BGP / Information**."
+              ],
+              "verify": "Rutas redistribuidas visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "eigrp_ts_start": {
           "body": "**Objetivo:** Confirmar que los vecinos EIGRP están en estado estable.\n\n**Problemas comunes:**\n- AS number mismatch.\n- K-values mismatch.\n- Authentication key mismatch.\n- Hello/ Hold timers mismatch.\n- Passive interface.\n\n**Verificar:**\n- Interfaces en EIGRP process.\n- Configuración de AS y K-values.",
@@ -58404,7 +59805,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "EIGRP es protocolo Cisco (no nativo en SFOS v22); valida el intercambio de rutas en frontera desde **Configure > Routing > OSPF / BGP / Information**."
+              ],
+              "verify": "Rutas redistribuidas visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "eigrp_ts_topo": {
           "body": "**Objetivo:** Diagnosticar rutas faltantes o métricas inesperadas.\n\n**Problemas comunes:**\n- Ruta no en topology table: filtro de distribución o offset-list.\n- Métrica infinita: ancho de banda mal configurado en interfaz.\n- Router ID duplicado.\n\n**Verificar:**\n- EIGRP topology para prefijo problemático.\n- Factores de métrica (bandwidth, delay, load, reliability).\n- Distribución de rutas (distribute-list, route-map).",
@@ -58735,7 +60147,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "EIGRP es protocolo Cisco (no nativo en SFOS v22); valida el intercambio de rutas en frontera desde **Configure > Routing > OSPF / BGP / Information**."
+              ],
+              "verify": "Rutas redistribuidas visibles en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -59053,7 +60476,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP",
+              "steps": [
+                "En SFOS v22 usa **Configure > Routing > OSPF** o **BGP** para interoperar con routers Cisco que ejecutan EIGRP."
+              ],
+              "verify": "Interoperabilidad de enrutamiento configurada vía OSPF o BGP.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "eigrp_config_redist": {
           "body": "**Objetivo:** Redistribuir rutas de OSPF/BGP/estáticas hacia EIGRP con métrica adecuada.",
@@ -59352,7 +60786,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP",
+              "steps": [
+                "En SFOS v22 usa **Configure > Routing > OSPF** o **BGP** para interoperar con routers Cisco que ejecutan EIGRP."
+              ],
+              "verify": "Interoperabilidad de enrutamiento configurada vía OSPF o BGP.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "eigrp_config_start": {
           "body": "**Objetivo:** Habilitar EIGRP en interfaces y establecer vecinos.\n\n**Conceptos:**\n- AS number: debe coincidir en todos los routers del dominio EIGRP.\n- K-values: constantes para cálculo de métrica (ancho de banda, delay, load, reliability).\n- Hello/Hold timers: 5/15 segundos (default en Ethernet).\n- Passive-interface: no envía hellos pero anuncia la red.",
@@ -59701,7 +61146,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP",
+              "steps": [
+                "En SFOS v22 usa **Configure > Routing > OSPF** o **BGP** para interoperar con routers Cisco que ejecutan EIGRP."
+              ],
+              "verify": "Interoperabilidad de enrutamiento configurada vía OSPF o BGP.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "eigrp_config_stub": {
           "body": "**Objetivo:** Limitar queries y reducir tamaño de tabla de routing con stub y summary routes.",
@@ -60007,7 +61463,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Campus/WAN)",
           "network_domain_en": "Core & Aggregation (Campus/WAN)",
           "methodology": "Comparar con Línea Base (AS mismatch, K-values, y adyacencias)",
-          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)"
+          "methodology_en": "Baseline Comparison (AS mismatch, K-values, and adjacencies)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF / BGP",
+              "steps": [
+                "En SFOS v22 usa **Configure > Routing > OSPF** o **BGP** para interoperar con routers Cisco que ejecutan EIGRP."
+              ],
+              "verify": "Interoperabilidad de enrutamiento configurada vía OSPF o BGP.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -69902,7 +71369,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces (IPv6)  |  Configure > Network > Neighbors (ARP-NDP)  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Verifica la configuración IPv6 en **Configure > Network > Interfaces** (dirección global/prefix y Router Advertisement si aplica).",
+                "Revisa la caché NDP en **Configure > Network > Neighbors (ARP-NDP)** y rutas IPv6 en **Configure > Routing > Information**.",
+                "Ejecuta **Ping** / **Traceroute** IPv6 desde **Monitor & analyze > Diagnostics > Tools**."
+              ],
+              "verify": "Interfaz con direccionamiento IPv6 válido, vecinos NDP alcanzables y ruta IPv6 instalada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_ts_doc": {
           "body": "**Objetivo:** Registrar hallazgos y definir siguiente paso si el problema persiste.\n\n**Acciones:**\n- Recopilar captures ICMPv6 y DHCPv6.\n- Documentar asignación de prefijos y pools.\n- Verificar compatibilidad de firmware IPv6.",
@@ -70320,7 +71800,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces (IPv6)  |  Configure > Network > Neighbors (ARP-NDP)  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Verifica la configuración IPv6 en **Configure > Network > Interfaces** (dirección global/prefix y Router Advertisement si aplica).",
+                "Revisa la caché NDP en **Configure > Network > Neighbors (ARP-NDP)** y rutas IPv6 en **Configure > Routing > Information**.",
+                "Ejecuta **Ping** / **Traceroute** IPv6 desde **Monitor & analyze > Diagnostics > Tools**."
+              ],
+              "verify": "Interfaz con direccionamiento IPv6 válido, vecinos NDP alcanzables y ruta IPv6 instalada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_ts_routing": {
           "body": "**Objetivo:** Diagnosticar rutas IPv6 faltantes o incorrectas.\n\n**Problemas comunes:**\n- Ruta IPv6 no en RIB: mejor AD desde IPv4 o política de routing.\n- Next-hop no alcanzable en IPv6 pero sí en IPv4.\n- MP-BGP no negocia address-family IPv6.\n\n**Verificar:**\n- Tabla de rutas IPv6.\n- Protocolo de routing IPv6 activo (OSPFv3, ISIS, BGP).\n- Reachability de next-hop IPv6.",
@@ -70794,7 +72287,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces (IPv6)  |  Configure > Network > Neighbors (ARP-NDP)  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Verifica la configuración IPv6 en **Configure > Network > Interfaces** (dirección global/prefix y Router Advertisement si aplica).",
+                "Revisa la caché NDP en **Configure > Network > Neighbors (ARP-NDP)** y rutas IPv6 en **Configure > Routing > Information**.",
+                "Ejecuta **Ping** / **Traceroute** IPv6 desde **Monitor & analyze > Diagnostics > Tools**."
+              ],
+              "verify": "Interfaz con direccionamiento IPv6 válido, vecinos NDP alcanzables y ruta IPv6 instalada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_ts_start": {
           "body": "**Objetivo:** Confirmar que IPv6 está habilitado y hay conectividad de capa 2/3.\n\n**Problemas comunes:**\n- IPv6 no habilitado en interfaz.\n- Neighbor Discovery (ND) falla: RA no recibidos o NS/NA bloqueados.\n- Duplicate Address Detection (DAD) falla: dirección ya en uso.\n\n**Verificar:**\n- Dirección IPv6 en interfaz.\n- Vecinos IPv6 en ND cache.\n- Ping a gateway link-local y global.",
@@ -71284,7 +72790,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces (IPv6)  |  Configure > Network > Neighbors (ARP-NDP)  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Verifica la configuración IPv6 en **Configure > Network > Interfaces** (dirección global/prefix y Router Advertisement si aplica).",
+                "Revisa la caché NDP en **Configure > Network > Neighbors (ARP-NDP)** y rutas IPv6 en **Configure > Routing > Information**.",
+                "Ejecuta **Ping** / **Traceroute** IPv6 desde **Monitor & analyze > Diagnostics > Tools**."
+              ],
+              "verify": "Interfaz con direccionamiento IPv6 válido, vecinos NDP alcanzables y ruta IPv6 instalada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -71860,7 +73379,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Edita la interfaz en **Configure > Network > Interfaces**, habilita **IPv6 configuration** y asigna dirección/prefijo o DHCPv6/SLAAC.",
+                "Agrega rutas IPv6 en **Configure > Routing > Static routing (IPv6 unicast route)** o en **BGP/OSPFv3**.",
+                "Crea las reglas IPv6 en **Protect > Rules and policies > Firewall rules** (cambiando el filtro a IPv6)."
+              ],
+              "verify": "Direccionamiento, enrutamiento y reglas Firewall IPv6 activos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_config_commit": {
           "body": "Persistir.",
@@ -72293,7 +73825,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Edita la interfaz en **Configure > Network > Interfaces**, habilita **IPv6 configuration** y asigna dirección/prefijo o DHCPv6/SLAAC.",
+                "Agrega rutas IPv6 en **Configure > Routing > Static routing (IPv6 unicast route)** o en **BGP/OSPFv3**.",
+                "Crea las reglas IPv6 en **Protect > Rules and policies > Firewall rules** (cambiando el filtro a IPv6)."
+              ],
+              "verify": "Direccionamiento, enrutamiento y reglas Firewall IPv6 activos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_config_ospf3": {
           "body": "**OSPFv3:** multicast FF02::5 y FF02::6.\n**IS-IS:** AF IPv6 habilitado.",
@@ -72841,7 +74386,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Edita la interfaz en **Configure > Network > Interfaces**, habilita **IPv6 configuration** y asigna dirección/prefijo o DHCPv6/SLAAC.",
+                "Agrega rutas IPv6 en **Configure > Routing > Static routing (IPv6 unicast route)** o en **BGP/OSPFv3**.",
+                "Crea las reglas IPv6 en **Protect > Rules and policies > Firewall rules** (cambiando el filtro a IPv6)."
+              ],
+              "verify": "Direccionamiento, enrutamiento y reglas Firewall IPv6 activos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_config_start": {
           "body": "**Objetivo:** Asignar direcciones IPv6.\n\n**Tipos:**\n- Link-local: FE80::/10.\n- Global unicast: 2000::/3.\n- Unique local: FC00::/7.",
@@ -73386,7 +74944,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Edita la interfaz en **Configure > Network > Interfaces**, habilita **IPv6 configuration** y asigna dirección/prefijo o DHCPv6/SLAAC.",
+                "Agrega rutas IPv6 en **Configure > Routing > Static routing (IPv6 unicast route)** o en **BGP/OSPFv3**.",
+                "Crea las reglas IPv6 en **Protect > Rules and policies > Firewall rules** (cambiando el filtro a IPv6)."
+              ],
+              "verify": "Direccionamiento, enrutamiento y reglas Firewall IPv6 activos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ipv6_config_tunnels": {
           "body": "**6to4:** prefix 2002::/16 derivado de IPv4.\n**GRE:** encapsula IPv6 en GRE sobre IPv4.",
@@ -73844,7 +75415,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso, Agregación & Core",
           "network_domain_en": "Access, Aggregation & Core",
           "methodology": "Enfoque Bottom-Up (Enlace físico -> Link-local reachability -> Global Unicast)",
-          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)"
+          "methodology_en": "Bottom-Up Approach (Physical link -> Link-local reachability -> Global Unicast)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > Static routing (IPv6)",
+              "steps": [
+                "Edita la interfaz en **Configure > Network > Interfaces**, habilita **IPv6 configuration** y asigna dirección/prefijo o DHCPv6/SLAAC.",
+                "Agrega rutas IPv6 en **Configure > Routing > Static routing (IPv6 unicast route)** o en **BGP/OSPFv3**.",
+                "Crea las reglas IPv6 en **Protect > Rules and policies > Firewall rules** (cambiando el filtro a IPv6)."
+              ],
+              "verify": "Direccionamiento, enrutamiento y reglas Firewall IPv6 activos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -74202,7 +75786,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "SFOS v22 no implementa IS-IS nativo en WebAdmin; en frontera con routers IS-IS utiliza **Configure > Routing > BGP** o **OSPF** para el intercambio de rutas."
+              ],
+              "verify": "Enrutamiento en frontera configurado mediante BGP u OSPF.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "isis_config_start": {
           "body": "**Objetivo:** Activar IS-IS en interfaces y definir NET (NSAP).\n\nJuniper usa `protocols isis`. Cisco usa `router isis`. MikroTik usa `/routing isis`.",
@@ -74600,7 +76195,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "SFOS v22 no implementa IS-IS nativo en WebAdmin; en frontera con routers IS-IS utiliza **Configure > Routing > BGP** o **OSPF** para el intercambio de rutas."
+              ],
+              "verify": "Enrutamiento en frontera configurado mediante BGP u OSPF.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "isis_config_te": {
           "body": "**Objetivo:** Habilitar TE extensions en IS-IS para RSVP-TE / SR.\n\nPropagar bandwidth y affinity constraints en los LSPs.",
@@ -74957,7 +76563,18 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Comparar con Línea Base (Métricas, System-IDs y rellenado de IIH)",
-          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)"
+          "methodology_en": "Baseline Comparison (Metrics, System-IDs and IIH padding)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "SFOS v22 no implementa IS-IS nativo en WebAdmin; en frontera con routers IS-IS utiliza **Configure > Routing > BGP** o **OSPF** para el intercambio de rutas."
+              ],
+              "verify": "Enrutamiento en frontera configurado mediante BGP u OSPF.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -79395,7 +81012,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Protect > Rules and policies > Firewall rules",
+              "steps": [
+                "Configura la interfaz hacia el PE en **Configure > Network > Interfaces**.",
+                "Configura el peering eBGP o ruta estática hacia la VRF del PE en **Configure > Routing > BGP / Static routing** y crea reglas Firewall LAN ↔ VPN/MPLS."
+              ],
+              "verify": "Sede integrada a la L3VPN con intercambio de rutas verificado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_config_commit": {
           "body": "Guarde la configuración y valide end-to-end con ping entre CEs.",
@@ -79828,7 +81457,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Protect > Rules and policies > Firewall rules",
+              "steps": [
+                "Configura la interfaz hacia el PE en **Configure > Network > Interfaces**.",
+                "Configura el peering eBGP o ruta estática hacia la VRF del PE en **Configure > Routing > BGP / Static routing** y crea reglas Firewall LAN ↔ VPN/MPLS."
+              ],
+              "verify": "Sede integrada a la L3VPN con intercambio de rutas verificado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_config_mpbgp": {
           "body": "**Objetivo:** Habilitar el address-family VPNv4 en las sesiones iBGP entre PEs.\n\nAsegúrese de que el MPLS subyacente (LDP) esté operativo antes de este paso.",
@@ -80346,7 +81987,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Protect > Rules and policies > Firewall rules",
+              "steps": [
+                "Configura la interfaz hacia el PE en **Configure > Network > Interfaces**.",
+                "Configura el peering eBGP o ruta estática hacia la VRF del PE en **Configure > Routing > BGP / Static routing** y crea reglas Firewall LAN ↔ VPN/MPLS."
+              ],
+              "verify": "Sede integrada a la L3VPN con intercambio de rutas verificado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "l3vpn_config_start": {
           "body": "**Objetivo:** Definir la instancia de routing VRF con Route Distinguisher y Route Targets.\n\nEl RD hace únicas las rutas en MP-BGP. El RT controla import/export entre PEs.",
@@ -80814,7 +82467,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación (Borde PE-CE)",
           "network_domain_en": "Core & Aggregation (PE-CE Border)",
           "methodology": "Divide y Vencerás (Aislamiento PE-CE frente a fallas en Core)",
-          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)"
+          "methodology_en": "Divide and Conquer (PE-CE isolation vs Core issues)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > BGP  |  Protect > Rules and policies > Firewall rules",
+              "steps": [
+                "Configura la interfaz hacia el PE en **Configure > Network > Interfaces**.",
+                "Configura el peering eBGP o ruta estática hacia la VRF del PE en **Configure > Routing > BGP / Static routing** y crea reglas Firewall LAN ↔ VPN/MPLS."
+              ],
+              "verify": "Sede integrada a la L3VPN con intercambio de rutas verificado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -82496,7 +84161,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "Configura la interfaz WAN/MPLS y su MTU en **Configure > Network > Interfaces**.",
+                "Configura el peering hacia el PE del operador en **Configure > Routing > BGP** (u OSPF/Static) y permite el tráfico en **Protect > Rules and policies > Firewall rules**."
+              ],
+              "verify": "Enlace CE↔PE aprovisionado y rutas intercambiadas con el core MPLS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_config_ldp": {
           "body": "**Objetivo:** Establecer sesiones LDP para distribución de labels FEC.\n\nRequiere alcanzabilidad IP al transport-address (LSR-id / router-id). En entornos multi-vendor se recomienda LDP sobre RSVP para VPNs simples.",
@@ -82989,7 +84666,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "Configura la interfaz WAN/MPLS y su MTU en **Configure > Network > Interfaces**.",
+                "Configura el peering hacia el PE del operador en **Configure > Routing > BGP** (u OSPF/Static) y permite el tráfico en **Protect > Rules and policies > Firewall rules**."
+              ],
+              "verify": "Enlace CE↔PE aprovisionado y rutas intercambiadas con el core MPLS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_config_rsvp": {
           "body": "**Objetivo:** Reservar bandwidth y establecer LSPs explícitos con RSVP-TE.\n\nHabilitar RSVP en interfaces MPLS. Opcionalmente definir constraints de bandwidth y affinity.",
@@ -83474,7 +85163,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "Configura la interfaz WAN/MPLS y su MTU en **Configure > Network > Interfaces**.",
+                "Configura el peering hacia el PE del operador en **Configure > Routing > BGP** (u OSPF/Static) y permite el tráfico en **Protect > Rules and policies > Firewall rules**."
+              ],
+              "verify": "Enlace CE↔PE aprovisionado y rutas intercambiadas con el core MPLS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "mpls_config_start": {
           "body": "**Objetivo:** Activar el procesamiento MPLS en las interfaces P-P y loopback.\n\n**Juniper:** requiere `family mpls` en la interfaz lógica y agregarla bajo `protocols mpls`.\n**Cisco IOS-XR:** habilitar `mpls ldp` y asociar interfaces.\n**Cisco IOS-XE:** `mpls ip` en interfaces + `mpls label protocol ldp`.\n**MikroTik:** activar la interfaz bajo `/mpls ldp interface`.",
@@ -84004,7 +85705,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core (Núcleo de Red)",
           "network_domain_en": "Core (Backbone)",
           "methodology": "Enfoque Bottom-Up (Validación de transporte LDP/RSVP antes de servicios VPN)",
-          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)"
+          "methodology_en": "Bottom-Up Approach (Transport validation before VPN services)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > BGP / OSPF / Static routing",
+              "steps": [
+                "Configura la interfaz WAN/MPLS y su MTU en **Configure > Network > Interfaces**.",
+                "Configura el peering hacia el PE del operador en **Configure > Routing > BGP** (u OSPF/Static) y permite el tráfico en **Protect > Rules and policies > Firewall rules**."
+              ],
+              "verify": "Enlace CE↔PE aprovisionado y rutas intercambiadas con el core MPLS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -87854,7 +89567,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > OSPF**, define el **Router ID**, crea el **Area** (ej. `0.0.0.0`) y agrega tus **Networks**.",
+                "Ajusta autenticación o timers en la sección **Interfaces** si aplica y valida rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Proceso OSPF activo y rutas aprendidas en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_config_auth": {
           "body": "**Objetivo:** Proteger adyacencias OSPF con MD5 o SHA.\n\nDebe coincidir key-id y password en ambos extremos de la adyacencia.",
@@ -88240,7 +89966,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > OSPF**, define el **Router ID**, crea el **Area** (ej. `0.0.0.0`) y agrega tus **Networks**.",
+                "Ajusta autenticación o timers en la sección **Interfaces** si aplica y valida rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Proceso OSPF activo y rutas aprendidas en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_config_commit": {
           "body": "Guarde y verifique consistencia de áreas y costos.",
@@ -88615,7 +90354,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > OSPF**, define el **Router ID**, crea el **Area** (ej. `0.0.0.0`) y agrega tus **Networks**.",
+                "Ajusta autenticación o timers en la sección **Interfaces** si aplica y valida rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Proceso OSPF activo y rutas aprendidas en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ospf_config_start": {
           "body": "**Objetivo:** Activar OSPF en interfaces backbone (Área 0) y definir router-id.\n\nAsegúrese de que las interfaces tengan IP y estén Up.",
@@ -89033,7 +90785,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Core & Agregación",
           "network_domain_en": "Core & Aggregation",
           "methodology": "Comparar con Línea Base (Verificación de prioridades, MTU y timers Hello/Dead)",
-          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)"
+          "methodology_en": "Baseline Comparison (Priority, MTU and Hello/Dead timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > OSPF  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > OSPF**, define el **Router ID**, crea el **Area** (ej. `0.0.0.0`) y agrega tus **Networks**.",
+                "Ajusta autenticación o timers en la sección **Interfaces** si aplica y valida rutas en **Configure > Routing > Information**."
+              ],
+              "verify": "Proceso OSPF activo y rutas aprendidas en Routing > Information.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -89472,7 +91237,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Agregación & Core",
           "network_domain_en": "Aggregation & Core",
           "methodology": "Aislar por Dominio (Filtros de ruta y Next-Hops alternativos)",
-          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)"
+          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes  |  Monitor & analyze > Diagnostics > Tools > Route lookup",
+              "steps": [
+                "En Sophos Firewall v22, el Policy-Based Routing (PBR) se gestiona desde **Configure > Routing > SD-WAN routes**.",
+                "Verifica el orden de reglas (origen, destino, servicio, aplicación) y el gateway/perfil asignado.",
+                "Comprueba la decisión de enrutamiento en **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Tráfico redirigido al gateway definido por la regla SD-WAN/PBR.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "pbr_ts_forward": {
           "body": "**Objetivo:** Confirmar que el tráfico matched se forwarda por el next-hop de PBR y no por la ruta normal.\n\n**Problemas comunes:**\n- PBR no installado en CEF/FIB.\n- Next-hop down pero ruta normal sigue funcionando (fail-open).\n- Recursión: next-hop resuelto por ruta default.\n\n**Verificar:**\n- CEF entry para prefijo matched.\n- Contadores de PBR.",
@@ -89905,7 +91683,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Agregación & Core",
           "network_domain_en": "Aggregation & Core",
           "methodology": "Aislar por Dominio (Filtros de ruta y Next-Hops alternativos)",
-          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)"
+          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes  |  Monitor & analyze > Diagnostics > Tools > Route lookup",
+              "steps": [
+                "En Sophos Firewall v22, el Policy-Based Routing (PBR) se gestiona desde **Configure > Routing > SD-WAN routes**.",
+                "Verifica el orden de reglas (origen, destino, servicio, aplicación) y el gateway/perfil asignado.",
+                "Comprueba la decisión de enrutamiento en **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Tráfico redirigido al gateway definido por la regla SD-WAN/PBR.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "pbr_ts_start": {
           "body": "**Objetivo:** Confirmar que el route-map está configurado y aplicado a la interfaz correcta.\n\n**Problemas comunes:**\n- Route-map no aplicado en interfaz (ip policy route-map).\n- ACL/match no coincide con tráfico real.\n- Set next-hop no alcanzable.\n\n**Verificar:**\n- Route-map sequence y condiciones.\n- Aplicación en interfaz inbound.",
@@ -90382,7 +92173,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Agregación & Core",
           "network_domain_en": "Aggregation & Core",
           "methodology": "Aislar por Dominio (Filtros de ruta y Next-Hops alternativos)",
-          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)"
+          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes  |  Monitor & analyze > Diagnostics > Tools > Route lookup",
+              "steps": [
+                "En Sophos Firewall v22, el Policy-Based Routing (PBR) se gestiona desde **Configure > Routing > SD-WAN routes**.",
+                "Verifica el orden de reglas (origen, destino, servicio, aplicación) y el gateway/perfil asignado.",
+                "Comprueba la decisión de enrutamiento en **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Tráfico redirigido al gateway definido por la regla SD-WAN/PBR.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -90787,7 +92591,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Agregación & Core",
           "network_domain_en": "Aggregation & Core",
           "methodology": "Aislar por Dominio (Filtros de ruta y Next-Hops alternativos)",
-          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)"
+          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes > Add",
+              "steps": [
+                "Ve a **Configure > Routing > SD-WAN routes** y haz clic en **Add** (en SFOS v22 reemplaza PBR clásico).",
+                "Define criterios de coincidencia (Incoming interface, Source/Destination network, Service o Application) y asigna el Gateway o SD-WAN profile.",
+                "Guarda con **Save** y valida con **Route lookup**."
+              ],
+              "verify": "Regla SD-WAN/PBR activa y enrutando el flujo por el salto configurado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "pbr_config_start": {
           "body": "**Objetivo:** Enviar tráfico específico por un path diferente al de la tabla de routing.",
@@ -91336,7 +93153,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Agregación & Core",
           "network_domain_en": "Aggregation & Core",
           "methodology": "Aislar por Dominio (Filtros de ruta y Next-Hops alternativos)",
-          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)"
+          "methodology_en": "Domain Isolation (Route filters and alternative Next-Hops)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes > Add",
+              "steps": [
+                "Ve a **Configure > Routing > SD-WAN routes** y haz clic en **Add** (en SFOS v22 reemplaza PBR clásico).",
+                "Define criterios de coincidencia (Incoming interface, Source/Destination network, Service o Application) y asigna el Gateway o SD-WAN profile.",
+                "Guarda con **Save** y valida con **Route lookup**."
+              ],
+              "verify": "Regla SD-WAN/PBR activa y enrutando el flujo por el salto configurado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -93361,7 +95191,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > RIP**, selecciona RIPv2, agrega las redes en **Networks** y haz clic en **Apply**."
+              ],
+              "verify": "RIPv2 habilitado e intercambiando prefijos con los vecinos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ripv2_config_commit": {
           "body": "Persistir.",
@@ -93587,7 +95429,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > RIP**, selecciona RIPv2, agrega las redes en **Networks** y haz clic en **Apply**."
+              ],
+              "verify": "RIPv2 habilitado e intercambiando prefijos con los vecinos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "ripv2_config_start": {
           "body": "**Objetivo:** Habilitar RIPv2 en interfaces.",
@@ -93900,7 +95754,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación",
           "network_domain_en": "Access & Aggregation",
           "methodology": "Comparar con Línea Base (Métricas por saltos y temporizadores)",
-          "methodology_en": "Baseline Comparison (Hop metrics and timers)"
+          "methodology_en": "Baseline Comparison (Hop metrics and timers)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > RIP  |  System > Administration > Device access",
+              "steps": [
+                "Habilita **Dynamic routing** en **System > Administration > Device access** para la zona correspondiente.",
+                "Ve a **Configure > Routing > RIP**, selecciona RIPv2, agrega las redes en **Networks** y haz clic en **Apply**."
+              ],
+              "verify": "RIPv2 habilitado e intercambiando prefijos con los vecinos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -94176,7 +96042,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes  |  Configure > Routing > Gateways  |  Monitor & analyze > Control center",
+              "steps": [
+                "Revisa estado y SLA de enlaces en **Configure > Routing > Gateways**.",
+                "Valida el orden y perfiles asignados en **Configure > Routing > SD-WAN routes** y **SD-WAN profiles**.",
+                "Confirma el gateway seleccionado con **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Enlaces WAN saludables y tráfico cursando por el enlace definido en la política SD-WAN.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sdwan_ts_lsdb": {
           "body": "**Objetivo:** Verificar que la base de datos y la tabla de routing están correctas.",
@@ -94474,7 +96353,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes  |  Configure > Routing > Gateways  |  Monitor & analyze > Control center",
+              "steps": [
+                "Revisa estado y SLA de enlaces en **Configure > Routing > Gateways**.",
+                "Valida el orden y perfiles asignados en **Configure > Routing > SD-WAN routes** y **SD-WAN profiles**.",
+                "Confirma el gateway seleccionado con **Monitor & analyze > Diagnostics > Tools > Route lookup**."
+              ],
+              "verify": "Enlaces WAN saludables y tráfico cursando por el enlace definido en la política SD-WAN.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sdwan_ts_start": {
           "body": "**Objetivo:** Diagnosticar problemas comunes de sdwan.\n\n**Problemas comunes:**\n- Control connection down: TLOC no registrado.\n- OMP peer down: certificados o IP pública bloqueada.\n- SLA steering no funciona: thresholds mal configurados.\n- Traffic misclassified: app-list o DPI no identifica app.",
@@ -94816,7 +96708,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Gateways  |  Configure > Routing > SD-WAN routes",
+              "steps": [
+                "Ve a **Configure > Routing > Gateways** y verifica el estado de cada enlace WAN (Active / Backup / Down) y sus resultados de **Health check** (Ping/TCP).",
+                "Ve a **Configure > Routing > SD-WAN routes** y revisa el orden de las reglas, los **SD-WAN profiles** asignados y si el tráfico coincide con la regla esperada.",
+                "Verifica **Monitor & analyze > Diagnostics > Tools > Route lookup** para confirmar qué gateway está seleccionando el firewall."
+              ],
+              "verify": "Gateways WAN en estado Active (verde), SLA dentro de umbrales y SD-WAN route seleccionando el enlace esperado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -95180,7 +97085,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Gateways  |  SD-WAN profiles  |  SD-WAN routes",
+              "steps": [
+                "Configura health-checks de failover en **Configure > Routing > Gateways**.",
+                "Crea un perfil en **Configure > Routing > SD-WAN profiles** (First available / Best quality / Load balancing).",
+                "Asocia el perfil a tus redes o aplicaciones en **Configure > Routing > SD-WAN routes > Add**."
+              ],
+              "verify": "Política SD-WAN activa y validada con conmutación por SLA o caída de enlace.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sdwan_config_policy": {
           "body": "**Objetivo:** Definir qué tráfico va por qué enlace y aplicar NAT/Firewall.\n\n**Tipos de policies:**\n- Centralized: definidas en el orchestrator (vSmart).\n- Local: definidas localmente en el edge.\n\n**Consideraciones:**\n- NAT requiere identificar la interfaz de salida antes del encapsulado.\n- ZBFW (Zone-Based Firewall) puede inspeccionar tráfico SD-WAN antes del túnel.",
@@ -95602,7 +97520,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN routes  |  Protect > Rules and policies > Firewall rules",
+              "steps": [
+                "En **Configure > Routing > SD-WAN routes**, ordena las rutas específicas (por aplicación, usuario o destino crítico) por encima de la ruta general.",
+                "En **Protect > Rules and policies > Firewall rules**, verifica que la política permita la zona WAN destino y tenga **NAT** configurado para todos los enlaces del perfil SD-WAN."
+              ],
+              "verify": "Tráfico de aplicaciones críticas dirigido por el enlace designado y sin pérdidas durante failover.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sdwan_config_sla": {
           "body": "**Objetivo:** Definir umbrales de SLA (loss, latency, jitter) y steer tráfico según calidad.\n\n**Parámetros típicos:**\n- Loss: < 1%\n- Latency: < 150ms\n- Jitter: < 30ms\n\n**Acciones:**\n- Preferred: usar enlace si cumple SLA.\n- Backup: fallback si el preferred falla.\n- Load-balance: distribuir por peso.",
@@ -96048,7 +97978,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > SD-WAN profiles (SLA Settings)",
+              "steps": [
+                "Ve a **Configure > Routing > SD-WAN profiles** y edita el perfil.",
+                "Selecciona **Link selection: Best quality** y define umbrales de **Latency (ms)**, **Jitter (ms)** y **Packet loss (%)**.",
+                "Guarda con **Save** y monitorea las métricas en **Monitor & analyze > Control center** y **Configure > Routing > Gateways**."
+              ],
+              "verify": "Conmutación automática de enlace cuando se superan los umbrales de latencia, jitter o pérdida de paquetes.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sdwan_config_start": {
           "body": "**Objetivo:** Habilitar SD-WAN y definir los miembros de WAN.\n\n**Componentes:**\n- TLOC (Transport Locator): identifica el edge en la overlay.\n- Color: etiqueta para distinguir transportes (MPLS, INET, LTE).\n- OMP (Overlay Management Protocol): protocolo de control SD-WAN.\n\n**Verificar:** Conectividad IP de cada transporte antes de activar SD-WAN.",
@@ -96523,7 +98466,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Borde WAN (Internet / MPLS Transit)",
           "network_domain_en": "WAN Edge (Internet / MPLS Transit)",
           "methodology": "Divide y Vencerás (Underlay IP vs Control Plane Orchestration vs Data Plane IPsec)",
-          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)"
+          "methodology_en": "Divide and Conquer (Underlay vs Orchestrators vs IPsec tunnels)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Gateways  |  Configure > Routing > SD-WAN profiles  |  SD-WAN routes",
+              "steps": [
+                "Ve a **Configure > Routing > Gateways**, selecciona tus enlaces WAN y configura **Failover rules** (Ping/TCP a IPs confiables) con intervalo y reintentos.",
+                "Ve a **Configure > Routing > SD-WAN profiles > Add**, agrupa los gateways primarios/backup y elige la estrategia (**First available**, **Best quality** o **Load balancing**).",
+                "Ve a **Configure > Routing > SD-WAN routes > Add**, selecciona interfaz/red origen, destino, aplicación o servicio y asigna el **SD-WAN profile** creado."
+              ],
+              "verify": "SD-WAN profile activo y tráfico enrutado según el enlace primario o mejor calidad SLA.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -99392,7 +101348,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Autenticación L2 -> Túneles L3 -> Reglas ACL)",
-          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)"
+          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > Firewall rules  |  Configure > VPN  |  System > Administration",
+              "steps": [
+                "Configura políticas en **Protect > Rules and policies > Firewall rules** activando **Log firewall traffic**.",
+                "Para VPNs utiliza **Configure > VPN > IPsec connections / SSL VPN** y para endurecimiento administrativo revisa **System > Administration > Device access**.",
+                "Valida reglas con **Monitor & analyze > Diagnostics > Policy tester** y audita cambios en **Log viewer > Admin**."
+              ],
+              "verify": "Políticas de seguridad activas, probadas con Policy tester y respaldadas.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "seguridad_config_acls": {
           "body": "**Extended ACLs:** filtran por src/dst IP, port, protocolo.\n**Reflexive:** permiten tráfico de retorno.\n**Time-based:** aplican reglas en horarios específicos.\n**Object-groups:** agrupan IPs, ports.",
@@ -99860,7 +101829,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Autenticación L2 -> Túneles L3 -> Reglas ACL)",
-          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)"
+          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > Firewall rules > Add firewall rule",
+              "steps": [
+                "Ve a **Protect > Rules and policies > Firewall rules** y haz clic en **Add firewall rule > New firewall rule**.",
+                "Define **Action** (`Accept` o `Drop`), marca **Log firewall traffic**, selecciona **Source zones/networks**, **Destination zones/networks** y **Services**.",
+                "Asocia perfiles de seguridad (IPS, Web, Application control) si aplica y guarda con **Save**.",
+                "Verifica la posición en la lista (evaluación Top-Down) y prueba con **Monitor & analyze > Diagnostics > Policy tester**."
+              ],
+              "verify": "Regla activa, posicionada correctamente y tráfico validado en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "seguridad_config_commit": {
           "body": "Persistir.",
@@ -100233,7 +102216,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Autenticación L2 -> Túneles L3 -> Reglas ACL)",
-          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)"
+          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "System > Backup & firmware > Backup & restore  |  Monitor & analyze > Log viewer (Admin)",
+              "steps": [
+                "En SFOS v22 cada clic en **Save** aplica el cambio inmediatamente (no requiere `write memory`).",
+                "Ve a **System > Backup & firmware > Backup & restore** y genera un respaldo inmediato (**Backup now**) tras cambios críticos.",
+                "Audita el registro completo de cambios (antes y después) en **Monitor & analyze > Log viewer > Admin**."
+              ],
+              "verify": "Respaldo generado correctamente y cambios auditados en Admin Log.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "seguridad_config_macsec": {
           "body": "**Objetivo:** Cifrar tráfico a nivel de capa 2.\n\n**MKA:** negocia las claves.\n**SAK:** clave de cifrado del enlace.",
@@ -100663,7 +102659,20 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Autenticación L2 -> Túneles L3 -> Reglas ACL)",
-          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)"
+          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > Firewall rules  |  Configure > VPN  |  System > Administration",
+              "steps": [
+                "Configura políticas en **Protect > Rules and policies > Firewall rules** activando **Log firewall traffic**.",
+                "Para VPNs utiliza **Configure > VPN > IPsec connections / SSL VPN** y para endurecimiento administrativo revisa **System > Administration > Device access**.",
+                "Valida reglas con **Monitor & analyze > Diagnostics > Policy tester** y audita cambios en **Log viewer > Admin**."
+              ],
+              "verify": "Políticas de seguridad activas, probadas con Policy tester y respaldadas.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "seguridad_config_start": {
           "body": "**Objetivo:** Establecer un túnel IPSec.\n\n**Fases:** IKEv1/IKEv2 negociación de SA.\n**Parámetros:** Transform set, PFS, Lifetime.",
@@ -101229,7 +103238,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde WAN",
           "network_domain_en": "Access & WAN Edge",
           "methodology": "Enfoque Bottom-Up (Autenticación L2 -> Túneles L3 -> Reglas ACL)",
-          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)"
+          "methodology_en": "Bottom-Up Approach (L2 Auth -> L3 Tunnels -> ACL rules)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > VPN > IPsec connections > Add",
+              "steps": [
+                "Ve a **Configure > VPN > IPsec connections** y haz clic en **Add**.",
+                "Define nombre, **Connection type** (`Site-to-site`), **Gateway type** (`Initiate` o `Respond`) y la **Policy** (IKEv2 / AES-256 / SHA2-256 / DH14+).",
+                "Configura **Authentication type** (Preshared key o Certificado), **Local/Remote gateway** y **Local/Remote subnets**; guarda con **Save**.",
+                "Activa el túnel (icono de conexión) y crea las reglas VPN ↔ LAN en **Protect > Rules and policies > Firewall rules**."
+              ],
+              "verify": "Túnel IPsec en estado activo (icono verde) en Configure > VPN > IPsec connections y Monitor & analyze > Current activities.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -107266,7 +109289,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación (Borde LAN)",
           "network_domain_en": "Access & Aggregation (LAN Border)",
           "methodology": "Comparar con Línea Base (Prioridades, virtual MAC y tracking de interfaz)",
-          "methodology_en": "Baseline Comparison (Priorities, virtual MAC and interface tracking)"
+          "methodology_en": "Baseline Comparison (Priorities, virtual MAC and interface tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "System > System services > High availability",
+              "steps": [
+                "En SFOS v22 configura alta disponibilidad de gateway desde **System > System services > High availability**.",
+                "Selecciona **Active-Passive**, define el puerto HA dedicado, puertos monitoreados y verifica sincronización en el encabezado del WebAdmin."
+              ],
+              "verify": "Clúster HA en estado In Sync con failover probado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "vrrp_hsrp_config_glbp": {
           "body": "**Objetivo:** Balancear carga entre múltiples gateways activos.",
@@ -107689,7 +109724,19 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación (Borde LAN)",
           "network_domain_en": "Access & Aggregation (LAN Border)",
           "methodology": "Comparar con Línea Base (Prioridades, virtual MAC y tracking de interfaz)",
-          "methodology_en": "Baseline Comparison (Priorities, virtual MAC and interface tracking)"
+          "methodology_en": "Baseline Comparison (Priorities, virtual MAC and interface tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "System > System services > High availability",
+              "steps": [
+                "En SFOS v22 configura alta disponibilidad de gateway desde **System > System services > High availability**.",
+                "Selecciona **Active-Passive**, define el puerto HA dedicado, puertos monitoreados y verifica sincronización en el encabezado del WebAdmin."
+              ],
+              "verify": "Clúster HA en estado In Sync con failover probado.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "vrrp_hsrp_config_start": {
           "body": "**Objetivo:** Proporcionar gateway redundancy para hosts en una VLAN.\n\n**VRRP:** Virtual Router Redundancy Protocol (RFC 3768).\n**HSRP:** Hot Standby Router Protocol (Cisco propietario).\n**GLBP:** Gateway Load Balancing Protocol (Cisco propietario, balanceo activo).",
@@ -108209,7 +110256,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Agregación (Borde LAN)",
           "network_domain_en": "Access & Aggregation (LAN Border)",
           "methodology": "Comparar con Línea Base (Prioridades, virtual MAC y tracking de interfaz)",
-          "methodology_en": "Baseline Comparison (Priorities, virtual MAC and interface tracking)"
+          "methodology_en": "Baseline Comparison (Priorities, virtual MAC and interface tracking)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "System > System services > High availability",
+              "steps": [
+                "En Sophos Firewall v22 la redundancia de gateway se configura mediante **High Availability (HA)** (Active-Passive o Active-Active).",
+                "Ve a **System > System services > High availability**, haz clic en **Configure HA** y selecciona el modo (**Active-Passive** recomendado).",
+                "Asigna el **Dedicated HA link port**, IP de enlace HA, frase secreta y puertos monitoreados (**Monitored ports**).",
+                "Aplica en ambos nodos y verifica el estado **Primary / Auxiliary (In sync)** en el panel superior."
+              ],
+              "verify": "Clúster HA sincronizado (Primary + Auxiliary en verde) con failover transparente de sesiones.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       },
       "vendors": [
@@ -112220,7 +114281,22 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde de Interconexión",
           "network_domain_en": "Access & Interconnection Border",
           "methodology": "Aislar por Dominio (Tablas de traducción, agotamiento de puertos y ruteo asimétrico)",
-          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)"
+          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > NAT rules > Add NAT rule",
+              "steps": [
+                "Ve a **Protect > Rules and policies > NAT rules** y haz clic en **Add NAT rule > New NAT rule**.",
+                "Asigna un nombre claro (ej. `SNAT_LAN_TO_WAN`) y posición superior.",
+                "Configura **Original source** (red LAN), **Original destination** (`Any`), **Original service** (`Any`).",
+                "En **Translated source (SNAT)** selecciona **`MASQ`** (o un objeto IP/rango público) y en **Outbound interface** selecciona tu interfaz WAN; guarda con **Save**.",
+                "Confirma que exista una regla en **Protect > Rules and policies > Firewall rules** permitiendo el tráfico LAN → WAN."
+              ],
+              "verify": "Regla SNAT habilitada (verde), tráfico saliendo con la IP pública deseada y contador de hits incrementando.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "nat_config_destination": {
           "title": "2. Configuración de Destination NAT / Port Forwarding (DNAT)",
@@ -112620,7 +114696,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde de Interconexión",
           "network_domain_en": "Access & Interconnection Border",
           "methodology": "Aislar por Dominio (Tablas de traducción, agotamiento de puertos y ruteo asimétrico)",
-          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)"
+          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > NAT rules > Add NAT rule (Server access assistant / DNAT)",
+              "steps": [
+                "Ve a **Protect > Rules and policies > NAT rules** y haz clic en **Add NAT rule > Server access assistant (DNAT)** (o **New NAT rule**).",
+                "Define **Original source** (`Any` o IPs permitidas), **Original destination** (IP pública WAN) y **Original service** (puerto externo).",
+                "Define **Translated destination (DNAT)** (IP privada del servidor interno) y **Translated service** (puerto interno); guarda con **Save**.",
+                "Si creaste la regla manualmente, agrega la regla correspondiente en **Protect > Rules and policies > Firewall rules** (WAN → LAN/DMZ hacia la IP pública original)."
+              ],
+              "verify": "Regla DNAT y regla Firewall creadas; acceso externo exitoso y hits visibles en ambas reglas.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "nat_config_static": {
           "title": "3. Configuración de NAT Estático (1:1 NAT)",
@@ -113016,7 +115106,21 @@ const NET_TSHOOT_DATA = {
           "network_domain": "Acceso & Borde de Interconexión",
           "network_domain_en": "Access & Interconnection Border",
           "methodology": "Aislar por Dominio (Tablas de traducción, agotamiento de puertos y ruteo asimétrico)",
-          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)"
+          "methodology_en": "Domain Isolation (Translation tables, port exhaustion and asymmetric routing)",
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > NAT rules > Add NAT rule (1:1 NAT)",
+              "steps": [
+                "Asegúrate de tener la IP pública adicional configurada como **Alias** en **Configure > Network > Interfaces** (en el puerto WAN).",
+                "Ve a **Protect > Rules and policies > NAT rules > Add NAT rule** y crea una regla con **Original destination** = Alias público y **Translated destination** = IP privada del servidor.",
+                "Marca la opción **Create reflexive rule** para que el tráfico saliente del servidor también salga traducido 1:1 con esa misma IP pública.",
+                "Crea la regla de permiso correspondiente en **Protect > Rules and policies > Firewall rules**."
+              ],
+              "verify": "Tráfico entrante y saliente del servidor traducido simétricamente 1:1 con la IP pública dedicada.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     },
@@ -117244,7 +119348,21 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 2 (Interfaces & MACs)",
               "next": "sophos_l2"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Monitor & analyze > Control center",
+              "steps": [
+                "Inicia sesión en WebAdmin de SFOS v22 y revisa el panel **Monitor & analyze > Control center > System health** (Health Check v22).",
+                "Ve a **Configure > Network > Interfaces** y verifica el indicador de enlace (verde = Connected / rojo = Disconnected) en cada puerto físico y SFP.",
+                "Haz clic en el puerto afectado para validar velocidad/dúplex negociada, MTU configurado y estado administrativo (Enabled).",
+                "Ve a **Monitor & analyze > Diagnostics > System graphs > Interface** para observar errores físicos, drops y utilización en tiempo real."
+              ],
+              "verify": "Interfaz en estado Connected (verde), velocidad/dúplex acorde al enlace y sin incremento de errores/drops en System graphs.",
+              "tip": "Si es enlace de fibra SFP/SFP+, complementa la lectura de potencia óptica DDM desde CLI (Option 5 > 3: ethtool -m PortX)."
+            }
+          }
         },
         "sophos_l2": {
           "title": "Capa 2 (Enlace de Datos): VLANs, Bridges y Tabla de MACs",
@@ -117267,7 +119385,21 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 3 (Red, Zonas & Gateway)",
               "next": "sophos_l3"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces (Add VLAN / LAG / Bridge)  |  Configure > Network > Neighbors (ARP-NDP)",
+              "steps": [
+                "Ve a **Configure > Network > Interfaces** y expande el puerto padre para verificar todas las subinterfaces **VLAN (802.1Q)**, **LAG (LACP)** y **Bridges**.",
+                "Haz clic en la VLAN o LAG para confirmar que el **VLAN ID**, el puerto padre y el modo LACP (802.3ad) coincidan con el switch adyacente.",
+                "Ve a **Configure > Network > Neighbors (ARP-NDP)** para confirmar resolución de direcciones MAC/IP en el segmento L2.",
+                "Si usas virtualización o HA, revisa **Configure > Network > Virtual MAC**."
+              ],
+              "verify": "Subinterfaces VLAN y LAG en estado Connected y tabla ARP-NDP resolviendo la MAC esperada del vecino.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sophos_l3": {
           "title": "Capa 3 (Red): Direccionamiento IP, Zonas de Seguridad y Gateway",
@@ -117289,7 +119421,21 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 4 (Tabla de Conexiones Conntrack)",
               "next": "sophos_l4"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Routing > Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "En **Configure > Network > Interfaces**, valida la dirección IP/máscara y la **Zona de Seguridad** (LAN, WAN, DMZ, VPN) de la interfaz.",
+                "Ve a **Configure > Routing > Gateways** para confirmar que el Gateway WAN/MPLS esté en estado **Active (verde)** y pase su health-check.",
+                "Ve a **Configure > Routing > Information** para consultar la tabla de enrutamiento activa (RIB/FIB).",
+                "Ejecuta pruebas en **Monitor & analyze > Diagnostics > Tools > Route lookup**, **Ping** y **Traceroute** seleccionando la interfaz origen."
+              ],
+              "verify": "Gateway activo (verde), ruta correcta en Route lookup y respuesta ICMP exitosa hacia el salto siguiente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sophos_l4": {
           "title": "Capa 4 (Transporte): Tabla Conntrack y Rastreo de Paquetes Descartados (drppkt)",
@@ -117310,7 +119456,21 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 5 (Estado de Servicios & Sophos Central)",
               "next": "sophos_l5"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Current activities > Live connections  |  Monitor & analyze > Log viewer",
+              "steps": [
+                "Ve a **Monitor & analyze > Current activities > Live connections** y filtra por IP origen/destino o puerto TCP/UDP.",
+                "Verifica en la fila de la conexión el **Firewall Rule ID**, el **NAT Rule ID** aplicado y el estado de la sesión (ESTABLISHED / SYN_SENT).",
+                "Abre **Monitor & analyze > Log viewer**, selecciona el filtro **Firewall** y filtra por `Source IP` o `Destination IP` para detectar descartes (`Denied` / `Invalid traffic`).",
+                "Usa **Monitor & analyze > Diagnostics > Policy tester** para simular el flujo sin afectar producción."
+              ],
+              "verify": "Sesión visible en Live connections con regla Firewall/NAT esperada y sin eventos Denied en Log viewer.",
+              "tip": "En SFOS v22, Policy tester permite validar qué regla Firewall/Web/IPS aplicará a un flujo específico en segundos."
+            }
+          }
         },
         "sophos_l5": {
           "title": "Capa 5 (Sesión): Estado de Daemons del Sistema y Sophos Central",
@@ -117332,7 +119492,20 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 6 (Logs del Motor Xstream & Garner)",
               "next": "sophos_l6"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "System > System services > Services  |  System > Sophos Central  |  Configure > VPN",
+              "steps": [
+                "Ve a **System > System services > Services** y verifica que todos los servicios críticos (Firewall, IPS, Routing, VPN, Authentication) estén en estado **Running**.",
+                "Ve a **System > Sophos Central** para confirmar que la sincronización con Sophos Central esté **Registered / Connected**.",
+                "Para sesiones VPN activas, revisa **Monitor & analyze > Current activities > IPsec connections** y **SSL VPN**."
+              ],
+              "verify": "Daemons del sistema en Running, estado de Sophos Central conectado y túneles VPN activos.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sophos_l6": {
           "title": "Capa 6 (Presentación): Monitoreo de Logs en Tiempo Real (Garner Engine)",
@@ -117353,7 +119526,20 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 7 (Captura Tcpdump & Logs IPS/App)",
               "next": "sophos_l7"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Log viewer  |  Protect > Rules and policies > SSL/TLS inspection rules",
+              "steps": [
+                "Abre **Monitor & analyze > Log viewer** y cambia el selector de módulo entre **Firewall**, **SSL/TLS**, **IPS**, **Authentication** y **System**.",
+                "Para fallos de certificados o inspección HTTPS, ve a **Protect > Rules and policies > SSL/TLS inspection rules** y verifica exclusiones o perfiles de descifrado.",
+                "Para auditar cambios recientes de configuración (antes y después), ve a **Monitor & analyze > Log viewer > Admin** o **Diagnostics > Log files / CTR**."
+              ],
+              "verify": "Logs sin errores de handshake TLS ni bloqueos inesperados por perfil SSL/TLS.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "sophos_l7": {
           "title": "Capa 7 (Aplicación): Captura Tcpdump y Monitoreo de Filtros IPS/AppFilter",
@@ -117376,7 +119562,21 @@ const NET_TSHOOT_DATA = {
               "label": "Volver al menú principal",
               "next": "back_menu"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Diagnostics > Packet capture  |  Monitor & analyze > Log viewer (IPS / App Filter)",
+              "steps": [
+                "Ve a **Monitor & analyze > Diagnostics > Packet capture**.",
+                "Haz clic en **Configure**, ingresa un filtro BPF (ej. `host <ip_address> and port 443`), habilita **Capture** y reproduce el tráfico.",
+                "Observa en tiempo real la columna **Status** (`Forwarded` vs `Violation / Dropped`) y el motivo exacto del descarte o descarga el `.pcap` para Wireshark.",
+                "Complementa revisando **Monitor & analyze > Log viewer** en los módulos **IPS**, **Web filter** y **Application filter**."
+              ],
+              "verify": "Paquetes visibles con Status = Forwarded (o causa exacta de Violation identificada para ajustar la política L7).",
+              "tip": "Packet capture en el WebAdmin de SFOS v22 muestra directamente si el paquete fue Forwarded o Dropped y por qué módulo."
+            }
+          }
         }
       }
     },
@@ -117490,7 +119690,20 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 2 (Enlace & Switch Fabric)",
               "next": "univ_l2"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Monitor & analyze > Diagnostics > System graphs",
+              "steps": [
+                "Ve a **Configure > Network > Interfaces** y confirma que la interfaz física/SFP esté habilitada y en estado **Connected**.",
+                "Abre el detalle del puerto para verificar MTU, negociación automática o velocidad forzada y zona asignada.",
+                "Revisa **Monitor & analyze > Diagnostics > System graphs** para detectar saturación o pérdidas físicas en la interfaz."
+              ],
+              "verify": "Puerto físico UP/Connected, MTU consistente con el vecino y gráficas de tráfico sin descartes.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "univ_l2": {
           "title": "Capa 2 (Enlace de Datos): Sub-interfaces VLAN, Agregaciones LACP y Tabla de MACs",
@@ -117579,7 +119792,19 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 3 (Red, IP & Rutas)",
               "next": "univ_l3"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Network > Interfaces  |  Configure > Network > Neighbors (ARP-NDP)",
+              "steps": [
+                "En **Configure > Network > Interfaces**, expande el puerto troncal para revisar VLAN IDs, interfaces Bridge y agregados LAG.",
+                "En **Configure > Network > Neighbors (ARP-NDP)**, filtra por la interfaz o IP para validar el aprendizaje de direcciones MAC."
+              ],
+              "verify": "VLANs y agregados LACP activos con entradas ARP/MAC válidas y sin flapping.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "univ_l3": {
           "title": "Capa 3 (Red): Direccionamiento IP, Tabla ARP y Enrutamiento unicast",
@@ -117669,7 +119894,20 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 4 (Transporte & Filtros TCP/UDP)",
               "next": "univ_l4"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Configure > Routing > Static routing / Gateways / Information  |  Monitor & analyze > Diagnostics > Tools",
+              "steps": [
+                "Verifica direccionamiento IP y zona en **Configure > Network > Interfaces**.",
+                "Consulta la tabla de rutas en **Configure > Routing > Information** y el estado de gateways en **Configure > Routing > Gateways**.",
+                "Valida el camino exacto con **Monitor & analyze > Diagnostics > Tools > Route lookup** y **Ping/Traceroute**."
+              ],
+              "verify": "Route lookup devuelve la interfaz y gateway correctos para el prefijo destino.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "univ_l4": {
           "title": "Capa 4 (Transporte): Tabla de Conexiones Stateful y Filtros de Puertos TCP/UDP",
@@ -117744,7 +119982,20 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 5 (Sesiones, VPNs & Servicios)",
               "next": "univ_l5"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Current activities > Live connections  |  Monitor & analyze > Log viewer",
+              "steps": [
+                "Abre **Monitor & analyze > Current activities > Live connections** y busca la IP del cliente o servidor.",
+                "Inspecciona el puerto, protocolo, estado de conexión, Firewall Rule ID y NAT Rule ID.",
+                "Revisa **Monitor & analyze > Log viewer** (módulo Firewall) para identificar paquetes descartados."
+              ],
+              "verify": "Conexión activa en tabla stateful y tráfico permitido por la regla correspondiente.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "univ_l5": {
           "title": "Capa 5 (Sesión): Estado de Daemons, Túneles VPN y Sesiones de Administración",
@@ -117821,7 +120072,19 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 6 (Presentación & SSL/TLS Decryption)",
               "next": "univ_l6"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "System > System services > Services  |  Monitor & analyze > Current activities",
+              "steps": [
+                "Revisa el estado de los servicios del firewall en **System > System services > Services**.",
+                "Valida túneles y sesiones activas en **Monitor & analyze > Current activities > IPsec connections / Live users**."
+              ],
+              "verify": "Servicios operativos y sesiones de túnel/usuario activas sin reinicios inesperados.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "univ_l6": {
           "title": "Capa 6 (Presentación): Decodificación SSL/TLS y Registros del Sistema",
@@ -117892,7 +120155,19 @@ const NET_TSHOOT_DATA = {
               "label": "Siguiente: Capa 7 (Aplicación & Flow Trace)",
               "next": "univ_l7"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Protect > Rules and policies > SSL/TLS inspection rules  |  Monitor & analyze > Log viewer",
+              "steps": [
+                "En **Monitor & analyze > Log viewer**, selecciona **SSL/TLS** y **System** para detectar errores de certificados o descifrado.",
+                "Verifica las reglas de inspección en **Protect > Rules and policies > SSL/TLS inspection rules**."
+              ],
+              "verify": "Tráfico cifrado procesado correctamente y eventos visibles en Log viewer.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         },
         "univ_l7": {
           "title": "Capa 7 (Aplicación): Captura de Paquetes en Vivo (Sniffer) & Flow Trace",
@@ -117964,7 +120239,20 @@ const NET_TSHOOT_DATA = {
               "label": "Volver al menú principal",
               "next": "back_menu"
             }
-          ]
+          ],
+          "gui_steps": {
+            "sophos": {
+              "version": "Sophos Firewall OS (SFOS) v22.0 — WebAdmin",
+              "menu_path": "Monitor & analyze > Diagnostics > Packet capture  |  Monitor & analyze > Diagnostics > Policy tester",
+              "steps": [
+                "Abre **Monitor & analyze > Diagnostics > Packet capture**, define el filtro BPF (`host <ip_address>`) y activa la captura.",
+                "Analiza la dirección, interfaz de entrada/salida y si el firewall reenvía o descarta la trama; descarga el `.pcap` si requieres análisis profundo.",
+                "Valida la regla efectiva usando **Monitor & analyze > Diagnostics > Policy tester**."
+              ],
+              "verify": "Captura limpia mostrando entrada/salida del flujo o identificación exacta de la regla que bloquea.",
+              "tip": "En SFOS v22 puedes usar Monitor & analyze > Diagnostics > Policy tester y Log files / CTR (Audit Log) para correlacionar cambios antes/después."
+            }
+          }
         }
       }
     }
@@ -117989,7 +120277,7 @@ const NET_TSHOOT_DATA = {
     "optone_vkom": "Optone OPT-1202 & VKOM Conversores / CPE",
     "allied_telesis": "Allied Telesis AW+ & iMG CPE (x530/iMG606)",
     "raisecom": "Raisecom ISCOM (2600G / 2608G / Carrier Eth)",
-    "sophos": "Sophos SFOS (XG / XGS Firewall & Central)",
+    "sophos": "Sophos Firewall OS v22 (XG / XGS & Central)",
     "teltonika": "Teltonika RutOS (RUT / RUTX Industrial LTE)"
   },
   "EQUIPMENT_MODELS": {
@@ -118269,29 +120557,77 @@ const NET_TSHOOT_DATA = {
       "key_concepts": "• **Adyacencia Link-Local:** OSPFv3 forma vecinos utilizando únicamente direcciones de enlace local (link-local - fe80::/10).\n• **Router ID de 32 bits:** Es obligatorio configurar manualmente un Router ID de 32 bits (ej: 1.1.1.1) ya que IPv6 no autogenera Router IDs de 32 bits.\n• **Nuevos LSAs:** Introduce LSAs Tipo 8 (Link LSA) y Tipo 9 (Intra-Area-Prefix LSA) para propagar prefijos sin recalcular el árbol SPF completo.",
       "architecture": "Funciona sobre el protocolo IP 89 utilizando direccionamiento de multicast link-local (`ff02::5` para todos los routers OSPFv3 y `ff02::6` para DR/BDR). Los paquetes se originan siempre con la IP de enlace local del puerto."
     },
-    "dhcp": {
-      "definition": "Dynamic Host Configuration Protocol (DHCP) es un protocolo cliente-servidor que automatiza la asignación de direcciones IP y parámetros de red a hosts. En entornos de proveedores e infraestructura, se utiliza ampliamente el mecanismo DHCP Relay (o Helper Address) para reenviar las solicitudes broadcast DHCP a través de subredes hacia un servidor centralizado de DHCP.",
-      "key_concepts": "• **DORA Process:** Discover (broadcast cliente), Offer (unicast/broadcast servidor), Request (broadcast cliente), Acknowledge (unicast/broadcast servidor).\n• **DHCP Relay Agent (Helper):** Dispositivo de Capa 3 que reenvía solicitudes de DHCP de clientes remotos hacia servidores en otras subredes.\n• **Giaddr (Gateway IP Address):** Campo insertado por el Relay Agent que indica al servidor DHCP el segmento de red desde el cual proviene el cliente para que el servidor seleccione la IP del pool correcto.\n• **Option 82:** Información de agente de relevo (Circuit-ID, Remote-ID) inyectada en la solicitud para aplicar políticas y asociar al cliente con un puerto físico o VLAN específica.",
-      "architecture": "DHCP opera en la Capa 7 utilizando UDP como protocolo de transporte en los puertos 67 (servidor y relay) y 68 (cliente). El Relay Agent convierte las tramas broadcast de Discover/Request en paquetes unicast dirigidos directamente a las IPs de los servidores DHCP configurados, poblando el campo `giaddr` con la IP de la interfaz L3 donde se recibió el broadcast.",
-      "control_vs_data": "• **Plano de Control:** Gestión de pools, tiempos de concesión (lease time), exclusión de direcciones y asignación de bindings dinámicos.\n• **Plano de Datos:** Transmisión y reenvío L3 de paquetes de configuración UDP.",
-      "troubleshooting_strategy": "1. **Paso 1 (Giaddr & Reachability):** Validar que la interfaz L3 (SVI, subinterfaz) del cliente tenga asignada la IP correcta y conectividad hacia el servidor DHCP.\n2. **Paso 2 (Helpers & Firewalls):** Asegurar que la ip de helper apunte a la IP real del servidor y que los firewalls permitan UDP 67 y 68.\n3. **Paso 3 (Option 82 Validation):** Comprobar si el servidor DHCP requiere o rechaza Option 82. Algunos servidores descartan paquetes si la Option 82 es inconsistente.\n4. **Paso 4 (Pool Capacity):** Verificar en el servidor que el pool de direcciones no esté saturado (sin IPs disponibles).",
-      "configuration_basics": "• Configurar el servidor DHCP o definir la IP del helper/relay en la interfaz L3 local que recibe el broadcast del cliente (`ip helper-address <ip_servidor>` en Cisco).\n• Habilitar el procesamiento de Option 82 globalmente si se requiere identificar los puertos físicos de origen."
+    "aaa": {
+      "definition": "AAA (Authentication, Authorization, and Accounting) es un marco de trabajo de seguridad para controlar de forma centralizada el acceso a los recursos de red. Autentica quién intenta acceder, Autoriza qué privilegios o comandos tiene permitidos ejecutar, y realiza la Auditoría (Accounting) registrando las acciones realizadas para fines de cumplimiento.",
+      "key_concepts": "• **TACACS+:** Protocolo propietario de Cisco basado en TCP (puerto 49). Cifra el paquete completo y separa las funciones de Autenticación, Autorización y Auditoría.\n• **RADIUS:** Protocolo estándar de la industria basado en UDP (puertos 1812/1813). Cifra únicamente la contraseña y combina la Autenticación y Autorización en un solo paso.\n• **Method List:** Lista ordenada de métodos (ej. tacacs, luego local, luego line) que el dispositivo evalúa para autenticar a un usuario.",
+      "architecture": "El dispositivo de red actúa como Network Access Server (NAS), interactuando con el usuario cliente y traduciendo la sesión a peticiones hacia los servidores AAA centralizados (como Cisco ISE, ClearPass o TACACS GUI) que contienen la base de datos de usuarios y políticas.",
+      "control_vs_data": "• **Plano de Control:** Validación de accesos administrativos, autorización de comandos CLI y envío de registros de contabilidad.\n• **Plano de Datos:** No se ve afectado directamente, pero las políticas de autorización pueden empujar atributos (como VLANs, ACLs) que controlen el plano de datos de los puertos de usuarios.",
+      "troubleshooting_strategy": "1. **Paso 1 (Server Reachability):** Comprobar conectividad L3 y puerto TCP 49 (TACACS) o UDP 1812/1813 (RADIUS) hacia el servidor.\n2. **Paso 2 (Shared Secret):** Validar que la clave compartida (shared secret) coincida exactamente en el dispositivo de red y en el servidor AAA.\n3. **Paso 3 (Local Failback):** Asegurar que exista un método local al final de la lista de métodos para no perder acceso administrativo en caso de caída del servidor central.\n4. **Paso 4 (Debug Application):** Utilizar depuración detallada (ej. `debug tacacs`) para analizar el intercambio de paquetes y los códigos de respuesta del servidor.",
+      "configuration_basics": "• Habilitar aaa globalmente (`aaa new-model`).\n• Definir los hosts de los servidores con sus llaves de cifrado.\n• Crear las listas de métodos para autenticación (`aaa authentication login ...`), autorización (`aaa authorization exec ...`) y accounting."
     },
-    "adtran_ta5000": {
-      "definition": "El ADTRAN Total Access 5000 (TA5000) es un chasis multiservicio de acceso de alta densidad ampliamente implementado por operadores de telecomunicaciones para desplegar servicios de fibra óptica FTTH (GPON, XGS-PON) y banda ancha. Actúa como la OLT (Optical Line Terminal) central que gestiona la conectividad física de los clientes de fibra.",
-      "key_concepts": "• **GPON / XGS-PON:** Tecnologías de red óptica pasiva que comparten fibra óptica en configuraciones punto a multipunto (splitters).\n• **T-CONT (Transmission Container):** Clases de tráfico asignadas a la ONT para gestionar el ancho de banda aguas arriba (Upstream DBA).\n• **GEM Port (GPON Encapsulation Method):** Puerto lógico utilizado para encapsular tramas Ethernet y enviarlas sobre GPON.\n• **OMCI:** Protocolo de señalización estándar de control utilizado por la OLT para aprovisionar y configurar la ONT remotamente.",
-      "architecture": "El TA5000 utiliza tarjetas de servicio PON que se conectan a través de una red óptica de distribución (ODN) pasiva hacia las ONTs de clientes. Aguas abajo (Downstream), el tráfico se envía mediante difusión TDM (todas las ONTs reciben, pero solo procesan lo encriptado para su ID). Aguas arriba (Upstream), se utiliza TDMA con asignación dinámica de slots de tiempo (DBA) para evitar colisiones entre ONTs.",
-      "control_vs_data": "• **Plano de Control:** Gestión de estados de ONTs, provisión de perfiles OMCI, encriptación de GEM ports y asignación DBA en la CPU del módulo de control (SCM).\n• **Plano de Datos:** Conmutación e inserción/remoción de VLANs (Q-in-Q o Single Tag) a velocidad de línea en las tarjetas de servicio y puertos uplink.",
-      "troubleshooting_strategy": "1. **Paso 1 (Optical Power Levels):** Monitorear la potencia óptica de Tx/Rx. Los umbrales típicos GPON deben mantenerse entre -8 dBm y -27 dBm. Un nivel peor causa descartes de tramas.\n2. **Paso 2 (ONT State Machine):** Verificar que la ONT alcance el estado `O5` (Operation State). Si oscila en O3/O4, indica problemas de distancia, atenuación o serial duplicado.\n3. **Paso 3 (VLAN/Service Port mapping):** Confirmar que el Service Port en la OLT coincida con la VLAN de cliente y GEM port provisto.\n4. **Paso 4 (GEM Port Errors):** Verificar contadores BIP (Bit Interleaved Parity) para identificar errores físicos en el hilo de fibra.",
-      "configuration_basics": "• Registrar el Serial Number de la ONT en la interfaz GPON.\n• Asociar perfiles de línea y T-CONTs para limitar el ancho de banda.\n• Crear el Service Port para asociar la VLAN del cliente desde el puerto GPON al puerto de Uplink del switch."
+    "netflow": {
+      "definition": "NetFlow (y su estándar IPFIX / NetFlow v10) es un protocolo de telemetría de red que recopila metadatos e información estadística sobre flujos de tráfico IP que ingresan o salen de las interfaces de un dispositivo de red. Permite analizar quién, cuándo, cómo y hacia dónde se está enviando tráfico a través de la infraestructura.",
+      "key_concepts": "• **Flow (Flujo):** Secuencia unidireccional de paquetes con campos clave idénticos.\n• **7 Key Fields (Campos Clave):** IP Origen, IP Destino, Puerto Origen, Puerto Destino, Tipo de Protocolo L3, ToS (Class of Service), e Interfaz Física de entrada.\n• **NetFlow Cache:** Memoria local del router donde se almacenan y consolidan las estadísticas de flujos activos.\n• **Timers (Active/Inactive):** Tiempos de exportación de flujos. Un flujo activo prolongado se exporta cada X minutos (default 30) y un flujo inactivo se purga inmediatamente.",
+      "architecture": "A medida que los paquetes pasan por el router, se revisan sus cabeceras. Si coincide con un flujo existente en el caché, se actualizan los contadores (bytes, paquetes). Si no existe, se crea una entrada en el caché. Al expirar un flujo, los registros se encapsulan en datagramas UDP (comúnmente puerto 2055 o 9995) y se envían hacia un servidor colector de NetFlow para su análisis y almacenamiento.",
+      "control_vs_data": "• **Plano de Control:** Configuración de monitores, exportadores y samplers desde la CLI o plantillas del orquestador.\n• **Plano de Datos:** Inspección de cabeceras de paquetes a velocidad de línea en los ASICs para alimentar la caché de NetFlow sin CPU overhead.",
+      "troubleshooting_strategy": "1. **Paso 1 (Exporter Reachability):** Verificar que el router tenga ruta L3 hacia el colector NetFlow y que el puerto UDP no esté bloqueado.\n2. **Paso 2 (Sampling Rate):** En enlaces de alta capacidad (10G/100G), configurar muestreo aleatorio (Random Sampled NetFlow, ej. 1 de 1000) para no saturar la CPU ni desbordar la tabla de caché.\n3. **Paso 3 (Timer Adjustments):** Asegurar que el Active Timer esté configurado a 1 minuto (60s) para evitar ráfagas de exportaciones y reportes inexactos.\n4. **Paso 4 (Source Interface):** Configurar siempre una interfaz origen estable (como Loopback0) para la exportación de paquetes UDP.",
+      "configuration_basics": "• Crear un Record (define qué medir), un Exporter (define a dónde enviar) y un Monitor (vincula el record y el exporter).\n• Aplicar el Monitor bajo la interfaz deseada indicando la dirección del tráfico (`input` o `output`)."
     },
-    "ipv6": {
-      "definition": "IPv6 (Internet Protocol Version 6) es la actualización del protocolo IP estándar diseñada para resolver el agotamiento de direcciones IPv4 al expandir el direccionamiento a 128 bits, simplificar la cabecera del paquete para mejorar el enrutamiento e integrar de forma nativa mecanismos de autoconfiguración y Neighbor Discovery.",
-      "key_concepts": "• **Link-Local Address (fe80::/10):** Dirección IP generada automáticamente en cada interfaz IPv6, válida únicamente dentro del segmento local de Capa 2.\n• **NDP (Neighbor Discovery Protocol):** Protocolo basado en ICMPv6 que reemplaza las funciones de ARP de IPv4.\n• **SLAAC (Stateless Address Autoconfiguration):** Permite que un cliente autoconfigure su IP y gateway combinando el prefijo anunciado por el router con su ID de interfaz local.\n• **Solicited-Node Multicast Address:** Dirección multicast especial utilizada por NDP para mapear direcciones IP a MAC de forma mucho más eficiente que el broadcast de ARP.",
-      "architecture": "IPv6 elimina el concepto de broadcast. En su lugar, el descubrimiento y la resolución de direcciones utilizan direcciones multicast específicas de nodo solicitado (`ff02::1:ff00:0/104`). Las adyacencias L2 se mantienen en una tabla Neighbor Cache que transiciona por estados (Incomplete, Reachable, Stale, Delay, Probe).",
-      "control_vs_data": "• **Plano de Control:** Mensajes ICMPv6 de Neighbor Solicitation (NS), Neighbor Advertisement (NA), Router Solicitation (RS) y Router Advertisement (RA).\n• **Plano de Datos:** Reenvío acelerado por hardware de paquetes IP con cabeceras IPv6 simplificadas de 40 bytes fijos.",
-      "troubleshooting_strategy": "1. **Paso 1 (Link-Local Ping):** Para validar conectividad básica punto a punto, hacer ping a la IP `fe80::` del vecino especificando la interfaz de salida.\n2. **Paso 2 (Neighbor Cache Check):** Revisar la tabla de vecinos (Neighbor Cache) para verificar que las direcciones MAC estén resueltas correctamente.\n3. **Paso 3 (Router Advertisement Filters):** Comprobar que no existan filtros o políticas bloqueando ICMPv6 en las interfaces, ya que esto rompería NDP y SLAAC por completo.\n4. **Paso 4 (IPv6 Routing Table):** Verificar que la tabla de rutas contenga la ruta por defecto IPv6 (`::/0`) apuntando a la dirección Link-Local del router gateway.",
-      "configuration_basics": "• Habilitar el enrutamiento IPv6 global (`ipv6 unicast-routing`).\n• Asignar direcciones IPv6 estáticas o configurar autoconfiguración (`ipv6 address autoconfig`).\n• Habilitar los Router Advertisements en la interfaz interna."
+    "nat": {
+      "definition": "Network Address Translation (NAT) es una tecnología que modifica las direcciones IP y puertos en las cabeceras de los paquetes IP mientras están en tránsito a través de un dispositivo de red. Su propósito principal es conservar el espacio de direccionamiento IPv4 público al permitir que múltiples hosts privados compartan un número limitado de direcciones públicas, además de ocultar la topología de red interna.",
+      "key_concepts": "• **Source NAT (SNAT):** Traduce la dirección IP origen de los paquetes (comúnmente usado para salida a Internet).\n• **Destination NAT (DNAT):** Traduce la dirección IP (y puerto) destino de los paquetes (comúnmente usado para publicar servidores internos).\n• **Static NAT (1:1):** Mapeo estático y bidireccional entre una IP privada y una IP pública dedicada.\n• **PAT / NAT Overload / Masquerade:** Tipo de Source NAT que traduce múltiples IPs privadas usando una sola IP pública y diferentes puertos TCP/UDP.\n• **Port Exhaustion:** Condición crítica donde se agotan los puertos efímeros disponibles para PAT, impidiendo nuevas conexiones.",
+      "architecture": "Los firewalls y routers mantienen una tabla de traducción de direcciones (NAT Session Table / Translation Table). Cuando llega el primer paquete de un flujo, el motor de NAT evalúa las reglas. Si hay coincidencia, crea una entrada de sesión y modifica el paquete (IP/Puerto). Los paquetes subsecuentes de la misma sesión se traducen de forma ultra rápida por hardware (fastpath) evitando re-evaluar las reglas. Al recibir el tráfico de retorno, el dispositivo realiza la traducción inversa consultando la misma sesión.",
+      "control_vs_data": "• **Plano de Control:** Definición de políticas, pools de direcciones, y la lógica inicial de asignación y creación de la sesión NAT en la CPU.\n• **Plano de Datos:** Sustitución en caliente de IPs/puertos y recalculación del checksum IP/TCP/UDP realizada por ASICs o procesadores de red a velocidad de línea.",
+      "troubleshooting_strategy": "1. **Paso 1 (Session Table):** Verificar si la sesión de traducción está registrada en la tabla de NAT con los puertos correctos.\n2. **Paso 2 (Resource Exhaustion):** Monitorear la utilización de puertos efímeros y el límite de sesiones del pool de NAT.\n3. **Paso 3 (Flow Trace):** Ejecutar depuración a nivel de flujo de paquetes (Flow Debug/Trace) para confirmar si el motor descarta el paquete o falla en traducirlo.\n4. **Paso 4 (Routing & Firewalls):** Asegurar que existan rutas de retorno para la IP pública traducida y que las políticas de seguridad permitan el tráfico post-NAT o pre-NAT según el vendor.",
+      "configuration_basics": "• Definir interfaces o zonas de confianza (Inside/Trust) y no confianza (Outside/Untrust).\n• Habilitar la regla de traducción (Source/Destination/Static) y asociarla a la interfaz de salida o pool público.\n• Crear las políticas de firewall correspondientes que permitan el paso de tráfico."
+    },
+    "segment_routing": {
+      "definition": "Segment Routing (SR) es una arquitectura de enrutamiento basada en la fuente (source routing) que utiliza la cabecera de un paquete para especificar la ruta completa que debe seguir. Reemplaza la necesidad de protocolos de señalización como LDP y RSVP-TE en el core MPLS.",
+      "key_concepts": "• **SID (Segment Identifier):** Identificador de 32 bits que representa una instrucción de enrutamiento (nodo, adjacencia, o servicio).\n• **SRGB (SR Global Block):** Rango de etiquetas MPLS reservado para los SIDs globales de la red.\n• **Prefix-SID:** SID asignado a un prefijo IP (ej. loopback) que permite enrutamiento por el IGP más corto.\n• **Adjacency-SID:** SID que fuerza el envío de tráfico a través de un enlace específico, útil para ingeniería de tráfico.",
+      "architecture": "En SR-MPLS, el router de ingreso (headend) impone una pila de etiquetas MPLS donde cada etiqueta representa un SID. Los routers intermedios realizan un POP (segmento consumido) o SWAP según el tipo de SID. El plano de control distribuye los SIDs mediante extensiones de IGP (OSPF/IS-IS) sin necesidad de LDP/RSVP.",
+      "control_vs_data": "• **Plano de Control:** IGP (OSPF/IS-IS) con extensiones SR para distribuir SIDs y SRGB. No requiere LDP/RSVP.\n• **Plano de Datos:** Reenvío MPLS basado en LFIB con operaciones de POP/SWAP según la pila de SIDs.",
+      "troubleshooting_strategy": "1. **Paso 1 (SRGB):** Verificar que todos los routers usen el mismo SRGB (ej. 16000-23999).\n2. **Paso 2 (IGP Extensions):** Confirmar que OSPF/IS-IS tengan habilitadas las extensiones SR y que los SIDs se propaguen.\n3. **Paso 3 (LFIB):** Validar que la LFIB contenga entradas para los Prefix-SIDs locales y remotos.",
+      "configuration_basics": "• Configurar el SRGB global en cada router.\n• Habilitar las extensiones SR en el proceso IGP.\n• Asignar un Prefix-SID único a la loopback principal."
+    },
+    "sdwan": {
+      "definition": "Software-Defined WAN (SD-WAN) es una arquitectura de red WAN definida por software que abstrae el hardware físico de transporte (MPLS, Internet, LTE) para construir una red overlay segura e inteligente, gestionada de forma centralizada a través de controladores de plano de control y de administración.",
+      "key_concepts": "• **Orchestrators (Controllers):** vManage (Administración/GUI), vSmart (Controlador de políticas y rutas BGP Overlay), vBond (Orquestador de autenticación inicial).\n• **TLOC (Transport Location):** Identificador único del puerto WAN físico del router (combina IP del puerto, color/transporte, y tipo de encapsulación).\n• **OMP (Overlay Management Protocol):** Protocolo de enrutamiento propietario que distribuye rutas de servicio, TLOCs y llaves IPsec entre los routers de borde.\n• **App-Aware Routing:** Selección dinámica de enlaces WAN en base al monitoreo en tiempo real de latencia, jitter y pérdida de paquetes.",
+      "architecture": "Los routers de borde (Edge) se registran dinámicamente con los controladores y establecen un plano de control seguro. Los routers construyen túneles IPsec de datos automáticos entre todos los TLOCs. OMP distribuye la topología, y BFD monitorea constantemente el rendimiento de cada túnel IPsec para mover el tráfico de aplicaciones de forma inteligente.",
+      "control_vs_data": "• **Plano de Control:** Intercambio de rutas y políticas OMP entre vSmart y los Edges sobre túneles seguros TLS/DTLS.\n• **Plano de Datos:** Reenvío cifrado de paquetes de usuarios sobre el mesh dinámico de túneles IPsec WAN (Data Plane Overlay).",
+      "troubleshooting_strategy": "1. **Paso 1 (Control Connections Status):** Verificar que el router Edge tenga sesiones activas hacia vManage, vSmart y vBond. Sin conexión de control, el Edge no recibirá políticas.\n2. **Paso 2 (BFD Session Flaps):** Analizar si hay caídas de BFD sobre los túneles IPsec, lo que indica pérdida de conectividad física L3 o atenuación severa en el enlace WAN.\n3. **Paso 3 (OMP Route Verification):** Comprobar que las redes locales de las sucursales sean aprendidas y anunciadas por OMP hacia el vSmart.\n4. **Paso 4 (Policy Matching):** Si el tráfico no utiliza el enlace WAN esperado, revisar la política central de App-Aware Routing instalada en el Edge.",
+      "configuration_basics": "• Configurar los parámetros del sistema (System IP, Site-ID, Organization Name).\n• Configurar las interfaces WAN físicas asignándoles un color TLOC y habilitando la encapsulación IPsec.\n• Levantar las conexiones de control hacia los controladores usando plantillas."
+    },
+    "pbr": {
+      "definition": "Policy-Based Routing (PBR) es una técnica que permite tomar decisiones de enrutamiento basadas en políticas definidas por el administrador de red. PBR permite desviar o redirigir paquetes basándose en criterios avanzados (como dirección IP origen, tipo de protocolo L4 o puerto de aplicación) en lugar de utilizar únicamente la tabla de enrutamiento estándar basada en la dirección IP destino.",
+      "key_concepts": "• **Route-Map:** Estructura condicional que agrupa las reglas de coincidencia (match) y las acciones a aplicar (set).\n• **Match Clause:** Define las condiciones del paquete (ej. `match ip address` haciendo referencia a una ACL).\n• **Set Clause:** Define la acción de desvío (ej. `set ip next-hop <ip>` o `set interface <int>`).\n• **Local Policy Routing:** PBR aplicado al tráfico generado internamente por la CPU del propio router.",
+      "architecture": "Cuando un paquete ingresa a una interfaz con PBR habilitado, el router evalúa secuencialmente las cláusulas del route-map. Si el paquete coincide con las condiciones de una cláusula, se ejecuta la acción `set` de inmediato y el paquete es reenviado. Si no coincide con ninguna cláusula, el paquete se enruta de forma normal utilizando el lookup tradicional de la RIB/FIB.",
+      "control_vs_data": "• **Plano de Control:** Definición de ACLs, route-maps y aplicación de las políticas a las interfaces de entrada.\n• **Plano de Datos:** Interceptación, análisis de cabeceras de paquetes entrantes y reescritura del siguiente salto en hardware (ASIC/TCAM).",
+      "troubleshooting_strategy": "1. **Paso 1 (ACL Match Verification):** Validar que la ACL de coincidencia tenga contadores activos (que esté haciendo match con el tráfico de origen real).\n2. **Paso 2 (Next-Hop Reachability):** Comprobar que el Next-Hop definido en la política esté activo y sea alcanzable. Si el next-hop está caído, PBR fallará silenciosamente y el router volverá a enrutar de forma normal.\n3. **Paso 3 (Interface Direction):** Asegurar que PBR esté aplicado en la interfaz de **entrada** de los paquetes. PBR no se puede aplicar a paquetes que están saliendo del router.\n4. **Paso 4 (PBR Statistics):** Monitorear la utilización de memoria TCAM, ya que reglas PBR excesivas o complejas pueden superar el límite de hardware y forzar el procesamiento por software (CPU).",
+      "configuration_basics": "• Crear una ACL indicando el tráfico origen y destino.\n• Definir un route-map con `match ip address <ACL>` y `set ip next-hop <IP_Salida>`.\n• Aplicar la política en la interfaz de entrada mediante `ip policy route-map <nombre>`."
+    },
+    "static": {
+      "definition": "El enrutamiento estático es la asignación manual de rutas de red en la tabla de enrutamiento de un dispositivo. A diferencia del enrutamiento dinámico, no se adapta automáticamente a cambios topológicos, por lo que requiere intervención administrativa para la redundancia. El diagnóstico incluye la presencia de rutas, inalcanzabilidad del siguiente salto y loops de resolución recursivos.",
+      "key_concepts": "• **RIB (Routing Information Base):** Tabla de enrutamiento que consolida todas las rutas aprendidas por todos los protocolos y rutas estáticas.\\n• **FIB (Forwarding Information Base):** Tabla de reenvío en el plano de datos que contiene únicamente las mejores rutas activas.\\n• **Longest Prefix Match (LPM):** Algoritmo de decisión que prefiere el prefijo más específico (máscara de red más larga) para reenviar un paquete.\\n• **Recursive Lookup:** Búsqueda en la tabla de rutas para resolver el siguiente salto físico cuando el siguiente salto configurado no está directamente conectado.",
+      "architecture": "El enrutamiento estático se procesa principalmente en el plano de control (RIB) donde se evalúa si el siguiente salto es alcanzable. Si es alcanzable, la ruta se instala en el plano de datos (FIB). En plataformas multi-vendor, la distancia administrativa o preferencia define la prioridad de la ruta estática frente a IGP/BGP.",
+      "control_vs_data": "• **Plano de Control:** Evaluación del estado de la interfaz de salida, resolución del siguiente salto recursivo e instalación de la ruta en la RIB.\\n• **Plano de Datos:** Reenvío del paquete a velocidad de línea mediante la coincidencia LPM en la FIB.",
+      "troubleshooting_strategy": "1. **Paso 1 (Route Presence):** Verificar si la ruta está configurada y activa en la tabla de rutas (RIB).\\n2. **Paso 2 (Next-Hop Reachability):** Validar si el siguiente salto es alcanzable mediante ping o si la interfaz de salida física está activa.\\n3. **Paso 3 (Recursive Resolution):** Comprobar si existe una ruta IGP/BGP para resolver el siguiente salto recursivo y descartar bucles recursivos.\\n4. **Paso 4 (Floating/Precedence):** Confirmar si hay otra ruta con mejor distancia administrativa/preferencia que esté ocultando la ruta estática.",
+      "configuration_basics": "• Definir la red de destino y máscara de red.\\n• Especificar la dirección IP del siguiente salto o la interfaz de salida física.\\n• Opcionalmente configurar una distancia administrativa/preferencia personalizada."
+    },
+    "dmvpn": {
+      "definition": "Dynamic Multipoint VPN (DMVPN) es una arquitectura de VPN multipunto de Cisco que permite establecer redes VPN dinámicas, seguras y escalables sobre redes públicas (Internet) utilizando una topología Hub-and-Spoke, con soporte para el establecimiento directo de túneles Spoke-to-Spoke sin transitar por el Hub.",
+      "key_concepts": "• **mGRE (Multipoint GRE):** Permite que una única interfaz de túnel GRE soporte múltiples túneles dinámicos reduciendo la configuración.\n• **NHRP (Next Hop Resolution Protocol):** Actúa como la base de datos tipo \"ARP\" que mapea la IP del túnel interna de los Spokes con su IP pública externa (NBMA).\n• **NBMA (Non-Broadcast Multi-Access):** Dirección IP pública real del dispositivo WAN.\n• **Spoke-to-Spoke Tunneling:** Capacidad de dos sucursales de comunicarse directamente resolviendo sus direcciones públicas a través del Hub.",
+      "architecture": "Los Spokes levantan un túnel mGRE permanente contra el Hub central y se registran en el servidor NHRP del Hub. Al enviar tráfico entre Spokes, el Spoke solicita la IP NBMA del Spoke destino al Hub a través de NHRP. Una vez resuelto, se negocia una asociación de seguridad IPsec directa y se establece un túnel directo dinámico sobre el cual fluyen los datos.",
+      "control_vs_data": "• **Plano de Control:** Registro NHRP, resolución de next-hops y negociación de llaves de cifrado IPsec (IKEv1/IKEv2) en software.\n• **Plano de Datos:** Encapsulación de tramas de datos del cliente en GRE y cifrado IPsec (ESP) con aceleración por hardware de cifrado.",
+      "troubleshooting_strategy": "1. **Paso 1 (NHRP Database):** Verificar en el Hub que los Spokes estén registrados en estado `dynamic` y ver sus IPs NBMA.\n2. **Paso 2 (IPsec Security Association):** Comprobar que el estado de ISAKMP/IPsec esté activo (`QM_IDLE` / `ACTIVE`).\n3. **Paso 3 (Routing over DMVPN):** Asegurar que las adyacencias del protocolo de enrutamiento (OSPF, EIGRP o BGP) se establezcan sobre las IPs del túnel. OSPF requiere cambiar la red a tipo point-to-multipoint.\n4. **Paso 4 (MTU/MSS Adjustments):** El doble overhead de GRE e IPsec requiere ajustar la MTU del túnel a 1400 bytes y el TCP MSS a 1360 bytes.",
+      "configuration_basics": "• Configurar interfaz Tunnel, asignarle una IP y establecer `tunnel mode gre multipoint`.\n• Habilitar NHRP, designar el NHS (Next Hop Server) del Hub central y mapear la IP del Hub a su dirección pública.\n• Configurar perfiles IPsec y asociarlos al túnel."
+    },
+    "eigrp": {
+      "definition": "Enhanced Interior Gateway Routing Protocol (EIGRP) es un protocolo de enrutamiento dinámico IGP vector-distancia avanzado (o híbrido) propietario de Cisco. Utiliza el algoritmo DUAL para calcular el camino más corto libre de bucles y ofrece convergencia extremadamente rápida.",
+      "key_concepts": "• **DUAL Algorithm:** Algoritmo matemático para calcular rutas libres de bucles en toda la topología.\n• **Successor / Feasible Successor:** El Successor es la mejor ruta activa para un prefijo. El Feasible Successor es una ruta de respaldo precalculada que cumple la condición de factibilidad.\n• **Reported Distance (RD) / Feasible Distance (FD):** RD es la métrica anunciada por el vecino. FD es la métrica local calculada hacia el destino.\n• **Feasibility Condition (Condición de Factibilidad):** Se cumple si la RD de un vecino es menor que la FD de la ruta actual.",
+      "architecture": "EIGRP establece adyacencias dinámicas mediante paquetes Hello multicast (224.0.0.10) en el protocolo de transporte IP 88. Intercambia actualizaciones de enrutamiento completas solo al inicio, y posteriormente envía únicamente actualizaciones parciales e incrementales limitadas cuando cambia la topología física, reduciendo el consumo de ancho de banda.",
+      "control_vs_data": "• **Plano de Control:** Envío de mensajes Hello, Update, Query y Reply sobre IP 88 y ejecución de DUAL en la CPU del router.\n• **Plano de Datos:** Reenvío de alta velocidad de paquetes IP basándose en la tabla FIB local.",
+      "troubleshooting_strategy": "1. **Paso 1 (AS & K-Values Mismatch):** Validar que el número de Sistema Autónomo y los coeficientes de métrica (K-Values) coincidan exactamente en ambos extremos de la sesión.\n2. **Paso 2 (Unicast/Multicast Reachability):** Comprobar que el tráfico multicast EIGRP (IP 224.0.0.10) no esté bloqueado. Si falla, las adyacencias no pasarán del estado inicial.\n3. **Paso 3 (Stuck In Active - SIA):** Ocurre si un router envía un Query para buscar una ruta alternativa y no recibe Reply de un vecino en 3 minutos. Requiere identificar cuál router intermedio está bloqueando los mensajes.\n4. **Paso 4 (MTU Issues):** Paquetes de actualización grandes pueden ser descartados si hay inconsistencias de MTU en el enlace.",
+      "configuration_basics": "• Levantar el proceso EIGRP con el número de AS (`router eigrp <AS>`).\n• Asociar las interfaces al proceso declarando los prefijos en la sección `network` con máscara wildcard.\n• Configurar `no auto-summary` para evitar la agregación automática de redes."
     },
     "ripv2": {
       "definition": "Routing Information Protocol version 2 (RIPv2) es un protocolo IGP vector-distancia que utiliza el número de saltos (hop count) como métrica. Es simple pero limitado a 15 saltos (16 = inalcanzable).",
@@ -118301,13 +120637,13 @@ const NET_TSHOOT_DATA = {
       "troubleshooting_strategy": "1. **Paso 1 (Timers):** Verificar que los timers (update, invalid, holddown, flush) coincidan en todos los routers.\n2. **Paso 2 (Split Horizon):** En topologías hub-and-spoke, desactivar split horizon si es necesario para propagar rutas.\n3. **Paso 3 (Autenticación):** Confirmar que la autenticación MD5 coincida entre vecinos, o desactivarla si hay mismatch.",
       "configuration_basics": "• Habilitar el proceso RIPv2 globalmente y bajo las interfaces de red.\n• Configurar redistribución de rutas estáticas o conectadas si es necesario.\n• Ajustar timers y habilitar autenticación MD5 para seguridad."
     },
-    "ccc_interface_switch": {
-      "definition": "CCC (Cross-Connect / Circuit Cross-Connect) es una tecnología que permite establecer circuitos dedicados de Capa 2 entre dos interfaces lógicas o físicas (locales en el mismo equipo, o remotas a través de un core MPLS, lo que se conoce como L2Circuit o Pseudowire) transportando tramas de red de forma transparente sin inspección de direcciones MAC.",
-      "key_concepts": "• **Local Cross-Connect:** Conexión estática directa punto a punto entre dos interfaces físicas en el mismo switch/router.\n• **Remote L2Circuit / Pseudowire:** Túnel virtual de capa 2 que emula la conexión física a través de una red de transporte MPLS.\n• **Virtual Circuit ID (VC-ID):** Identificador numérico único de 32 bits utilizado por ambos extremos para establecer el pseudowire.\n• **Control Word:** Cabecera opcional de 4 bytes insertada entre la etiqueta MPLS y la trama Ethernet para secuenciación y control.",
-      "architecture": "En un L2Circuit, la trama Ethernet entrante en el PE de origen se encapsula en una pila de etiquetas MPLS: una etiqueta interna (etiqueta de circuito virtual / VC label distribuida por Targeted LDP) y una etiqueta externa (etiqueta de transporte distribuida por IGP LDP/RSVP). El core MPLS conmuta el paquete basándose únicamente en la etiqueta de transporte.",
-      "control_vs_data": "• **Plano de Control:** Negociación y señalización del estado del pseudowire utilizando sesiones Targeted LDP (UDP 646) directas entre los routers PEs.\n• **Plano de Datos:** Encapsulación de tramas de cliente y conmutación de etiquetas MPLS en hardware de alta velocidad.",
-      "troubleshooting_strategy": "1. **Paso 1 (Targeted LDP Session):** Validar que la sesión Targeted LDP entre los PEs origen/destino esté en estado `Established`.\n2. **Paso 2 (VC-ID Mismatch):** Confirmar que el VC-ID y tipo de encapsulación (VLAN o Ethernet) coincida exactamente en ambos lados.\n3. **Paso 3 (Core MTU):** La MTU a lo largo del core MPLS debe ser lo suficientemente grande (típicamente >= 1526 bytes) para acomodar la trama Ethernet original del cliente más la cabecera MPLS y Control Word.\n4. **Paso 4 (Control Word Consistency):** Deshabilitar o habilitar control word en ambos extremos de forma consistente.",
-      "configuration_basics": "• Configurar interfaces en modo de encapsulación L2 (ej. `ethernet-ccc` o `vlan-ccc`).\n• Definir el circuito L2 especificando el peer IP remoto, el VC-ID y la interfaz L2 local asociada."
+    "noc_operaciones": {
+      "definition": "La **Zona NOC (Network Operations Center)** agrupa el flujo estándar de triage L1/L2, verificación de potencia óptica (DOM/DDM), validación de entrega a cliente (CE/PE) y diagnóstico rápido de caídas masivas o degradaciones de servicio en redes Enterprise y Carrier.",
+      "key_concepts": "• **Modelo de Triage por Capas (Bottom-Up):** Validar primero Capa 1 (energía, link, potencia Rx/Tx óptica, errores CRC), luego Capa 2 (VLAN, MAC, ARP/NDP) y finalmente Capa 3 (routing, ICMP, MTU).\n• **Presupuesto Óptico (Optical Power Budget):** Verificar niveles de recepción (Rx) dentro del rango del transceiver SFP/SFP+ (típico -3 dBm a -20 dBm en 10G-LR; -8 dBm a -27 dBm en GPON).\n• **Aislamiento de Falla (Demarcación):** Separar si la falla está en la red del cliente (LAN/CPE), en la última milla (fibra/ONT) o en el Core/Uplink del operador.\n• **Regla del Cambio Reciente:** Validar si hubo ventanas de mantenimiento, RFCs o cambios de configuración en las últimas 24 horas.",
+      "architecture": "Cadena de entrega típica: `Cliente (LAN/CPE)` ↔ `Demarcación (ONT / Switch Acceso / NID)` ↔ `Agregación (OLT / Switch Metro)` ↔ `PE / BNG (Enrutamiento L3 / VRF)` ↔ `Core / Internet`.",
+      "control_vs_data": "• **Plano de Control / Gestión:** SNMP, Syslog, SSH/NETCONF, telemetría DOM/DDM y sesiones de protocolo (LACP, OSPF, BGP).\n• **Plano de Datos:** Tráfico del cliente en interfaces físicas/subinterfaces, colas de QoS, contadores de descartes (input/output drops, CRC, FCS).",
+      "troubleshooting_strategy": "1. **Confirmar alcance:** ¿Afecta a un cliente, una tarjeta PON/puerto o un nodo completo?\n2. **Capa Física y Óptica:** Revisar estado del puerto, potencia Tx/Rx, errores CRC/input errors y flap de interfaz.\n3. **Capa 2 y ARP:** Confirmar aprendizaje de MAC del cliente en la VLAN correcta y resolución ARP/NDP.\n4. **Capa 3 y Rendimiento:** Probar ping con tamaño de paquete (DF bit para MTU), traceroute y revisar saturación de ancho de banda.",
+      "configuration_basics": "• Estandarizar descripciones de puertos (`CID | Cliente | Servicio`), habilitar logging con timestamps precisos (NTP), SNMP/telemetría y respaldo automático de configuraciones."
     },
     "evc": {
       "definition": "Ethernet Virtual Connection (EVC) es un servicio de transporte L2 punto-a-punto o multipunto definido por el estándar MEF que abstrae la red física subyacente para entregar circuitos Ethernet virtuales entre interfaces de usuario (UNI) con calidad de servicio garantizada (SLA).",
@@ -118316,6 +120652,14 @@ const NET_TSHOOT_DATA = {
       "control_vs_data": "• **Plano de Control:** Configuración de service instances, bridge domains, y políticas de clasificación/marcado.\n• **Plano de Datos:** Forwarding de tramas Ethernet basado en la clasificación de VLAN y el bridge domain asociado.",
       "troubleshooting_strategy": "1. **Paso 1 (Clasificación):** Verificar que la clasificación de tramas en el puerto UNI coincida con la VLAN esperada.\n2. **Paso 2 (Bridge Domain):** Confirmar que el bridge domain o service instance esté activo y asociado a las interfaces correctas.\n3. **Paso 3 (CoS/QoS):** Validar que el marcado de prioridad y los parámetros de CIR/EIR no descarten tráfico legítimo.",
       "configuration_basics": "• Crear un bridge domain o service instance con el ID del EVC.\n• Asociar el puerto UNI al bridge domain con la clasificación correcta (VLAN, CoS).\n• Configurar los parámetros de calidad (CIR, EIR) según el SLA del cliente."
+    },
+    "fiber_ont": {
+      "definition": "El aprovisionamiento de fibra óptica GPON ONT/ONU implica registrar y configurar el equipamiento de terminación óptica en las instalaciones del cliente (Optical Network Terminal) desde el nodo central (OLT). Su objetivo es autenticar el hardware óptico del cliente y habilitar los flujos de servicios L2/L3 asociados.",
+      "key_concepts": "• **ONT State Machine:** Estados por los que pasa la ONT en su negociación: O1 (Inicial), O3 (Serial detectado), O5 (Operativo en línea), O7 (Falla en el enlace).\n• **PLOAM (Physical Layer OAM):** Canal de comunicación fuera de banda de baja velocidad para la gestión óptica inicial y negociación de llaves.\n• **Alloc-ID / GEM Port:** Alloc-ID identifica un T-CONT para la asignación dinámica de ancho de banda. GEM Port identifica el túnel lógico de datos de usuario.\n• **Rogue ONT:** ONT defectuosa que transmite luz de forma continua fuera de su ranura de tiempo TDMA asignada, saturando el puerto PON y desconectando a todos los clientes del mismo hilo.",
+      "architecture": "El estándar GPON utiliza transmisión descendente a 1490nm y ascendente a 1310nm. La OLT asigna un identificador de ONT (ONU-ID) único durante la fase de descubrimiento cuando detecta el número de serie de hardware.",
+      "control_vs_data": "• **Plano de Control:** Autenticación óptica, negociación de perfiles DBA y configuración de puertos de servicio vía OMCI.\n• **Plano de Datos:** Conversión electro-óptica y encapsulación de tramas Ethernet en tramas GPON a velocidad de línea óptica.",
+      "troubleshooting_strategy": "1. **Paso 1 (Optical Link Budget):** Medir la potencia con un OPM. La atenuación típica de un splitter 1:64 no debe exceder los -25 dBm a -28 dBm. Valores peores causan desconexión.\n2. **Paso 2 (Rogue ONU Isolation):** Si todas las ONTs de un puerto PON caen a estado O1/O2, apagar administrativamente las ONTs una a una o usar un analizador PON para aislar la ONT dañada que emite luz continua.\n3. **Paso 3 (OMCI Provisioning Check):** Si la ONT llega a O5 pero el cliente no navega, verificar que los perfiles de GEM ports y Service Ports estén instalados en la OLT y que la VLAN de cliente esté permitida en el uplink.",
+      "configuration_basics": "• Buscar la ONT no aprovisionada en el puerto PON (`show onu unconfigured` u homólogo).\n• Registrar el Serial Number y ONU-ID asignado.\n• Asociar perfiles de línea y de tráfico para mapear las VLANs de servicios."
     },
     "mpbgp": {
       "definition": "Multiprotocol BGP (MP-BGP) es una extensión de Border Gateway Protocol (BGP) que le permite transportar información de alcanzabilidad de capa de red (NLRI) para múltiples protocolos de red y Address Families, tales como IPv6, VPNv4/VPNv6 (para L3VPNs), EVPN (para conmutación de Capa 2/3 sobre VXLAN) y tráfico Multicast.",
@@ -118333,53 +120677,29 @@ const NET_TSHOOT_DATA = {
       "troubleshooting_strategy": "1. **Paso 1 (Estado):** Verificar que un router esté en estado `Master` (VRRP) o `Active` (HSRP) y el otro en `Backup`.\n2. **Paso 2 (Hellos):** Confirmar que los Hellos se reciban en ambas direcciones (posible split-horizon o ACL bloqueando).\n3. **Paso 3 (Tracking):** Validar que el tracking de interfaces upstream funcione y reduzca la prioridad si la ruta falla.",
       "configuration_basics": "• Definir el grupo VRRP/HSRP con un ID y la VIP.\n• Configurar prioridades diferentes para activo y standby.\n• Habilitar preemption y tracking de interfaces upstream."
     },
-    "fiber_ont": {
-      "definition": "El aprovisionamiento de fibra óptica GPON ONT/ONU implica registrar y configurar el equipamiento de terminación óptica en las instalaciones del cliente (Optical Network Terminal) desde el nodo central (OLT). Su objetivo es autenticar el hardware óptico del cliente y habilitar los flujos de servicios L2/L3 asociados.",
-      "key_concepts": "• **ONT State Machine:** Estados por los que pasa la ONT en su negociación: O1 (Inicial), O3 (Serial detectado), O5 (Operativo en línea), O7 (Falla en el enlace).\n• **PLOAM (Physical Layer OAM):** Canal de comunicación fuera de banda de baja velocidad para la gestión óptica inicial y negociación de llaves.\n• **Alloc-ID / GEM Port:** Alloc-ID identifica un T-CONT para la asignación dinámica de ancho de banda. GEM Port identifica el túnel lógico de datos de usuario.\n• **Rogue ONT:** ONT defectuosa que transmite luz de forma continua fuera de su ranura de tiempo TDMA asignada, saturando el puerto PON y desconectando a todos los clientes del mismo hilo.",
-      "architecture": "El estándar GPON utiliza transmisión descendente a 1490nm y ascendente a 1310nm. La OLT asigna un identificador de ONT (ONU-ID) único durante la fase de descubrimiento cuando detecta el número de serie de hardware.",
-      "control_vs_data": "• **Plano de Control:** Autenticación óptica, negociación de perfiles DBA y configuración de puertos de servicio vía OMCI.\n• **Plano de Datos:** Conversión electro-óptica y encapsulación de tramas Ethernet en tramas GPON a velocidad de línea óptica.",
-      "troubleshooting_strategy": "1. **Paso 1 (Optical Link Budget):** Medir la potencia con un OPM. La atenuación típica de un splitter 1:64 no debe exceder los -25 dBm a -28 dBm. Valores peores causan desconexión.\n2. **Paso 2 (Rogue ONU Isolation):** Si todas las ONTs de un puerto PON caen a estado O1/O2, apagar administrativamente las ONTs una a una o usar un analizador PON para aislar la ONT dañada que emite luz continua.\n3. **Paso 3 (OMCI Provisioning Check):** Si la ONT llega a O5 pero el cliente no navega, verificar que los perfiles de GEM ports y Service Ports estén instalados en la OLT y que la VLAN de cliente esté permitida en el uplink.",
-      "configuration_basics": "• Buscar la ONT no aprovisionada en el puerto PON (`show onu unconfigured` u homólogo).\n• Registrar el Serial Number y ONU-ID asignado.\n• Asociar perfiles de línea y de tráfico para mapear las VLANs de servicios."
+    "adtran_ta5000": {
+      "definition": "El ADTRAN Total Access 5000 (TA5000) es un chasis multiservicio de acceso de alta densidad ampliamente implementado por operadores de telecomunicaciones para desplegar servicios de fibra óptica FTTH (GPON, XGS-PON) y banda ancha. Actúa como la OLT (Optical Line Terminal) central que gestiona la conectividad física de los clientes de fibra.",
+      "key_concepts": "• **GPON / XGS-PON:** Tecnologías de red óptica pasiva que comparten fibra óptica en configuraciones punto a multipunto (splitters).\n• **T-CONT (Transmission Container):** Clases de tráfico asignadas a la ONT para gestionar el ancho de banda aguas arriba (Upstream DBA).\n• **GEM Port (GPON Encapsulation Method):** Puerto lógico utilizado para encapsular tramas Ethernet y enviarlas sobre GPON.\n• **OMCI:** Protocolo de señalización estándar de control utilizado por la OLT para aprovisionar y configurar la ONT remotamente.",
+      "architecture": "El TA5000 utiliza tarjetas de servicio PON que se conectan a través de una red óptica de distribución (ODN) pasiva hacia las ONTs de clientes. Aguas abajo (Downstream), el tráfico se envía mediante difusión TDM (todas las ONTs reciben, pero solo procesan lo encriptado para su ID). Aguas arriba (Upstream), se utiliza TDMA con asignación dinámica de slots de tiempo (DBA) para evitar colisiones entre ONTs.",
+      "control_vs_data": "• **Plano de Control:** Gestión de estados de ONTs, provisión de perfiles OMCI, encriptación de GEM ports y asignación DBA en la CPU del módulo de control (SCM).\n• **Plano de Datos:** Conmutación e inserción/remoción de VLANs (Q-in-Q o Single Tag) a velocidad de línea en las tarjetas de servicio y puertos uplink.",
+      "troubleshooting_strategy": "1. **Paso 1 (Optical Power Levels):** Monitorear la potencia óptica de Tx/Rx. Los umbrales típicos GPON deben mantenerse entre -8 dBm y -27 dBm. Un nivel peor causa descartes de tramas.\n2. **Paso 2 (ONT State Machine):** Verificar que la ONT alcance el estado `O5` (Operation State). Si oscila en O3/O4, indica problemas de distancia, atenuación o serial duplicado.\n3. **Paso 3 (VLAN/Service Port mapping):** Confirmar que el Service Port en la OLT coincida con la VLAN de cliente y GEM port provisto.\n4. **Paso 4 (GEM Port Errors):** Verificar contadores BIP (Bit Interleaved Parity) para identificar errores físicos en el hilo de fibra.",
+      "configuration_basics": "• Registrar el Serial Number de la ONT en la interfaz GPON.\n• Asociar perfiles de línea y T-CONTs para limitar el ancho de banda.\n• Crear el Service Port para asociar la VLAN del cliente desde el puerto GPON al puerto de Uplink del switch."
     },
-    "sdwan": {
-      "definition": "Software-Defined WAN (SD-WAN) es una arquitectura de red WAN definida por software que abstrae el hardware físico de transporte (MPLS, Internet, LTE) para construir una red overlay segura e inteligente, gestionada de forma centralizada a través de controladores de plano de control y de administración.",
-      "key_concepts": "• **Orchestrators (Controllers):** vManage (Administración/GUI), vSmart (Controlador de políticas y rutas BGP Overlay), vBond (Orquestador de autenticación inicial).\n• **TLOC (Transport Location):** Identificador único del puerto WAN físico del router (combina IP del puerto, color/transporte, y tipo de encapsulación).\n• **OMP (Overlay Management Protocol):** Protocolo de enrutamiento propietario que distribuye rutas de servicio, TLOCs y llaves IPsec entre los routers de borde.\n• **App-Aware Routing:** Selección dinámica de enlaces WAN en base al monitoreo en tiempo real de latencia, jitter y pérdida de paquetes.",
-      "architecture": "Los routers de borde (Edge) se registran dinámicamente con los controladores y establecen un plano de control seguro. Los routers construyen túneles IPsec de datos automáticos entre todos los TLOCs. OMP distribuye la topología, y BFD monitorea constantemente el rendimiento de cada túnel IPsec para mover el tráfico de aplicaciones de forma inteligente.",
-      "control_vs_data": "• **Plano de Control:** Intercambio de rutas y políticas OMP entre vSmart y los Edges sobre túneles seguros TLS/DTLS.\n• **Plano de Datos:** Reenvío cifrado de paquetes de usuarios sobre el mesh dinámico de túneles IPsec WAN (Data Plane Overlay).",
-      "troubleshooting_strategy": "1. **Paso 1 (Control Connections Status):** Verificar que el router Edge tenga sesiones activas hacia vManage, vSmart y vBond. Sin conexión de control, el Edge no recibirá políticas.\n2. **Paso 2 (BFD Session Flaps):** Analizar si hay caídas de BFD sobre los túneles IPsec, lo que indica pérdida de conectividad física L3 o atenuación severa en el enlace WAN.\n3. **Paso 3 (OMP Route Verification):** Comprobar que las redes locales de las sucursales sean aprendidas y anunciadas por OMP hacia el vSmart.\n4. **Paso 4 (Policy Matching):** Si el tráfico no utiliza el enlace WAN esperado, revisar la política central de App-Aware Routing instalada en el Edge.",
-      "configuration_basics": "• Configurar los parámetros del sistema (System IP, Site-ID, Organization Name).\n• Configurar las interfaces WAN físicas asignándoles un color TLOC y habilitando la encapsulación IPsec.\n• Levantar las conexiones de control hacia los controladores usando plantillas."
+    "dhcp": {
+      "definition": "Dynamic Host Configuration Protocol (DHCP) es un protocolo cliente-servidor que automatiza la asignación de direcciones IP y parámetros de red a hosts. En entornos de proveedores e infraestructura, se utiliza ampliamente el mecanismo DHCP Relay (o Helper Address) para reenviar las solicitudes broadcast DHCP a través de subredes hacia un servidor centralizado de DHCP.",
+      "key_concepts": "• **DORA Process:** Discover (broadcast cliente), Offer (unicast/broadcast servidor), Request (broadcast cliente), Acknowledge (unicast/broadcast servidor).\n• **DHCP Relay Agent (Helper):** Dispositivo de Capa 3 que reenvía solicitudes de DHCP de clientes remotos hacia servidores en otras subredes.\n• **Giaddr (Gateway IP Address):** Campo insertado por el Relay Agent que indica al servidor DHCP el segmento de red desde el cual proviene el cliente para que el servidor seleccione la IP del pool correcto.\n• **Option 82:** Información de agente de relevo (Circuit-ID, Remote-ID) inyectada en la solicitud para aplicar políticas y asociar al cliente con un puerto físico o VLAN específica.",
+      "architecture": "DHCP opera en la Capa 7 utilizando UDP como protocolo de transporte en los puertos 67 (servidor y relay) y 68 (cliente). El Relay Agent convierte las tramas broadcast de Discover/Request en paquetes unicast dirigidos directamente a las IPs de los servidores DHCP configurados, poblando el campo `giaddr` con la IP de la interfaz L3 donde se recibió el broadcast.",
+      "control_vs_data": "• **Plano de Control:** Gestión de pools, tiempos de concesión (lease time), exclusión de direcciones y asignación de bindings dinámicos.\n• **Plano de Datos:** Transmisión y reenvío L3 de paquetes de configuración UDP.",
+      "troubleshooting_strategy": "1. **Paso 1 (Giaddr & Reachability):** Validar que la interfaz L3 (SVI, subinterfaz) del cliente tenga asignada la IP correcta y conectividad hacia el servidor DHCP.\n2. **Paso 2 (Helpers & Firewalls):** Asegurar que la ip de helper apunte a la IP real del servidor y que los firewalls permitan UDP 67 y 68.\n3. **Paso 3 (Option 82 Validation):** Comprobar si el servidor DHCP requiere o rechaza Option 82. Algunos servidores descartan paquetes si la Option 82 es inconsistente.\n4. **Paso 4 (Pool Capacity):** Verificar en el servidor que el pool de direcciones no esté saturado (sin IPs disponibles).",
+      "configuration_basics": "• Configurar el servidor DHCP o definir la IP del helper/relay en la interfaz L3 local que recibe el broadcast del cliente (`ip helper-address <ip_servidor>` en Cisco).\n• Habilitar el procesamiento de Option 82 globalmente si se requiere identificar los puertos físicos de origen."
     },
-    "static": {
-      "definition": "El enrutamiento estático es la asignación manual de rutas de red en la tabla de enrutamiento de un dispositivo. A diferencia del enrutamiento dinámico, no se adapta automáticamente a cambios topológicos, por lo que requiere intervención administrativa para la redundancia. El diagnóstico incluye la presencia de rutas, inalcanzabilidad del siguiente salto y loops de resolución recursivos.",
-      "key_concepts": "• **RIB (Routing Information Base):** Tabla de enrutamiento que consolida todas las rutas aprendidas por todos los protocolos y rutas estáticas.\\n• **FIB (Forwarding Information Base):** Tabla de reenvío en el plano de datos que contiene únicamente las mejores rutas activas.\\n• **Longest Prefix Match (LPM):** Algoritmo de decisión que prefiere el prefijo más específico (máscara de red más larga) para reenviar un paquete.\\n• **Recursive Lookup:** Búsqueda en la tabla de rutas para resolver el siguiente salto físico cuando el siguiente salto configurado no está directamente conectado.",
-      "architecture": "El enrutamiento estático se procesa principalmente en el plano de control (RIB) donde se evalúa si el siguiente salto es alcanzable. Si es alcanzable, la ruta se instala en el plano de datos (FIB). En plataformas multi-vendor, la distancia administrativa o preferencia define la prioridad de la ruta estática frente a IGP/BGP.",
-      "control_vs_data": "• **Plano de Control:** Evaluación del estado de la interfaz de salida, resolución del siguiente salto recursivo e instalación de la ruta en la RIB.\\n• **Plano de Datos:** Reenvío del paquete a velocidad de línea mediante la coincidencia LPM en la FIB.",
-      "troubleshooting_strategy": "1. **Paso 1 (Route Presence):** Verificar si la ruta está configurada y activa en la tabla de rutas (RIB).\\n2. **Paso 2 (Next-Hop Reachability):** Validar si el siguiente salto es alcanzable mediante ping o si la interfaz de salida física está activa.\\n3. **Paso 3 (Recursive Resolution):** Comprobar si existe una ruta IGP/BGP para resolver el siguiente salto recursivo y descartar bucles recursivos.\\n4. **Paso 4 (Floating/Precedence):** Confirmar si hay otra ruta con mejor distancia administrativa/preferencia que esté ocultando la ruta estática.",
-      "configuration_basics": "• Definir la red de destino y máscara de red.\\n• Especificar la dirección IP del siguiente salto o la interfaz de salida física.\\n• Opcionalmente configurar una distancia administrativa/preferencia personalizada."
-    },
-    "eigrp": {
-      "definition": "Enhanced Interior Gateway Routing Protocol (EIGRP) es un protocolo de enrutamiento dinámico IGP vector-distancia avanzado (o híbrido) propietario de Cisco. Utiliza el algoritmo DUAL para calcular el camino más corto libre de bucles y ofrece convergencia extremadamente rápida.",
-      "key_concepts": "• **DUAL Algorithm:** Algoritmo matemático para calcular rutas libres de bucles en toda la topología.\n• **Successor / Feasible Successor:** El Successor es la mejor ruta activa para un prefijo. El Feasible Successor es una ruta de respaldo precalculada que cumple la condición de factibilidad.\n• **Reported Distance (RD) / Feasible Distance (FD):** RD es la métrica anunciada por el vecino. FD es la métrica local calculada hacia el destino.\n• **Feasibility Condition (Condición de Factibilidad):** Se cumple si la RD de un vecino es menor que la FD de la ruta actual.",
-      "architecture": "EIGRP establece adyacencias dinámicas mediante paquetes Hello multicast (224.0.0.10) en el protocolo de transporte IP 88. Intercambia actualizaciones de enrutamiento completas solo al inicio, y posteriormente envía únicamente actualizaciones parciales e incrementales limitadas cuando cambia la topología física, reduciendo el consumo de ancho de banda.",
-      "control_vs_data": "• **Plano de Control:** Envío de mensajes Hello, Update, Query y Reply sobre IP 88 y ejecución de DUAL en la CPU del router.\n• **Plano de Datos:** Reenvío de alta velocidad de paquetes IP basándose en la tabla FIB local.",
-      "troubleshooting_strategy": "1. **Paso 1 (AS & K-Values Mismatch):** Validar que el número de Sistema Autónomo y los coeficientes de métrica (K-Values) coincidan exactamente en ambos extremos de la sesión.\n2. **Paso 2 (Unicast/Multicast Reachability):** Comprobar que el tráfico multicast EIGRP (IP 224.0.0.10) no esté bloqueado. Si falla, las adyacencias no pasarán del estado inicial.\n3. **Paso 3 (Stuck In Active - SIA):** Ocurre si un router envía un Query para buscar una ruta alternativa y no recibe Reply de un vecino en 3 minutos. Requiere identificar cuál router intermedio está bloqueando los mensajes.\n4. **Paso 4 (MTU Issues):** Paquetes de actualización grandes pueden ser descartados si hay inconsistencias de MTU en el enlace.",
-      "configuration_basics": "• Levantar el proceso EIGRP con el número de AS (`router eigrp <AS>`).\n• Asociar las interfaces al proceso declarando los prefijos en la sección `network` con máscara wildcard.\n• Configurar `no auto-summary` para evitar la agregación automática de redes."
-    },
-    "nat": {
-      "definition": "Network Address Translation (NAT) es una tecnología que modifica las direcciones IP y puertos en las cabeceras de los paquetes IP mientras están en tránsito a través de un dispositivo de red. Su propósito principal es conservar el espacio de direccionamiento IPv4 público al permitir que múltiples hosts privados compartan un número limitado de direcciones públicas, además de ocultar la topología de red interna.",
-      "key_concepts": "• **Source NAT (SNAT):** Traduce la dirección IP origen de los paquetes (comúnmente usado para salida a Internet).\n• **Destination NAT (DNAT):** Traduce la dirección IP (y puerto) destino de los paquetes (comúnmente usado para publicar servidores internos).\n• **Static NAT (1:1):** Mapeo estático y bidireccional entre una IP privada y una IP pública dedicada.\n• **PAT / NAT Overload / Masquerade:** Tipo de Source NAT que traduce múltiples IPs privadas usando una sola IP pública y diferentes puertos TCP/UDP.\n• **Port Exhaustion:** Condición crítica donde se agotan los puertos efímeros disponibles para PAT, impidiendo nuevas conexiones.",
-      "architecture": "Los firewalls y routers mantienen una tabla de traducción de direcciones (NAT Session Table / Translation Table). Cuando llega el primer paquete de un flujo, el motor de NAT evalúa las reglas. Si hay coincidencia, crea una entrada de sesión y modifica el paquete (IP/Puerto). Los paquetes subsecuentes de la misma sesión se traducen de forma ultra rápida por hardware (fastpath) evitando re-evaluar las reglas. Al recibir el tráfico de retorno, el dispositivo realiza la traducción inversa consultando la misma sesión.",
-      "control_vs_data": "• **Plano de Control:** Definición de políticas, pools de direcciones, y la lógica inicial de asignación y creación de la sesión NAT en la CPU.\n• **Plano de Datos:** Sustitución en caliente de IPs/puertos y recalculación del checksum IP/TCP/UDP realizada por ASICs o procesadores de red a velocidad de línea.",
-      "troubleshooting_strategy": "1. **Paso 1 (Session Table):** Verificar si la sesión de traducción está registrada en la tabla de NAT con los puertos correctos.\n2. **Paso 2 (Resource Exhaustion):** Monitorear la utilización de puertos efímeros y el límite de sesiones del pool de NAT.\n3. **Paso 3 (Flow Trace):** Ejecutar depuración a nivel de flujo de paquetes (Flow Debug/Trace) para confirmar si el motor descarta el paquete o falla en traducirlo.\n4. **Paso 4 (Routing & Firewalls):** Asegurar que existan rutas de retorno para la IP pública traducida y que las políticas de seguridad permitan el tráfico post-NAT o pre-NAT según el vendor.",
-      "configuration_basics": "• Definir interfaces o zonas de confianza (Inside/Trust) y no confianza (Outside/Untrust).\n• Habilitar la regla de traducción (Source/Destination/Static) y asociarla a la interfaz de salida o pool público.\n• Crear las políticas de firewall correspondientes que permitan el paso de tráfico."
-    },
-    "pbr": {
-      "definition": "Policy-Based Routing (PBR) es una técnica que permite tomar decisiones de enrutamiento basadas en políticas definidas por el administrador de red. PBR permite desviar o redirigir paquetes basándose en criterios avanzados (como dirección IP origen, tipo de protocolo L4 o puerto de aplicación) en lugar de utilizar únicamente la tabla de enrutamiento estándar basada en la dirección IP destino.",
-      "key_concepts": "• **Route-Map:** Estructura condicional que agrupa las reglas de coincidencia (match) y las acciones a aplicar (set).\n• **Match Clause:** Define las condiciones del paquete (ej. `match ip address` haciendo referencia a una ACL).\n• **Set Clause:** Define la acción de desvío (ej. `set ip next-hop <ip>` o `set interface <int>`).\n• **Local Policy Routing:** PBR aplicado al tráfico generado internamente por la CPU del propio router.",
-      "architecture": "Cuando un paquete ingresa a una interfaz con PBR habilitado, el router evalúa secuencialmente las cláusulas del route-map. Si el paquete coincide con las condiciones de una cláusula, se ejecuta la acción `set` de inmediato y el paquete es reenviado. Si no coincide con ninguna cláusula, el paquete se enruta de forma normal utilizando el lookup tradicional de la RIB/FIB.",
-      "control_vs_data": "• **Plano de Control:** Definición de ACLs, route-maps y aplicación de las políticas a las interfaces de entrada.\n• **Plano de Datos:** Interceptación, análisis de cabeceras de paquetes entrantes y reescritura del siguiente salto en hardware (ASIC/TCAM).",
-      "troubleshooting_strategy": "1. **Paso 1 (ACL Match Verification):** Validar que la ACL de coincidencia tenga contadores activos (que esté haciendo match con el tráfico de origen real).\n2. **Paso 2 (Next-Hop Reachability):** Comprobar que el Next-Hop definido en la política esté activo y sea alcanzable. Si el next-hop está caído, PBR fallará silenciosamente y el router volverá a enrutar de forma normal.\n3. **Paso 3 (Interface Direction):** Asegurar que PBR esté aplicado en la interfaz de **entrada** de los paquetes. PBR no se puede aplicar a paquetes que están saliendo del router.\n4. **Paso 4 (PBR Statistics):** Monitorear la utilización de memoria TCAM, ya que reglas PBR excesivas o complejas pueden superar el límite de hardware y forzar el procesamiento por software (CPU).",
-      "configuration_basics": "• Crear una ACL indicando el tráfico origen y destino.\n• Definir un route-map con `match ip address <ACL>` y `set ip next-hop <IP_Salida>`.\n• Aplicar la política en la interfaz de entrada mediante `ip policy route-map <nombre>`."
+    "bfd": {
+      "definition": "Bidirectional Forwarding Detection (BFD) es un protocolo de detección rápida de fallas de enlace diseñado para proporcionar tiempos de convergencia ultra rápidos (sub-segundo) para protocolos de enrutamiento como BGP, OSPF, IS-IS. Su único objetivo es detectar fallas de conectividad bidireccional en el camino de datos.",
+      "key_concepts": "• **Hello Interval (Mínimo Transmit/Receive):** Tiempo en milisegundos entre paquetes de control BFD.\n• **Detection Multiplier:** Número de hellos perdidos seguidos antes de declarar el enlace como caído (down).\n• **Async Mode:** Modo por defecto donde ambos extremos envían hellos periódicos.\n• **Echo Function:** Función donde se envían paquetes de eco con la IP de origen del propio router para validar el plano de datos del switch adyacente sin procesar BFD en la CPU del vecino.",
+      "architecture": "BFD funciona encapsulado en UDP (puerto 3784 para enlaces simples de un solo salto, y puerto 3785 para múltiples saltos). Es independiente de los protocolos de capa de red y enrutamiento, pero interactúa con ellos: al caerse la sesión BFD, este notifica de inmediato a BGP/OSPF para que boten sus adyacencias de inmediato en lugar de esperar a que expiren los keepalives tradicionalmente.",
+      "control_vs_data": "• **Plano de Control:** Negociación inicial de los timers y estados de sesión BFD ejecutada por el software principal.\n• **Plano de Datos:** Procesamiento ultrarrápido y periódico de paquetes Hello UDP (a menudo implementado directamente en ASICs de las linecards en routers de gama alta para evitar sobrecargar el procesador principal).",
+      "troubleshooting_strategy": "1. **Paso 1 (Timer Alignment):** Validar que los timers configurados en ambos extremos sean soportados por el hardware local.\n2. **Paso 2 (UDP Reachability):** Confirmar que no existan ACLs o firewalls bloqueando el tráfico UDP puerto 3784/3785.\n3. **Paso 3 (Interface Status):** Verificar si la interfaz física reporta flaps de capa 1 que puedan interrumpir las ráfagas BFD.\n4. **Paso 4 (Control Plane Load):** Si la CPU del router está muy alta, BFD puede expirar falsamente (flapping) si no está descargado en hardware.",
+      "configuration_basics": "• Habilitar BFD bajo la interfaz física o lógica implicada.\n• Configurar el intervalo mínimo de transmisión (`min-tx-interval`), de recepción (`min-rx-interval`) y el multiplicador (`multiplier`).\n• Asociar BFD al protocolo de enrutamiento deseado (ej. `bfd` bajo el proceso OSPF o grupo BGP)."
     },
     "switch_l2": {
       "definition": "La conmutación de Capa 2 (L2 Switching) es el proceso de reenvío de tramas Ethernet dentro del mismo segmento de red física basándose en las direcciones MAC destino. Incluye el etiquetado de VLANs para segmentar redes virtuales y la agregación de enlaces físicos (LACP) para incrementar el ancho de banda y proporcionar redundancia.",
@@ -118389,45 +120709,13 @@ const NET_TSHOOT_DATA = {
       "troubleshooting_strategy": "1. **Paso 1 (LACP Negotiation Check):** Validar que las interfaces del EtherChannel estén agrupadas y que LACP esté en estado `u` (in_use) mediante la CLI.\n2. **Paso 2 (VLAN Mismatches):** Confirmar que las VLANs permitidas en el enlace Trunk coincidan de manera exacta en ambos extremos físicos.\n3. **Paso 3 (MAC Flapping):** Si una dirección MAC oscila rápidamente entre diferentes puertos físicos, indica la presencia de un bucle de Capa 2 activo o problemas de direccionamiento.\n4. **Paso 4 (EtherChannel Hashing):** Si hay desbalance de tráfico entre los enlaces del EtherChannel, ajustar el algoritmo de balanceo de carga (hashing) para incluir IPs y puertos en lugar de solo MACs.",
       "configuration_basics": "• Crear las VLANs deseadas en el switch.\n• Configurar puertos Trunk permitiendo el paso de las VLANs específicas.\n• Crear los canales de agregación asociando las interfaces físicas a un grupo LACP en modo `active`."
     },
-    "dmvpn": {
-      "definition": "Dynamic Multipoint VPN (DMVPN) es una arquitectura de VPN multipunto de Cisco que permite establecer redes VPN dinámicas, seguras y escalables sobre redes públicas (Internet) utilizando una topología Hub-and-Spoke, con soporte para el establecimiento directo de túneles Spoke-to-Spoke sin transitar por el Hub.",
-      "key_concepts": "• **mGRE (Multipoint GRE):** Permite que una única interfaz de túnel GRE soporte múltiples túneles dinámicos reduciendo la configuración.\n• **NHRP (Next Hop Resolution Protocol):** Actúa como la base de datos tipo \"ARP\" que mapea la IP del túnel interna de los Spokes con su IP pública externa (NBMA).\n• **NBMA (Non-Broadcast Multi-Access):** Dirección IP pública real del dispositivo WAN.\n• **Spoke-to-Spoke Tunneling:** Capacidad de dos sucursales de comunicarse directamente resolviendo sus direcciones públicas a través del Hub.",
-      "architecture": "Los Spokes levantan un túnel mGRE permanente contra el Hub central y se registran en el servidor NHRP del Hub. Al enviar tráfico entre Spokes, el Spoke solicita la IP NBMA del Spoke destino al Hub a través de NHRP. Una vez resuelto, se negocia una asociación de seguridad IPsec directa y se establece un túnel directo dinámico sobre el cual fluyen los datos.",
-      "control_vs_data": "• **Plano de Control:** Registro NHRP, resolución de next-hops y negociación de llaves de cifrado IPsec (IKEv1/IKEv2) en software.\n• **Plano de Datos:** Encapsulación de tramas de datos del cliente en GRE y cifrado IPsec (ESP) con aceleración por hardware de cifrado.",
-      "troubleshooting_strategy": "1. **Paso 1 (NHRP Database):** Verificar en el Hub que los Spokes estén registrados en estado `dynamic` y ver sus IPs NBMA.\n2. **Paso 2 (IPsec Security Association):** Comprobar que el estado de ISAKMP/IPsec esté activo (`QM_IDLE` / `ACTIVE`).\n3. **Paso 3 (Routing over DMVPN):** Asegurar que las adyacencias del protocolo de enrutamiento (OSPF, EIGRP o BGP) se establezcan sobre las IPs del túnel. OSPF requiere cambiar la red a tipo point-to-multipoint.\n4. **Paso 4 (MTU/MSS Adjustments):** El doble overhead de GRE e IPsec requiere ajustar la MTU del túnel a 1400 bytes y el TCP MSS a 1360 bytes.",
-      "configuration_basics": "• Configurar interfaz Tunnel, asignarle una IP y establecer `tunnel mode gre multipoint`.\n• Habilitar NHRP, designar el NHS (Next Hop Server) del Hub central y mapear la IP del Hub a su dirección pública.\n• Configurar perfiles IPsec y asociarlos al túnel."
-    },
-    "noc_operaciones": {
-      "definition": "La **Zona NOC (Network Operations Center)** agrupa el flujo estándar de triage L1/L2, verificación de potencia óptica (DOM/DDM), validación de entrega a cliente (CE/PE) y diagnóstico rápido de caídas masivas o degradaciones de servicio en redes Enterprise y Carrier.",
-      "key_concepts": "• **Modelo de Triage por Capas (Bottom-Up):** Validar primero Capa 1 (energía, link, potencia Rx/Tx óptica, errores CRC), luego Capa 2 (VLAN, MAC, ARP/NDP) y finalmente Capa 3 (routing, ICMP, MTU).\n• **Presupuesto Óptico (Optical Power Budget):** Verificar niveles de recepción (Rx) dentro del rango del transceiver SFP/SFP+ (típico -3 dBm a -20 dBm en 10G-LR; -8 dBm a -27 dBm en GPON).\n• **Aislamiento de Falla (Demarcación):** Separar si la falla está en la red del cliente (LAN/CPE), en la última milla (fibra/ONT) o en el Core/Uplink del operador.\n• **Regla del Cambio Reciente:** Validar si hubo ventanas de mantenimiento, RFCs o cambios de configuración en las últimas 24 horas.",
-      "architecture": "Cadena de entrega típica: `Cliente (LAN/CPE)` ↔ `Demarcación (ONT / Switch Acceso / NID)` ↔ `Agregación (OLT / Switch Metro)` ↔ `PE / BNG (Enrutamiento L3 / VRF)` ↔ `Core / Internet`.",
-      "control_vs_data": "• **Plano de Control / Gestión:** SNMP, Syslog, SSH/NETCONF, telemetría DOM/DDM y sesiones de protocolo (LACP, OSPF, BGP).\n• **Plano de Datos:** Tráfico del cliente en interfaces físicas/subinterfaces, colas de QoS, contadores de descartes (input/output drops, CRC, FCS).",
-      "troubleshooting_strategy": "1. **Confirmar alcance:** ¿Afecta a un cliente, una tarjeta PON/puerto o un nodo completo?\n2. **Capa Física y Óptica:** Revisar estado del puerto, potencia Tx/Rx, errores CRC/input errors y flap de interfaz.\n3. **Capa 2 y ARP:** Confirmar aprendizaje de MAC del cliente en la VLAN correcta y resolución ARP/NDP.\n4. **Capa 3 y Rendimiento:** Probar ping con tamaño de paquete (DF bit para MTU), traceroute y revisar saturación de ancho de banda.",
-      "configuration_basics": "• Estandarizar descripciones de puertos (`CID | Cliente | Servicio`), habilitar logging con timestamps precisos (NTP), SNMP/telemetría y respaldo automático de configuraciones."
-    },
-    "aaa": {
-      "definition": "AAA (Authentication, Authorization, and Accounting) es un marco de trabajo de seguridad para controlar de forma centralizada el acceso a los recursos de red. Autentica quién intenta acceder, Autoriza qué privilegios o comandos tiene permitidos ejecutar, y realiza la Auditoría (Accounting) registrando las acciones realizadas para fines de cumplimiento.",
-      "key_concepts": "• **TACACS+:** Protocolo propietario de Cisco basado en TCP (puerto 49). Cifra el paquete completo y separa las funciones de Autenticación, Autorización y Auditoría.\n• **RADIUS:** Protocolo estándar de la industria basado en UDP (puertos 1812/1813). Cifra únicamente la contraseña y combina la Autenticación y Autorización en un solo paso.\n• **Method List:** Lista ordenada de métodos (ej. tacacs, luego local, luego line) que el dispositivo evalúa para autenticar a un usuario.",
-      "architecture": "El dispositivo de red actúa como Network Access Server (NAS), interactuando con el usuario cliente y traduciendo la sesión a peticiones hacia los servidores AAA centralizados (como Cisco ISE, ClearPass o TACACS GUI) que contienen la base de datos de usuarios y políticas.",
-      "control_vs_data": "• **Plano de Control:** Validación de accesos administrativos, autorización de comandos CLI y envío de registros de contabilidad.\n• **Plano de Datos:** No se ve afectado directamente, pero las políticas de autorización pueden empujar atributos (como VLANs, ACLs) que controlen el plano de datos de los puertos de usuarios.",
-      "troubleshooting_strategy": "1. **Paso 1 (Server Reachability):** Comprobar conectividad L3 y puerto TCP 49 (TACACS) o UDP 1812/1813 (RADIUS) hacia el servidor.\n2. **Paso 2 (Shared Secret):** Validar que la clave compartida (shared secret) coincida exactamente en el dispositivo de red y en el servidor AAA.\n3. **Paso 3 (Local Failback):** Asegurar que exista un método local al final de la lista de métodos para no perder acceso administrativo en caso de caída del servidor central.\n4. **Paso 4 (Debug Application):** Utilizar depuración detallada (ej. `debug tacacs`) para analizar el intercambio de paquetes y los códigos de respuesta del servidor.",
-      "configuration_basics": "• Habilitar aaa globalmente (`aaa new-model`).\n• Definir los hosts de los servidores con sus llaves de cifrado.\n• Crear las listas de métodos para autenticación (`aaa authentication login ...`), autorización (`aaa authorization exec ...`) y accounting."
-    },
-    "segment_routing": {
-      "definition": "Segment Routing (SR) es una arquitectura de enrutamiento basada en la fuente (source routing) que utiliza la cabecera de un paquete para especificar la ruta completa que debe seguir. Reemplaza la necesidad de protocolos de señalización como LDP y RSVP-TE en el core MPLS.",
-      "key_concepts": "• **SID (Segment Identifier):** Identificador de 32 bits que representa una instrucción de enrutamiento (nodo, adjacencia, o servicio).\n• **SRGB (SR Global Block):** Rango de etiquetas MPLS reservado para los SIDs globales de la red.\n• **Prefix-SID:** SID asignado a un prefijo IP (ej. loopback) que permite enrutamiento por el IGP más corto.\n• **Adjacency-SID:** SID que fuerza el envío de tráfico a través de un enlace específico, útil para ingeniería de tráfico.",
-      "architecture": "En SR-MPLS, el router de ingreso (headend) impone una pila de etiquetas MPLS donde cada etiqueta representa un SID. Los routers intermedios realizan un POP (segmento consumido) o SWAP según el tipo de SID. El plano de control distribuye los SIDs mediante extensiones de IGP (OSPF/IS-IS) sin necesidad de LDP/RSVP.",
-      "control_vs_data": "• **Plano de Control:** IGP (OSPF/IS-IS) con extensiones SR para distribuir SIDs y SRGB. No requiere LDP/RSVP.\n• **Plano de Datos:** Reenvío MPLS basado en LFIB con operaciones de POP/SWAP según la pila de SIDs.",
-      "troubleshooting_strategy": "1. **Paso 1 (SRGB):** Verificar que todos los routers usen el mismo SRGB (ej. 16000-23999).\n2. **Paso 2 (IGP Extensions):** Confirmar que OSPF/IS-IS tengan habilitadas las extensiones SR y que los SIDs se propaguen.\n3. **Paso 3 (LFIB):** Validar que la LFIB contenga entradas para los Prefix-SIDs locales y remotos.",
-      "configuration_basics": "• Configurar el SRGB global en cada router.\n• Habilitar las extensiones SR en el proceso IGP.\n• Asignar un Prefix-SID único a la loopback principal."
-    },
-    "seguridad": {
-      "definition": "Seguridad de red a nivel de infraestructura incluye el control de acceso a puertos (NAC), filtrado de tráfico mediante ACLs, y cifrado de enlaces con MACsec para proteger la confidencialidad e integridad de los datos en tránsito.",
-      "key_concepts": "• **ACL (Access Control List):** Reglas de filtrado de tráfico basadas en direcciones IP, puertos, protocolos o VLANs.\n• **802.1X (Port-Based NAC):** Mecanismo de autenticación de dispositivos antes de permitir el acceso a la red mediante un servidor RADIUS.\n• **MACsec (IEEE 802.1AE):** Cifrado de Capa 2 que protege tramas Ethernet entre dos dispositivos físicos.\n• **DHCP Snooping:** Función de seguridad que valida mensajes DHCP y construye una tabla de bindings confiables.",
-      "architecture": "Las ACLs se evalúan secuencialmente en hardware (TCAM) para permitir o denegar tráfico. 802.1X utiliza el protocolo EAPOL para intercambiar credenciales entre el supplicant (cliente), el authenticator (switch) y el authentication server (RADIUS). MACsec cifra el payload Ethernet entre dos peers conectados directamente.",
-      "control_vs_data": "• **Plano de Control:** Gestión de sesiones EAPOL, autenticación RADIUS, y aplicación de políticas de seguridad.\n• **Plano de Datos:** Filtrado de tramas por ACLs en TCAM, cifrado/descifrado MACsec en hardware, y validación de bindings DHCP.",
-      "troubleshooting_strategy": "1. **Paso 1 (802.1X):** Verificar que el puerto esté en estado `authorized` y que el servidor RADIUS responda.\n2. **Paso 2 (ACLs):** Comprobar contadores de matches en las ACLs para confirmar que las reglas están siendo evaluadas.\n3. **Paso 3 (MACsec):** Validar que la sesión MACsec esté `secured` y que los contadores de descarte de integridad no crezcan.",
-      "configuration_basics": "• Configurar ACLs con reglas explícitas de permit/deny y aplicarlas en interfaces.\n• Habilitar 802.1X en los puertos de acceso y definir el servidor RADIUS.\n• Configurar MACsec con claves precompartidas (PSK) o 802.1X-derived keys."
+    "ccc_interface_switch": {
+      "definition": "CCC (Cross-Connect / Circuit Cross-Connect) es una tecnología que permite establecer circuitos dedicados de Capa 2 entre dos interfaces lógicas o físicas (locales en el mismo equipo, o remotas a través de un core MPLS, lo que se conoce como L2Circuit o Pseudowire) transportando tramas de red de forma transparente sin inspección de direcciones MAC.",
+      "key_concepts": "• **Local Cross-Connect:** Conexión estática directa punto a punto entre dos interfaces físicas en el mismo switch/router.\n• **Remote L2Circuit / Pseudowire:** Túnel virtual de capa 2 que emula la conexión física a través de una red de transporte MPLS.\n• **Virtual Circuit ID (VC-ID):** Identificador numérico único de 32 bits utilizado por ambos extremos para establecer el pseudowire.\n• **Control Word:** Cabecera opcional de 4 bytes insertada entre la etiqueta MPLS y la trama Ethernet para secuenciación y control.",
+      "architecture": "En un L2Circuit, la trama Ethernet entrante en el PE de origen se encapsula en una pila de etiquetas MPLS: una etiqueta interna (etiqueta de circuito virtual / VC label distribuida por Targeted LDP) y una etiqueta externa (etiqueta de transporte distribuida por IGP LDP/RSVP). El core MPLS conmuta el paquete basándose únicamente en la etiqueta de transporte.",
+      "control_vs_data": "• **Plano de Control:** Negociación y señalización del estado del pseudowire utilizando sesiones Targeted LDP (UDP 646) directas entre los routers PEs.\n• **Plano de Datos:** Encapsulación de tramas de cliente y conmutación de etiquetas MPLS en hardware de alta velocidad.",
+      "troubleshooting_strategy": "1. **Paso 1 (Targeted LDP Session):** Validar que la sesión Targeted LDP entre los PEs origen/destino esté en estado `Established`.\n2. **Paso 2 (VC-ID Mismatch):** Confirmar que el VC-ID y tipo de encapsulación (VLAN o Ethernet) coincida exactamente en ambos lados.\n3. **Paso 3 (Core MTU):** La MTU a lo largo del core MPLS debe ser lo suficientemente grande (típicamente >= 1526 bytes) para acomodar la trama Ethernet original del cliente más la cabecera MPLS y Control Word.\n4. **Paso 4 (Control Word Consistency):** Deshabilitar o habilitar control word en ambos extremos de forma consistente.",
+      "configuration_basics": "• Configurar interfaces en modo de encapsulación L2 (ej. `ethernet-ccc` o `vlan-ccc`).\n• Definir el circuito L2 especificando el peer IP remoto, el VC-ID y la interfaz L2 local asociada."
     },
     "wireshark_tcpdump": {
       "definition": "Wireshark y tcpdump son herramientas estándar de captura y análisis de paquetes de red que permiten interceptar, registrar y visualizar en detalle el tráfico de datos crudo que viaja a través de una o más interfaces físicas o lógicas de un dispositivo.",
@@ -118437,21 +120725,21 @@ const NET_TSHOOT_DATA = {
       "troubleshooting_strategy": "1. **Paso 1 (Capture Target):** Asegurar que se capture en la interfaz correcta. Recordar que las interfaces lógicas (ej. VLAN, Túneles) pueden ocultar campos de cabeceras físicas.\n2. **Paso 2 (Promiscuous Mode SPAN):** Si se captura en un switch, asegurar de configurar puerto espejo (SPAN / RSPAN / ERSPAN) en el switch para redirigir el tráfico hacia la NIC de captura.\n3. **Paso 3 (BPF Optimization):** En interfaces Gigabit o superiores con mucho volumen de tráfico, usar siempre filtros de captura estrictos (`-f`) en tcpdump para evitar pérdida de paquetes (packet drops) por desbordamiento de buffer.\n4. **Paso 4 (Packet Truncation):** Utilizar la opción de snaplen adecuada (`-s 0`) en tcpdump para capturar el paquete completo en lugar de solo las cabeceras.",
       "configuration_basics": "• Capturar paquetes en consola: `tcpdump -i eth0 -n -s 0 -w captura.pcap tcp port 179`.\n• Leer captura en consola: `tcpdump -nn -r captura.pcap`."
     },
-    "netflow": {
-      "definition": "NetFlow (y su estándar IPFIX / NetFlow v10) es un protocolo de telemetría de red que recopila metadatos e información estadística sobre flujos de tráfico IP que ingresan o salen de las interfaces de un dispositivo de red. Permite analizar quién, cuándo, cómo y hacia dónde se está enviando tráfico a través de la infraestructura.",
-      "key_concepts": "• **Flow (Flujo):** Secuencia unidireccional de paquetes con campos clave idénticos.\n• **7 Key Fields (Campos Clave):** IP Origen, IP Destino, Puerto Origen, Puerto Destino, Tipo de Protocolo L3, ToS (Class of Service), e Interfaz Física de entrada.\n• **NetFlow Cache:** Memoria local del router donde se almacenan y consolidan las estadísticas de flujos activos.\n• **Timers (Active/Inactive):** Tiempos de exportación de flujos. Un flujo activo prolongado se exporta cada X minutos (default 30) y un flujo inactivo se purga inmediatamente.",
-      "architecture": "A medida que los paquetes pasan por el router, se revisan sus cabeceras. Si coincide con un flujo existente en el caché, se actualizan los contadores (bytes, paquetes). Si no existe, se crea una entrada en el caché. Al expirar un flujo, los registros se encapsulan en datagramas UDP (comúnmente puerto 2055 o 9995) y se envían hacia un servidor colector de NetFlow para su análisis y almacenamiento.",
-      "control_vs_data": "• **Plano de Control:** Configuración de monitores, exportadores y samplers desde la CLI o plantillas del orquestador.\n• **Plano de Datos:** Inspección de cabeceras de paquetes a velocidad de línea en los ASICs para alimentar la caché de NetFlow sin CPU overhead.",
-      "troubleshooting_strategy": "1. **Paso 1 (Exporter Reachability):** Verificar que el router tenga ruta L3 hacia el colector NetFlow y que el puerto UDP no esté bloqueado.\n2. **Paso 2 (Sampling Rate):** En enlaces de alta capacidad (10G/100G), configurar muestreo aleatorio (Random Sampled NetFlow, ej. 1 de 1000) para no saturar la CPU ni desbordar la tabla de caché.\n3. **Paso 3 (Timer Adjustments):** Asegurar que el Active Timer esté configurado a 1 minuto (60s) para evitar ráfagas de exportaciones y reportes inexactos.\n4. **Paso 4 (Source Interface):** Configurar siempre una interfaz origen estable (como Loopback0) para la exportación de paquetes UDP.",
-      "configuration_basics": "• Crear un Record (define qué medir), un Exporter (define a dónde enviar) y un Monitor (vincula el record y el exporter).\n• Aplicar el Monitor bajo la interfaz deseada indicando la dirección del tráfico (`input` o `output`)."
+    "seguridad": {
+      "definition": "Seguridad de red a nivel de infraestructura incluye el control de acceso a puertos (NAC), filtrado de tráfico mediante ACLs, y cifrado de enlaces con MACsec para proteger la confidencialidad e integridad de los datos en tránsito.",
+      "key_concepts": "• **ACL (Access Control List):** Reglas de filtrado de tráfico basadas en direcciones IP, puertos, protocolos o VLANs.\n• **802.1X (Port-Based NAC):** Mecanismo de autenticación de dispositivos antes de permitir el acceso a la red mediante un servidor RADIUS.\n• **MACsec (IEEE 802.1AE):** Cifrado de Capa 2 que protege tramas Ethernet entre dos dispositivos físicos.\n• **DHCP Snooping:** Función de seguridad que valida mensajes DHCP y construye una tabla de bindings confiables.",
+      "architecture": "Las ACLs se evalúan secuencialmente en hardware (TCAM) para permitir o denegar tráfico. 802.1X utiliza el protocolo EAPOL para intercambiar credenciales entre el supplicant (cliente), el authenticator (switch) y el authentication server (RADIUS). MACsec cifra el payload Ethernet entre dos peers conectados directamente.",
+      "control_vs_data": "• **Plano de Control:** Gestión de sesiones EAPOL, autenticación RADIUS, y aplicación de políticas de seguridad.\n• **Plano de Datos:** Filtrado de tramas por ACLs en TCAM, cifrado/descifrado MACsec en hardware, y validación de bindings DHCP.",
+      "troubleshooting_strategy": "1. **Paso 1 (802.1X):** Verificar que el puerto esté en estado `authorized` y que el servidor RADIUS responda.\n2. **Paso 2 (ACLs):** Comprobar contadores de matches en las ACLs para confirmar que las reglas están siendo evaluadas.\n3. **Paso 3 (MACsec):** Validar que la sesión MACsec esté `secured` y que los contadores de descarte de integridad no crezcan.",
+      "configuration_basics": "• Configurar ACLs con reglas explícitas de permit/deny y aplicarlas en interfaces.\n• Habilitar 802.1X en los puertos de acceso y definir el servidor RADIUS.\n• Configurar MACsec con claves precompartidas (PSK) o 802.1X-derived keys."
     },
-    "bfd": {
-      "definition": "Bidirectional Forwarding Detection (BFD) es un protocolo de detección rápida de fallas de enlace diseñado para proporcionar tiempos de convergencia ultra rápidos (sub-segundo) para protocolos de enrutamiento como BGP, OSPF, IS-IS. Su único objetivo es detectar fallas de conectividad bidireccional en el camino de datos.",
-      "key_concepts": "• **Hello Interval (Mínimo Transmit/Receive):** Tiempo en milisegundos entre paquetes de control BFD.\n• **Detection Multiplier:** Número de hellos perdidos seguidos antes de declarar el enlace como caído (down).\n• **Async Mode:** Modo por defecto donde ambos extremos envían hellos periódicos.\n• **Echo Function:** Función donde se envían paquetes de eco con la IP de origen del propio router para validar el plano de datos del switch adyacente sin procesar BFD en la CPU del vecino.",
-      "architecture": "BFD funciona encapsulado en UDP (puerto 3784 para enlaces simples de un solo salto, y puerto 3785 para múltiples saltos). Es independiente de los protocolos de capa de red y enrutamiento, pero interactúa con ellos: al caerse la sesión BFD, este notifica de inmediato a BGP/OSPF para que boten sus adyacencias de inmediato en lugar de esperar a que expiren los keepalives tradicionalmente.",
-      "control_vs_data": "• **Plano de Control:** Negociación inicial de los timers y estados de sesión BFD ejecutada por el software principal.\n• **Plano de Datos:** Procesamiento ultrarrápido y periódico de paquetes Hello UDP (a menudo implementado directamente en ASICs de las linecards en routers de gama alta para evitar sobrecargar el procesador principal).",
-      "troubleshooting_strategy": "1. **Paso 1 (Timer Alignment):** Validar que los timers configurados en ambos extremos sean soportados por el hardware local.\n2. **Paso 2 (UDP Reachability):** Confirmar que no existan ACLs o firewalls bloqueando el tráfico UDP puerto 3784/3785.\n3. **Paso 3 (Interface Status):** Verificar si la interfaz física reporta flaps de capa 1 que puedan interrumpir las ráfagas BFD.\n4. **Paso 4 (Control Plane Load):** Si la CPU del router está muy alta, BFD puede expirar falsamente (flapping) si no está descargado en hardware.",
-      "configuration_basics": "• Habilitar BFD bajo la interfaz física o lógica implicada.\n• Configurar el intervalo mínimo de transmisión (`min-tx-interval`), de recepción (`min-rx-interval`) y el multiplicador (`multiplier`).\n• Asociar BFD al protocolo de enrutamiento deseado (ej. `bfd` bajo el proceso OSPF o grupo BGP)."
+    "ipv6": {
+      "definition": "IPv6 (Internet Protocol Version 6) es la actualización del protocolo IP estándar diseñada para resolver el agotamiento de direcciones IPv4 al expandir el direccionamiento a 128 bits, simplificar la cabecera del paquete para mejorar el enrutamiento e integrar de forma nativa mecanismos de autoconfiguración y Neighbor Discovery.",
+      "key_concepts": "• **Link-Local Address (fe80::/10):** Dirección IP generada automáticamente en cada interfaz IPv6, válida únicamente dentro del segmento local de Capa 2.\n• **NDP (Neighbor Discovery Protocol):** Protocolo basado en ICMPv6 que reemplaza las funciones de ARP de IPv4.\n• **SLAAC (Stateless Address Autoconfiguration):** Permite que un cliente autoconfigure su IP y gateway combinando el prefijo anunciado por el router con su ID de interfaz local.\n• **Solicited-Node Multicast Address:** Dirección multicast especial utilizada por NDP para mapear direcciones IP a MAC de forma mucho más eficiente que el broadcast de ARP.",
+      "architecture": "IPv6 elimina el concepto de broadcast. En su lugar, el descubrimiento y la resolución de direcciones utilizan direcciones multicast específicas de nodo solicitado (`ff02::1:ff00:0/104`). Las adyacencias L2 se mantienen en una tabla Neighbor Cache que transiciona por estados (Incomplete, Reachable, Stale, Delay, Probe).",
+      "control_vs_data": "• **Plano de Control:** Mensajes ICMPv6 de Neighbor Solicitation (NS), Neighbor Advertisement (NA), Router Solicitation (RS) y Router Advertisement (RA).\n• **Plano de Datos:** Reenvío acelerado por hardware de paquetes IP con cabeceras IPv6 simplificadas de 40 bytes fijos.",
+      "troubleshooting_strategy": "1. **Paso 1 (Link-Local Ping):** Para validar conectividad básica punto a punto, hacer ping a la IP `fe80::` del vecino especificando la interfaz de salida.\n2. **Paso 2 (Neighbor Cache Check):** Revisar la tabla de vecinos (Neighbor Cache) para verificar que las direcciones MAC estén resueltas correctamente.\n3. **Paso 3 (Router Advertisement Filters):** Comprobar que no existan filtros o políticas bloqueando ICMPv6 en las interfaces, ya que esto rompería NDP y SLAAC por completo.\n4. **Paso 4 (IPv6 Routing Table):** Verificar que la tabla de rutas contenga la ruta por defecto IPv6 (`::/0`) apuntando a la dirección Link-Local del router gateway.",
+      "configuration_basics": "• Habilitar el enrutamiento IPv6 global (`ipv6 unicast-routing`).\n• Asignar direcciones IPv6 estáticas o configurar autoconfiguración (`ipv6 address autoconfig`).\n• Habilitar los Router Advertisements en la interfaz interna."
     },
     "nat_config": {
       "definition": "La configuración de NAT implica definir cómo el dispositivo debe mapear las direcciones IP locales (privadas) con las globales (públicas). Dependiendo del caso de uso, se requiere NAT de Origen (para que los clientes salgan a Internet), NAT de Destino (para publicar servicios web u otros al exterior) o NAT Estático 1:1.",
