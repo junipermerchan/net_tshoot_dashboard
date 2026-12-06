@@ -14,7 +14,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=1.0.1">
+    <link rel="stylesheet" href="style.css?v=2.1.0">
 </head>
 <body class="dark-theme">
     <div id="app-container">
@@ -33,7 +33,7 @@
             <!-- Global Search -->
             <div class="search-bar-container">
                 <i data-lucide="search" class="search-icon"></i>
-                <input type="text" id="global-search-input" placeholder="Buscar comandos, conceptos, tecnologías..." oninput="app.handleGlobalSearch(event)">
+                <input type="text" id="global-search-input" placeholder="Buscar comandos, RFCs, síntomas o tecnologías..." oninput="app.handleGlobalSearch(event)">
                 <button id="clear-search-btn" class="hidden" onclick="app.clearSearch()">
                     <i data-lucide="x"></i>
                 </button>
@@ -63,6 +63,10 @@
                     </div>
                     <span class="confidence-value" id="confidence-value-text">50%</span>
                 </div>
+                <button class="btn-rca-quick" onclick="app.openQuickRca()" title="Abrir Análisis de Causa Raíz (RCA - 5 Porqués)">
+                    <i data-lucide="search-code" style="width:15px;height:15px;"></i>
+                    <span>RCA</span>
+                </button>
                 <button class="theme-toggle" onclick="app.toggleTheme()">
                     <i data-lucide="sun" id="theme-sun-icon"></i>
                     <i data-lucide="moon" id="theme-moon-icon" class="hidden"></i>
@@ -76,7 +80,7 @@
                 <div class="sidebar-header">
                     <h2>Tecnologías</h2>
                     <div class="tech-filter-container">
-                        <input type="text" id="tech-filter" placeholder="Filtrar tecnologías..." oninput="app.filterTechList(event)">
+                        <input type="text" id="tech-filter" placeholder="Filtrar guías por nombre..." oninput="app.filterTechList(event)">
                         <i data-lucide="filter"></i>
                     </div>
                 </div>
@@ -151,19 +155,38 @@
                         </div>
                     </div>
 
+                    <!-- QUICK TRIAGE BY SYMPTOM -->
+                    <div class="triage-quick-bar">
+                        <div class="triage-quick-header">
+                            <span class="triage-badge">⚡ TRIAGE RÁPIDO</span>
+                            <h3>¿Qué síntoma estás diagnosticando ahora?</h3>
+                            <span class="kbd-hint">Atajo: <kbd>/</kbd> Buscar · <kbd>Esc</kbd> Cerrar</span>
+                        </div>
+                        <div class="triage-pills-grid">
+                            <button class="triage-pill triage-red" onclick="app.selectTechnology('ip_trace')">🔴 Sin conectividad / Rastreo IP</button>
+                            <button class="triage-pill triage-purple" onclick="app.selectTechnology('bgp')">🔀 BGP Down / Peer Idle-Active</button>
+                            <button class="triage-pill triage-cyan" onclick="app.selectTechnology('ospf')">⚡ OSPF Adyacencia / ExStart</button>
+                            <button class="triage-pill triage-amber" onclick="app.selectTechnology('loop_troubleshooting')">🔄 Bucle L2 / Storm / STP</button>
+                            <button class="triage-pill triage-green" onclick="app.selectTechnology('noc_operaciones')">📡 Potencia Óptica / NOC / ONT</button>
+                            <button class="triage-pill triage-pink" onclick="app.selectTechnology('cgnat_exhaustion_tshoot')">🛡️ NAT / CGNAT Port Exhaustion</button>
+                            <button class="triage-pill triage-blue" onclick="app.selectTechnology('master_interface_discovery_l1_l7')">🔎 Descubrimiento L1→L7 (Multi-Vendor)</button>
+                            <button class="triage-pill triage-indigo" onclick="app.openQuickRca()">🔬 Iniciar RCA (5 Porqués)</button>
+                        </div>
+                    </div>
+
                     <div class="quick-stats-grid">
                         <div class="stat-card">
                             <div class="card-icon cyan-icon"><i data-lucide="cpu"></i></div>
                             <div class="card-info">
-                                <h3>5+ Vendors Clave</h3>
-                                <p>Juniper JunOS, Cisco IOS-XE/XR, Fortinet, MikroTik, ADTRAN, Huawei/ZTE.</p>
+                                <h3>21 Vendors Soportados</h3>
+                                <p>Juniper JunOS, Cisco IOS-XE/XR, Arista EOS, Huawei VRP, MikroTik v7, Fortinet, Sophos, Datacom y más.</p>
                             </div>
                         </div>
                         <div class="stat-card">
                             <div class="card-icon purple-icon"><i data-lucide="network"></i></div>
                             <div class="card-info">
-                                <h3>30+ Tecnologías</h3>
-                                <p>Soporte completo desde capas de transporte MPLS hasta direccionamiento BGP y NAT.</p>
+                                <h3>43 Guías TS · 36 Config</h3>
+                                <p>Organizadas por dominio operativo: NOC, Routing, MPLS/VPN, Capa 2, GPON, Seguridad y Captura.</p>
                             </div>
                         </div>
                         <div class="stat-card">
@@ -948,6 +971,44 @@
                 <p class="modal-instruction-text">
                     La metodología de los 5 Porqués le ayuda a profundizar en la causa raíz lógica de una falla para evitar reparaciones temporales ineficaces.
                 </p>
+
+                <!-- Auto-populated Incident Context -->
+                <div id="rca-context-banner" class="rca-context-banner"></div>
+
+                <!-- Quick RCA Templates by OSI Layer -->
+                <div class="rca-templates-bar">
+                    <span class="rca-templates-label">Plantillas rápidas:</span>
+                    <button type="button" class="rca-tpl-btn" onclick="app.applyRcaTemplate('step')">✨ Desde paso actual</button>
+                    <button type="button" class="rca-tpl-btn" onclick="app.applyRcaTemplate('l1')">⚡ L1 Óptica/Física</button>
+                    <button type="button" class="rca-tpl-btn" onclick="app.applyRcaTemplate('l2')">🔌 L2 Switching/STP</button>
+                    <button type="button" class="rca-tpl-btn" onclick="app.applyRcaTemplate('l3')">🔀 L3 BGP/OSPF</button>
+                    <button type="button" class="rca-tpl-btn" onclick="app.applyRcaTemplate('l4')">🛡️ L4-L7 NAT/FW/MTU</button>
+                </div>
+
+                <!-- Severity & OSI Layer Classification -->
+                <div class="rca-meta-row">
+                    <div class="rca-form-group">
+                        <label for="rca-select-severity">Severidad del Incidente:</label>
+                        <select id="rca-select-severity">
+                            <option value="P1 - Crítico (Servicio Caído)">P1 - Crítico (Servicio Caído)</option>
+                            <option value="P2 - Alto (Degradación Severa)" selected>P2 - Alto (Degradación Severa)</option>
+                            <option value="P3 - Medio (Impacto Parcial)">P3 - Medio (Impacto Parcial)</option>
+                            <option value="P4 - Bajo / Preventivo">P4 - Bajo / Preventivo</option>
+                        </select>
+                    </div>
+                    <div class="rca-form-group">
+                        <label for="rca-select-osi">Capa OSI de la Causa Raíz:</label>
+                        <select id="rca-select-osi">
+                            <option value="Capa 1 — Física / Óptica">Capa 1 — Física / Óptica</option>
+                            <option value="Capa 2 — Enlace / VLAN / STP">Capa 2 — Enlace / VLAN / STP</option>
+                            <option value="Capa 3 — Red / Routing / MPLS" selected>Capa 3 — Red / Routing / MPLS</option>
+                            <option value="Capa 4 — Transporte / TCP / NAT / MTU">Capa 4 — Transporte / TCP / NAT / MTU</option>
+                            <option value="Capa 7 — Aplicación / Políticas / Seguridad">Capa 7 — Aplicación / Políticas / Seguridad</option>
+                            <option value="Cambio Operativo / Configuración">Cambio Operativo / Configuración</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="rca-form-group">
                     <label for="rca-input-sintoma" id="lbl-rca-sintoma">1. Síntoma o problema inicial:</label>
                     <input type="text" id="rca-input-sintoma" placeholder="Ej. El cliente reporta desconexión total en L3VPN...">
@@ -984,9 +1045,13 @@
                     <textarea id="rca-input-solucion" placeholder="Ej. Configurar validación obligatoria y revertir cambio temporal..."></textarea>
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer rca-modal-footer">
                 <button class="btn-secondary" onclick="app.toggleRcaModal(false)">Cancelar</button>
-                <button class="btn-primary" onclick="app.saveRcaAnalysis()">Guardar en Bitácora</button>
+                <div class="rca-footer-actions">
+                    <button class="btn-secondary" onclick="app.copyRcaForTicket()" title="Copiar reporte estructurado para Jira / ServiceNow / GLPI">📋 Copiar para Ticket</button>
+                    <button class="btn-secondary" onclick="app.exportRcaMarkdown()" title="Descargar reporte RCA en formato Markdown">⬇️ Exportar (.md)</button>
+                    <button class="btn-primary" onclick="app.saveRcaAnalysis()">💾 Guardar en Bitácora</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1044,9 +1109,9 @@
     </div>
 
     <!-- Loaded Data -->
-    <script src="data.js"></script>
+    <script src="data.js?v=2.1.0"></script>
     
     <!-- Application Logic -->
-    <script src="app.js"></script>
+    <script src="app.js?v=2.1.0"></script>
 </body>
 </html>

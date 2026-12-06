@@ -3585,3 +3585,451 @@ ui-tooltip {
     color: var(--text-primary);
     background: rgba(255, 255, 255, 0.05);
 }
+
+
+/* ==========================================================================
+   V2.0 LAYOUT, OVERFLOW, CONTRAST & TROUBLESHOOTING DOMAIN ORGANIZATION FIXES
+   ========================================================================== */
+
+/* Prevent <main> central stage from overflowing horizontally behind sidebars */
+#main-content-area {
+    min-width: 0;
+    overflow: hidden;
+}
+
+#central-stage {
+    min-width: 0 !important;
+    max-width: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto;
+}
+
+#central-stage > .content-view {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Wrap vendor buttons and selector controls cleanly */
+.selector-bar-card {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    max-width: 100%;
+}
+
+.vendor-selector-group,
+.tier-selector-group,
+.scientific-mode-group {
+    flex-wrap: wrap !important;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.vendor-btn-list {
+    flex-wrap: wrap !important;
+    max-width: 100%;
+}
+
+.vendor-btn {
+    white-space: nowrap;
+}
+
+/* Ensure CLI / code blocks scroll horizontally inside themselves instead of pushing layout */
+.terminal-body,
+.terminal-code,
+pre,
+code {
+    max-width: 100%;
+}
+
+.scientific-section code,
+.step-body-card code,
+#expected-text code {
+    background: rgba(99, 102, 241, 0.14);
+    color: var(--accent-cyan);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88em;
+}
+
+/* Collapsible Troubleshooting Domain Groups in Left Sidebar */
+.tech-category-group {
+    margin-bottom: 10px;
+    border-radius: var(--border-radius-md);
+}
+
+.tech-category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.tech-category-header::-webkit-details-marker {
+    display: none;
+}
+
+.tech-category-header:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.tech-category-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--accent-cyan);
+}
+
+.tech-category-items {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 0 2px 4px;
+}
+
+/* Light Theme Contrast Fixes */
+.light-theme .hero-gradient,
+.light-theme .welcome-card.hero-gradient {
+    color: #ffffff !important;
+}
+
+.light-theme .hero-gradient h2,
+.light-theme .hero-gradient p,
+.light-theme .hero-gradient .welcome-badge,
+.light-theme .hero-gradient .btn-secondary {
+    color: #f8fafc !important;
+}
+
+.light-theme .hero-gradient .btn-secondary {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.light-theme #sidebar-left,
+.light-theme #sidebar-right {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+.light-theme .tech-category-header {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+.light-theme .tech-item {
+    color: #1e293b;
+}
+
+.light-theme .tech-item:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.light-theme .tech-item.active {
+    color: #ffffff !important;
+}
+
+.light-theme .stat-card,
+.light-theme .tech-card-item,
+.light-theme .selector-bar-card {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+}
+
+.light-theme .vendor-btn {
+    background: #f1f5f9;
+    color: #1e293b;
+    border-color: rgba(15, 23, 42, 0.14);
+}
+
+.light-theme .scientific-section code,
+.light-theme .step-body-card code,
+.light-theme #expected-text code {
+    background: rgba(79, 70, 229, 0.1);
+    color: #3730a3;
+}
+
+/* Dark/Light Magic Diagnostic Banner Contrast Fix */
+#view-magic-diagnostic .hero-gradient p,
+#view-magic-diagnostic .diagnostic-header p,
+#view-magic-diagnostic .welcome-card p {
+    color: rgba(255, 255, 255, 0.94) !important;
+}
+
+/* Responsive Header Fix for Narrow Viewports */
+@media (max-width: 1100px) {
+    #app-header {
+        height: auto !important;
+        min-height: var(--header-height);
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 14px;
+    }
+    .search-bar-container {
+        order: 3;
+        width: 100% !important;
+        max-width: 100%;
+    }
+    .header-controls {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+    .confidence-indicator .label,
+    .tier-indicator .label {
+        display: none;
+    }
+}
+
+
+/* ==========================================================================
+   V2.1 AGILE TROUBLESHOOTING, SYMPTOM TRIAGE, PER-LINE CLI COPY & RCA PRO
+   ========================================================================== */
+
+/* Header Quick RCA Button */
+.btn-rca-quick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    background: rgba(250, 204, 21, 0.12);
+    color: #fde047;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.btn-rca-quick:hover {
+    background: rgba(250, 204, 21, 0.24);
+    transform: translateY(-1px);
+}
+.light-theme .btn-rca-quick {
+    background: #fef9c3;
+    border-color: #eab308;
+    color: #854d0e;
+}
+
+/* Home Quick Symptom Triage Bar */
+.triage-quick-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 18px 20px;
+    margin: 18px 0;
+}
+.triage-quick-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.triage-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+}
+.triage-quick-header h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+.kbd-hint {
+    margin-left: auto;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+}
+.kbd-hint kbd {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem;
+    color: var(--text-primary);
+}
+.triage-pills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.triage-pill {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.triage-pill:hover {
+    transform: translateY(-1px);
+    background: rgba(99, 102, 241, 0.18);
+    border-color: var(--primary);
+}
+.light-theme .triage-quick-bar {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+}
+.light-theme .triage-pill {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.14);
+}
+.light-theme .triage-pill:hover {
+    background: #e0e7ff;
+    border-color: var(--primary);
+}
+
+/* Per-line CLI Copy Interaction */
+.cli-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background var(--transition-fast);
+}
+.cli-line:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+.cli-line-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex: 1;
+}
+.cli-line-copy-btn {
+    opacity: 0;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(15, 23, 42, 0.85);
+    color: #38bdf8;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+.cli-line:hover .cli-line-copy-btn,
+.cli-line-copy-btn.copied {
+    opacity: 1;
+}
+.cli-line-copy-btn.copied {
+    border-color: #10b981;
+    color: #34d399;
+}
+
+/* Enhanced RCA Modal Styling */
+.rca-context-banner {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+}
+.rca-ctx-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--text-primary);
+}
+.rca-ctx-vars {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.rca-ctx-vars code {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--accent-cyan);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Fira Code', monospace;
+}
+.rca-templates-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.rca-templates-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 4px;
+}
+.rca-tpl-btn {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.rca-tpl-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.rca-meta-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.rca-meta-row select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-size: 0.82rem;
+}
+.rca-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.rca-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

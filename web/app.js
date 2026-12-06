@@ -197,6 +197,45 @@ class WebApp {
         this.renderSidebarNotes();
         this.renderSidebarHypotheses();
         this.updateConfidenceIndicator();
+        this.bindKeyboardShortcuts();
+    }
+
+    bindKeyboardShortcuts() {
+        if (this._kbShortcutsBound) return;
+        this._kbShortcutsBound = true;
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                this.focusSearch();
+                return;
+            }
+            if (!isTyping && e.key === '/') {
+                e.preventDefault();
+                this.focusSearch();
+                return;
+            }
+            if (e.key === 'Escape') {
+                this.toggleRcaModal(false);
+                this.toggleGoldenModal(false);
+                if (typeof this.toggleRfcModal === 'function') this.toggleRfcModal(false);
+                if (typeof this.closeSimulatorModal === 'function') this.closeSimulatorModal();
+            }
+        });
+    }
+
+    copySingleCommand(btn, encodedCmd) {
+        const cmd = decodeURIComponent(encodedCmd);
+        navigator.clipboard.writeText(cmd).then(() => {
+            const orig = btn.innerText;
+            btn.innerText = '✓ Copiado';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerText = orig;
+                btn.classList.remove('copied');
+            }, 1400);
+        });
     }
 
     showView(viewName) {
@@ -290,6 +329,66 @@ class WebApp {
         this.renderSidebar();
     }
 
+    getTechCategory(techKey) {
+        const base = techKey.replace(/_config$/, '');
+        const categories = [
+            { id: 'noc', icon: '🚨', labelEs: 'NOC & Diagnóstico Base', labelEn: 'NOC & Core Diagnostics', keys: ['noc_operaciones', 'ip_trace', 'loop_troubleshooting', 'subnet_31', 'master_interface_discovery_l1_l7', 'fortinet_interface_discovery_l1_l7', 'sophos_interface_discovery_l1_l7'] },
+            { id: 'routing', icon: '🔀', labelEs: 'Routing IGP & BGP', labelEn: 'IGP & BGP Routing', keys: ['bgp', 'mpbgp', 'ospf', 'isis', 'eigrp', 'ripv2', 'static', 'bfd', 'pbr', 'ipv6', 'multicast', 'vrrp_hsrp'] },
+            { id: 'mpls', icon: '🌐', labelEs: 'MPLS, VPN & Overlay', labelEn: 'MPLS, VPN & Overlay', keys: ['mpls', 'l3vpn', 'l2vpn', 'evpn', 'vxlan', 'evpn_vxlan_tshoot', 'sr_mpls_tilfa_tshoot', 'sr_mpls_tilfa', 'segment_routing', 'mpls_interas_opt_b_tshoot', 'mpls_interas_opt_b', 'mpls_interas_opt_c_tshoot', 'mpls_interas_opt_c', 'dmvpn', 'sdwan', 'ccc_interface_switch'] },
+            { id: 'l2', icon: '🔌', labelEs: 'Capa 2, Switching & QoS', labelEn: 'Layer 2, Switching & QoS', keys: ['switch_l2', 'spanning_tree', 'vlan_qinq', 'evc', 'qos_traffic_eng'] },
+            { id: 'access', icon: '📡', labelEs: 'Acceso Óptico & GPON', labelEn: 'Optical Access & GPON', keys: ['fiber_ont', 'adtran_ta5000'] },
+            { id: 'security', icon: '🛡️', labelEs: 'Seguridad, NAT & Servicios', labelEn: 'Security, NAT & Services', keys: ['nat', 'cgnat_exhaustion_tshoot', 'cgnat_bpa', 'seguridad', 'aaa', 'dhcp'] },
+            { id: 'tools', icon: '🔍', labelEs: 'Captura, Telemetría & Linux', labelEn: 'Capture, Telemetry & Linux', keys: ['wireshark_tcpdump', 'netflow', 'linux_tshoot'] }
+        ];
+        for (const cat of categories) {
+            if (cat.keys.includes(base) || cat.keys.includes(techKey)) {
+                return cat;
+            }
+        }
+        return { id: 'other', icon: '📁', labelEs: 'Otras Tecnologías', labelEn: 'Other Technologies' };
+    }
+
+    renderGroupedTechList(container, items, badgeLabel) {
+        if (items.length === 0) {
+            container.innerHTML = `<span class="empty-msg">${this.currentLang === 'es' ? 'No se encontraron tecnologías' : 'No technologies found'}</span>`;
+            return;
+        }
+        const order = ['noc', 'routing', 'mpls', 'l2', 'access', 'security', 'tools', 'other'];
+        const groups = {};
+        items.forEach(item => {
+            const cat = this.getTechCategory(item.key);
+            if (!groups[cat.id]) groups[cat.id] = { cat, items: [] };
+            groups[cat.id].items.push(item);
+        });
+
+        order.forEach(catId => {
+            const grp = groups[catId];
+            if (!grp || grp.items.length === 0) return;
+
+            const details = document.createElement('details');
+            details.className = 'tech-category-group';
+            details.open = true;
+
+            const summary = document.createElement('summary');
+            summary.className = 'tech-category-header';
+            const title = this.currentLang === 'es' ? grp.cat.labelEs : grp.cat.labelEn;
+            summary.innerHTML = `<span>${grp.cat.icon} ${title}</span><span class="tech-category-count">${grp.items.length}</span>`;
+            details.appendChild(summary);
+
+            const listDiv = document.createElement('div');
+            listDiv.className = 'tech-category-items';
+            grp.items.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `tech-item ${this.activeTech === item.key ? 'active' : ''}`;
+                btn.onclick = () => this.selectTechnology(item.key);
+                btn.innerHTML = `<span>${item.label}</span><span class="item-meta">${badgeLabel}</span>`;
+                listDiv.appendChild(btn);
+            });
+            details.appendChild(listDiv);
+            container.appendChild(details);
+        });
+    }
+
     renderSidebar() {
         const tsContainer = document.getElementById('tech-list-ts');
         const configContainer = document.getElementById('tech-list-config');
@@ -300,7 +399,7 @@ class WebApp {
         const troubleshooting = [];
         const configuration = [];
         
-        // Sort keys to show alphabetically
+        // Sort keys to show alphabetically within each domain
         const sortedKeys = Object.keys(this.data.KB).sort((a, b) => {
             const nameA = this.getLocalizedText(this.data.KB[a], 'name');
             const nameB = this.getLocalizedText(this.data.KB[b], 'name');
@@ -322,29 +421,8 @@ class WebApp {
             }
         }
         
-        if (troubleshooting.length === 0) {
-            tsContainer.innerHTML = `<span class="empty-msg">${this.currentLang === 'es' ? 'No se encontraron tecnologías' : 'No technologies found'}</span>`;
-        } else {
-            troubleshooting.forEach(item => {
-                const btn = document.createElement('button');
-                btn.className = `tech-item ${this.activeTech === item.key ? 'active' : ''}`;
-                btn.onclick = () => this.selectTechnology(item.key);
-                btn.innerHTML = `<span>${item.label}</span><span class="item-meta">TS</span>`;
-                tsContainer.appendChild(btn);
-            });
-        }
-        
-        if (configuration.length === 0) {
-            configContainer.innerHTML = `<span class="empty-msg">${this.currentLang === 'es' ? 'No se encontraron guías' : 'No config guides found'}</span>`;
-        } else {
-            configuration.forEach(item => {
-                const btn = document.createElement('button');
-                btn.className = `tech-item ${this.activeTech === item.key ? 'active' : ''}`;
-                btn.onclick = () => this.selectTechnology(item.key);
-                btn.innerHTML = `<span>${item.label}</span><span class="item-meta">CONFIG</span>`;
-                configContainer.appendChild(btn);
-            });
-        }
+        this.renderGroupedTechList(tsContainer, troubleshooting, 'TS');
+        this.renderGroupedTechList(configContainer, configuration, 'CFG');
     }
 
     // ==========================================================================
@@ -668,8 +746,7 @@ class WebApp {
 
         container.classList.remove('hidden');
 
-        const escape = (s) => this.escapeHtml(s || '');
-        const md = (s) => this.replaceMarkdown(escape(s));
+        const md = (s) => this.replaceMarkdown(s || '');
         const listItems = (arr) => (arr || []).map(i => `<li>${md(i)}</li>`).join('');
 
         // Localized expected evidence
@@ -893,20 +970,20 @@ class WebApp {
             terminalCodeEl.innerHTML = `<span class="comment"># ${this.currentLang === 'es' ? 'No hay comandos de diagnóstico específicos de este paso para este vendor.' : 'No specific diagnostics commands for this step for this vendor.'}</span>`;
         } else {
             const processedCmds = cmds.map(c => this.applyVariablesToText(c));
-            // Basic simulation of color highlighting
             const codeHtml = processedCmds.map(cmd => {
-                if (cmd.startsWith('#') || cmd.startsWith('!')) {
-                    return `<span class="comment">${this.escapeHtml(cmd)}</span>`;
+                const trimmed = cmd.trim();
+                if (trimmed.startsWith('#') || trimmed.startsWith('!')) {
+                    return `<div class="cli-line cli-comment-line"><span class="comment">${this.escapeHtml(cmd)}</span></div>`;
                 }
-                // Highlight configuration keywords
                 let highlighted = this.escapeHtml(cmd);
-                const keywords = ['show', 'set', 'get', 'diagnose', 'execute', 'display', 'ping', 'traceroute', 'commit', 'configure', 'exit', 'interface', 'routing', 'policy'];
+                const keywords = ['show', 'set', 'get', 'diagnose', 'execute', 'display', 'ping', 'traceroute', 'commit', 'configure', 'exit', 'interface', 'routing', 'policy', 'vtysh', 'tcpdump'];
                 keywords.forEach(kw => {
                     const regex = new RegExp(`\\b${kw}\\b`, 'g');
                     highlighted = highlighted.replace(regex, `<span class="keyword">${kw}</span>`);
                 });
-                return highlighted;
-            }).join('\n');
+                const enc = encodeURIComponent(cmd);
+                return `<div class="cli-line"><span class="cli-line-text">${highlighted}</span><button type="button" class="cli-line-copy-btn" onclick="app.copySingleCommand(this, '${enc}')" title="Copiar este comando">Copiar</button></div>`;
+            }).join('');
             terminalCodeEl.innerHTML = codeHtml;
         }
         
@@ -1071,17 +1148,51 @@ class WebApp {
         }
     }
 
+    openQuickRca() {
+        let step = null;
+        if (this.activeTech && this.currentStepKey && this.data.KB[this.activeTech]) {
+            step = (this.data.KB[this.activeTech].steps || {})[this.currentStepKey] || null;
+        }
+        this.openRcaModal(step);
+    }
+
     openRcaModal(step) {
-        this.activeRcaStep = step;
+        this.activeRcaStep = step || null;
         this.toggleRcaModal(true);
-        
+
+        // Render auto-populated incident context banner
+        const ctxEl = document.getElementById('rca-context-banner');
+        if (ctxEl) {
+            const techName = this.activeTech && this.data.KB[this.activeTech]
+                ? this.getLocalizedText(this.data.KB[this.activeTech], 'name')
+                : 'Incidente General NOC';
+            const vendorName = this.activeVendor ? (this.data.VendorMap[this.activeVendor] || this.activeVendor) : 'Multi-Vendor';
+            const modelTxt = this.activeModel ? ` · 📟 ${this.activeModel}` : '';
+            const varsList = Object.entries(this.sessionVariables || {})
+                .filter(([, v]) => v && v.trim())
+                .map(([k, v]) => `<code>${this.escapeHtml(k)}=${this.escapeHtml(v)}</code>`)
+                .join(' ');
+            ctxEl.innerHTML = `
+                <div class="rca-ctx-row">
+                    <span><strong>Tecnología:</strong> ${this.escapeHtml(techName)}</span>
+                    <span><strong>Vendor:</strong> ${this.escapeHtml(vendorName)}${this.escapeHtml(modelTxt)}</span>
+                    <span><strong>Tier:</strong> L${this.activeTier}</span>
+                </div>
+                ${varsList ? `<div class="rca-ctx-vars"><strong>Variables activas:</strong> ${varsList}</div>` : ''}
+            `;
+        }
+
         // Populate default symptom field
         const symptomInput = document.getElementById('rca-input-sintoma');
         if (symptomInput) {
-            const currentTitle = this.getLocalizedText(step, 'title') || this.currentStepKey;
-            symptomInput.value = this.currentLang === 'es' ? `Falla detectada en: ${currentTitle}` : `Issue detected at: ${currentTitle}`;
+            if (step) {
+                const currentTitle = this.getLocalizedText(step, 'title') || this.currentStepKey;
+                symptomInput.value = this.currentLang === 'es' ? `Falla detectada en: ${currentTitle}` : `Issue detected at: ${currentTitle}`;
+            } else {
+                symptomInput.value = '';
+            }
         }
-        
+
         // Reset/Clear other fields
         for (let i = 1; i <= 5; i++) {
             const el = document.getElementById(`rca-input-p${i}`);
@@ -1091,6 +1202,137 @@ class WebApp {
         if (causaInput) causaInput.value = '';
         const solucionInput = document.getElementById('rca-input-solucion');
         if (solucionInput) solucionInput.value = '';
+    }
+
+    applyRcaTemplate(type) {
+        const templates = {
+            l1: {
+                osi: 'Capa 1 — Física / Óptica',
+                sintoma: 'Pérdida de enlace / alta tasa de errores CRC y atenuación óptica fuera de umbral',
+                p1: 'La potencia óptica Rx cayó por debajo del umbral mínimo del transceiver SFP (-28 dBm).',
+                p2: 'Se presenta atenuación excesiva o suciedad/microcurvatura en el patchcord de fibra.',
+                p3: 'No se realizó limpieza e inspección óptica previa al cambio en el ODF.',
+                causa: 'Degradación física en enlace de fibra / conector sucio o dañado.',
+                solucion: 'Limpiar conectores con limpiador óptico, reemplazar patchcord defectuoso y validar Rx dentro de rango nominal (-8 a -20 dBm).'
+            },
+            l2: {
+                osi: 'Capa 2 — Enlace / VLAN / STP',
+                sintoma: 'Saturación de CPU, pérdida intermitente de paquetes y flapping de MACs en la VLAN',
+                p1: 'Se produjo un bucle de Capa 2 (Broadcast Storm) entre dos puertos de acceso/distribución.',
+                p2: 'Un puerto de acceso conectó un switch no gestionado sin bloqueo de BPDUs.',
+                p3: 'No estaba habilitado BPDU Guard ni Storm Control en los puertos de acceso.',
+                causa: 'Ausencia de protecciones STP (BPDU Guard / Root Guard) en puertos edge.',
+                solucion: 'Aislar el puerto con bucle, habilitar RSTP + BPDU Guard + Storm Control en todos los puertos de acceso y documentar topología L2.'
+            },
+            l3: {
+                osi: 'Capa 3 — Red / Routing / MPLS',
+                sintoma: 'Sesión BGP/OSPF caída o prefijos del cliente ausentes en la tabla de enrutamiento',
+                p1: 'El router no establece adyacencia (estado Idle/Active en BGP o ExStart en OSPF).',
+                p2: 'Existe discrepancia de parámetros de peering (MTU, autenticación MD5, ASN o ACL bloqueando TCP 179/Proto 89).',
+                p3: 'Un cambio reciente de política o interfaz alteró la configuración sin validación previa.',
+                causa: 'Desajuste de parámetros de plano de control L3 tras cambio no validado.',
+                solucion: 'Homologar MTU/políticas/credenciales en ambos extremos, verificar estado Established/Full y validar tráfico extremo a extremo.'
+            },
+            l4: {
+                osi: 'Capa 4 — Transporte / TCP / NAT / MTU',
+                sintoma: 'Navegación lenta, sesiones web colgadas o timeouts aleatorios en usuarios detrás de NAT/Firewall',
+                p1: 'Las nuevas sesiones TCP/UDP están siendo descartadas por el gateway/firewall.',
+                p2: 'El pool NAT/CGNAT alcanzó agotamiento de puertos (Port Exhaustion) o una política/MTU está descartando paquetes grandes.',
+                p3: 'El tamaño de bloque PBA o el ratio de oversubscription no contempla el pico actual de tráfico.',
+                causa: 'Agotamiento de recursos NAT/sesiones o bloqueo de PMTUD/ICMP Fragmentation Needed.',
+                solucion: 'Ampliar pool público / ajustar bloques PBA y timers UDP, permitir ICMP Packet Too Big y configurar TCP MSS Clamping.'
+            }
+        };
+
+        if (type === 'step' && this.activeRcaStep) {
+            const step = this.activeRcaStep;
+            const title = this.getLocalizedText(step, 'title') || this.currentStepKey || '';
+            const hyp = this.getLocalizedText(step, 'hypothesis') || '';
+            const fix = this.getLocalizedText(step, 'fix') || '';
+            document.getElementById('rca-input-sintoma').value = `Falla en ${title}`;
+            document.getElementById('rca-input-p1').value = hyp ? hyp.replace(/\*\*/g, '') : 'Anomalía confirmada mediante comandos de verificación del paso actual.';
+            document.getElementById('rca-input-p2').value = 'Evidencia empírica recolectada en la salida CLI del equipo.';
+            document.getElementById('rca-input-causa').value = hyp ? hyp.replace(/\*\*/g, '') : '';
+            document.getElementById('rca-input-solucion').value = fix ? fix.replace(/\*\*/g, '') : '';
+            return;
+        }
+
+        const tpl = templates[type];
+        if (!tpl) return;
+        const osiEl = document.getElementById('rca-select-osi');
+        if (osiEl) osiEl.value = tpl.osi;
+        document.getElementById('rca-input-sintoma').value = tpl.sintoma;
+        document.getElementById('rca-input-p1').value = tpl.p1;
+        document.getElementById('rca-input-p2').value = tpl.p2;
+        document.getElementById('rca-input-p3').value = tpl.p3 || '';
+        document.getElementById('rca-input-causa').value = tpl.causa;
+        document.getElementById('rca-input-solucion').value = tpl.solucion;
+    }
+
+    buildFormattedRcaText() {
+        const sintoma = (document.getElementById('rca-input-sintoma')?.value || '').trim();
+        const p1 = (document.getElementById('rca-input-p1')?.value || '').trim();
+        const p2 = (document.getElementById('rca-input-p2')?.value || '').trim();
+        const p3 = (document.getElementById('rca-input-p3')?.value || '').trim();
+        const p4 = (document.getElementById('rca-input-p4')?.value || '').trim();
+        const p5 = (document.getElementById('rca-input-p5')?.value || '').trim();
+        const causa = (document.getElementById('rca-input-causa')?.value || '').trim();
+        const solucion = (document.getElementById('rca-input-solucion')?.value || '').trim();
+        const severity = document.getElementById('rca-select-severity')?.value || 'P2 - Alto';
+        const osiLayer = document.getElementById('rca-select-osi')?.value || 'Capa 3';
+
+        if (!sintoma) {
+            alert(this.currentLang === 'es' ? 'Por favor ingrese el síntoma inicial.' : 'Please enter the initial symptom.');
+            return null;
+        }
+        if (!p1) {
+            alert(this.currentLang === 'es' ? 'Por favor ingrese al menos el primer porqué.' : 'Please enter at least the first why.');
+            return null;
+        }
+
+        const techName = this.activeTech && this.data.KB[this.activeTech]
+            ? this.getLocalizedText(this.data.KB[this.activeTech], 'name')
+            : 'Diagnóstico General NOC';
+        const vendorName = this.activeVendor ? (this.data.VendorMap[this.activeVendor] || this.activeVendor) : 'Multi-Vendor';
+        const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+        let rcaText = `=== ANÁLISIS DE CAUSA RAÍZ (RCA - 5 PORQUÉS) ===\n`;
+        rcaText += `• Fecha/Hora: ${timestamp}\n`;
+        rcaText += `• Tecnología / Vendor: ${techName} | ${vendorName}${this.activeModel ? ` (${this.activeModel})` : ''}\n`;
+        rcaText += `• Severidad: ${severity} | Capa OSI: ${osiLayer}\n`;
+        rcaText += `• Síntoma Inicial: ${sintoma}\n`;
+        if (p1) rcaText += `  1. ¿Por qué 1?: ${p1}\n`;
+        if (p2) rcaText += `  2. ¿Por qué 2?: ${p2}\n`;
+        if (p3) rcaText += `  3. ¿Por qué 3?: ${p3}\n`;
+        if (p4) rcaText += `  4. ¿Por qué 4?: ${p4}\n`;
+        if (p5) rcaText += `  5. ¿Por qué 5?: ${p5}\n`;
+        rcaText += `• Causa Raíz Lógica: ${causa || p1}\n`;
+        rcaText += `• Solución Definitiva / Plan de Acción: ${solucion || 'N/A'}`;
+        return rcaText;
+    }
+
+    copyRcaForTicket() {
+        const text = this.buildFormattedRcaText();
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
+            alert(this.currentLang === 'es' ? '¡Resumen RCA copiado al portapapeles listo para pegar en tu ticket!' : 'RCA summary copied to clipboard!');
+        });
+    }
+
+    exportRcaMarkdown() {
+        const text = this.buildFormattedRcaText();
+        if (!text) return;
+        const techSlug = (this.activeTech || 'incidente_noc').replace(/[^a-z0-9_-]/gi, '_');
+        const dateSlug = new Date().toISOString().slice(0, 10);
+        const blob = new Blob([`# Reporte RCA — ${techSlug}\n\n\`\`\`text\n${text}\n\`\`\`\n`], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `RCA_${techSlug}_${dateSlug}.md`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
     }
 
     toggleRcaModal(show) {
@@ -1111,63 +1353,39 @@ class WebApp {
     }
 
     saveRcaAnalysis() {
-        if (!this.activeRcaStep) return;
-        
-        const sintoma = document.getElementById('rca-input-sintoma').value.trim();
-        const p1 = document.getElementById('rca-input-p1').value.trim();
-        const p2 = document.getElementById('rca-input-p2').value.trim();
-        const p3 = document.getElementById('rca-input-p3').value.trim();
-        const p4 = document.getElementById('rca-input-p4').value.trim();
-        const p5 = document.getElementById('rca-input-p5').value.trim();
-        const causa = document.getElementById('rca-input-causa').value.trim();
-        const solucion = document.getElementById('rca-input-solucion').value.trim();
-        
-        if (!sintoma) {
-            alert(this.currentLang === 'es' ? 'Por favor ingrese el síntoma inicial.' : 'Please enter the initial symptom.');
-            return;
-        }
-        if (!p1) {
-            alert(this.currentLang === 'es' ? 'Por favor ingrese al menos el primer porqué.' : 'Please enter at least the first why.');
-            return;
-        }
-        
-        // Format RCA string block
-        const isEs = this.currentLang === 'es';
-        let rcaText = `=== ANÁLISIS DE CAUSA RAÍZ (RCA - 5 PORQUÉS) ===\n`;
-        rcaText += `• ${isEs ? 'Síntoma Inicial' : 'Initial Symptom'}: ${sintoma}\n`;
-        if (p1) rcaText += `  └─ ¿Por qué 1?: ${p1}\n`;
-        if (p2) rcaText += `  └─ ¿Por qué 2?: ${p2}\n`;
-        if (p3) rcaText += `  └─ ¿Por qué 3?: ${p3}\n`;
-        if (p4) rcaText += `  └─ ¿Por qué 4?: ${p4}\n`;
-        if (p5) rcaText += `  └─ ¿Por qué 5?: ${p5}\n`;
-        rcaText += `• ${isEs ? 'Causa Raíz lógica' : 'Logical Root Cause'}: ${causa || p1}\n`;
-        rcaText += `• ${isEs ? 'Solución Definitiva' : 'Definitive Solution'}: ${solucion || 'N/A'}`;
-        
-        // Register it as a note for the current step
+        const rcaText = this.buildFormattedRcaText();
+        if (!rcaText) return;
+
         const timestamp = new Date().toISOString().replace('T', ' ').substring(0, 19);
-        
-        let existingNoteIndex = this.notesLog.findIndex(n => n.tech === this.activeTech && n.step === this.currentStepKey);
+        const techKey = this.activeTech || 'noc_rca';
+        const stepKey = this.currentStepKey || `rca_${Date.now()}`;
+        const stepTitle = this.activeRcaStep ? (this.getLocalizedText(this.activeRcaStep, 'title') || stepKey) : 'Análisis RCA 5 Porqués';
+        const techName = (this.activeTech && this.data.KB[this.activeTech])
+            ? this.getLocalizedText(this.data.KB[this.activeTech], 'name')
+            : 'Incidente NOC';
+
+        let existingNoteIndex = this.notesLog.findIndex(n => n.tech === techKey && n.step === stepKey);
         if (existingNoteIndex !== -1) {
             this.notesLog[existingNoteIndex].note = rcaText;
             this.notesLog[existingNoteIndex].timestamp = timestamp;
         } else {
-            const stepTitle = this.getLocalizedText(this.activeRcaStep, 'title') || this.currentStepKey;
-            const techName = this.getLocalizedText(this.data.KB[this.activeTech], 'name') || this.activeTech;
             this.notesLog.push({
-                tech: this.activeTech,
+                tech: techKey,
                 tech_name: techName,
                 techName: techName,
-                step: this.currentStepKey,
+                step: stepKey,
                 title: `RCA — ${stepTitle}`,
                 note: rcaText,
                 timestamp: timestamp
             });
         }
-        
+
         this.saveSessionToStorage();
-        this.renderNotesSidebar();
+        this.renderSidebarNotes();
         this.toggleRcaModal(false);
-        this.renderCurrentStep();
+        if (this.activeView === 'flow' && this.activeTech) {
+            this.renderCurrentStep();
+        }
     }
     
     // ==========================================================================
@@ -1314,10 +1532,11 @@ class WebApp {
         if (cmdLower.includes('bgp')) {
             golden = golden.replace(/\bIdle\b/g, 'Established');
             golden = golden.replace(/\bActive\b/g, 'Established');
-            golden = golden.replace(/\bidle\b/g, 'established');
-            golden = golden.replace(/\bactive\b/g, 'established');
             golden = golden.replace(/\bIDLE\b/g, 'ESTABLISHED');
             golden = golden.replace(/\bACTIVE\b/g, 'ESTABLISHED');
+            golden = golden.replace(/BGP state = (Idle|Active|Connect|OpenSent|OpenConfirm)/gi, 'BGP state = Established, up for 12:34:56');
+            golden = golden.replace(/remote router ID 0\.0\.0\.0/g, 'remote router ID 10.0.0.2');
+            golden = golden.replace(/\bSYN_SENT\b/g, 'ESTAB');
             
             golden = golden.replace(/\b0\s+routes\b/g, '150 routes');
             golden = golden.replace(/\b0\s+prefixes\b/g, '150 prefixes');
@@ -1997,6 +2216,8 @@ class WebApp {
         if (!text) return '';
         let html = this.escapeHtml(text);
         
+        // Replace inline code `code`
+        html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
         // Replace bold **text**
         html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         // Replace bulleted points
@@ -2006,7 +2227,6 @@ class WebApp {
         
         // Wrap <li> inside <ul>
         if (html.includes('<li>')) {
-            // Basic wrapping logic
             html = html.replace(/(<li>.*<\/li>)/g, '<ul>$1</ul>');
         }
         
@@ -3387,8 +3607,18 @@ Active Alarms   : none detected
         if (cleanCmd.includes('debug ') || cleanCmd.includes('diagnose debug')) {
             return `${this.currentLang === 'es' ? 'Debugging activado. Monitoreando eventos de red...' : 'Debugging activated. Monitoring network events...'}\n[16:40:02.102] EVT: Matching criteria ok.\n[16:40:04.214] EVT: Process queue scheduling.\n[16:40:07.412] EVT: Diagnostic frame trace finished.`;
         }
-        if (cleanCmd.includes('show run') || cleanCmd.includes('show config') || cleanCmd.includes('/print')) {
-            return `! Configuration block extracted from active context\n!\nprotocols {\n    bgp {\n        local-as 65001;\n        group external-peers {\n            peer-as 65002;\n            neighbor ${this.sessionVariables['peer'] || '10.0.0.2'};\n        }\n    }\n}`;
+        if (cleanCmd.includes('show run') || cleanCmd.includes('show config') || cleanCmd.includes('display current') || cleanCmd.includes('/print')) {
+            const peer = this.sessionVariables['peer-ip'] || this.sessionVariables['peer'] || '10.0.0.2';
+            if (vendor === 'juniper') {
+                return `## Active JunOS Configuration\nprotocols {\n    bgp {\n        local-as 65001;\n        group external-peers {\n            peer-as 65002;\n            neighbor ${peer};\n        }\n    }\n}`;
+            }
+            if (vendor === 'huawei') {
+                return `# Active Huawei VRP Configuration\nbgp 65001\n peer ${peer} as-number 65002\n ipv4-family unicast\n  peer ${peer} enable`;
+            }
+            if (vendor === 'mikrotik') {
+                return `# Active MikroTik RouterOS v7 Configuration\n/routing bgp connection\nadd name=ebgp-peer remote.address=${peer} remote.as=65002 local.role=ebgp as=65001`;
+            }
+            return `! Active Cisco Running Configuration\nrouter bgp 65001\n bgp log-neighbor-changes\n neighbor ${peer} remote-as 65002\n address-family ipv4 unicast\n  neighbor ${peer} activate\n exit-address-family`;
         }
         
         return `Diagnostic executed successfully.\nStatus: Active/Operational\nNo active anomalies detected for this scope.`;
@@ -3498,17 +3728,26 @@ Active Alarms   : none detected
         } else if (typeof raw === 'object') {
             const result = [];
             const tiers = ["tier1", "tier2", "tier3", "arch"];
+            const tierLevels = {"tier1": 1, "tier2": 2, "tier3": 3, "arch": 4};
             for (const lvl of tiers) {
-                if (raw[lvl]) {
-                    const tier_num = {"tier1": 1, "tier2": 2, "tier3": 3, "arch": 1}[lvl];
-                    if (tier_num <= this.activeTier) {
-                        result.push(...raw[lvl]);
-                    }
+                if (raw[lvl] && tierLevels[lvl] <= this.activeTier) {
+                    result.push(...raw[lvl]);
                 }
             }
             cmds = result;
         }
-        return cmds;
+        // Deduplicate identical diagnostic commands across accumulated tiers (preserving config block delimiters)
+        const keepRepeats = new Set(['end', 'next', 'exit', 'commit', 'quit', 'return', '}']);
+        const seen = new Set();
+        return cmds.filter(cmd => {
+            const key = (cmd || '').trim();
+            if (!key || keepRepeats.has(key) || key.startsWith('#') || key.startsWith('!') || key.startsWith('edit ')) {
+                return true;
+            }
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
     }
 
     getStepCommands(step, vendor) {
@@ -4628,24 +4867,24 @@ Active Alarms   : none detected
         
         renderCard.innerHTML = `
             <div class="matrix-detail-item">
-                <h5><i data-lucide="cpu" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>\${labelProtocol}</h5>
-                <p class="matrix-code-like">\${data.protocol}</p>
+                <h5><i data-lucide="cpu" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>${labelProtocol}</h5>
+                <p class="matrix-code-like">${data.protocol}</p>
             </div>
             <div class="matrix-detail-item">
-                <h5><i data-lucide="link" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>\${labelEndpoint}</h5>
-                <p class="matrix-code-like" style="color:var(--text-accent);">\${data.path}</p>
+                <h5><i data-lucide="link" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>${labelEndpoint}</h5>
+                <p class="matrix-code-like" style="color:var(--text-accent);">${data.path}</p>
             </div>
             <div class="matrix-detail-item">
-                <h5><i data-lucide="list-checks" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>\${labelStrategy}</h5>
-                <p style="white-space: pre-line;">\${strategyText}</p>
+                <h5><i data-lucide="list-checks" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>${labelStrategy}</h5>
+                <p style="white-space: pre-line;">${strategyText}</p>
             </div>
             <div class="matrix-detail-item">
-                <h5><i data-lucide="shield-alert" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>\${labelAssertion}</h5>
-                <p style="color:#facc15;font-weight:500;">\${assertionText}</p>
+                <h5><i data-lucide="shield-alert" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>${labelAssertion}</h5>
+                <p style="color:#facc15;font-weight:500;">${assertionText}</p>
             </div>
             <div class="matrix-detail-item code-block-wrapper">
-                <h5><i data-lucide="code" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>\${labelExample}</h5>
-                <pre><code class="language-python">\${data.example}</code></pre>
+                <h5><i data-lucide="code" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>${labelExample}</h5>
+                <pre><code class="language-python">${data.example}</code></pre>
             </div>
         `;
         
@@ -6629,7 +6868,7 @@ curl -s -X GET "http://localhost:9996/v2/workmgr/workloads"
             solKeys.forEach((key, idx) => {
                 const vendorName = VENDORS_MAP[key] || key.toUpperCase();
                 const btn = document.createElement('button');
-                btn.className = `concept-tab-btn \${idx === 0 ? 'active' : ''}`;
+                btn.className = `concept-tab-btn ${idx === 0 ? 'active' : ''}`;
                 btn.style.padding = '6px 12px';
                 btn.style.fontSize = '0.85em';
                 btn.style.cursor = 'pointer';
@@ -6638,10 +6877,10 @@ curl -s -X GET "http://localhost:9996/v2/workmgr/workloads"
                 tabsList.appendChild(btn);
 
                 if (idx === 0) {
-                    const codeBlockText = report.solutions[key].map(c => `$ \${c}`).join("\n");
+                    const codeBlockText = report.solutions[key].map(c => `$ ${c}`).join("\n");
                     panelContent.innerHTML = `
-                        <pre style="background: rgba(15,23,42,0.6); padding:10px 15px; border-radius:6px; font-family:'Fira Code', monospace; color:#34d399; font-size:0.9em; margin:0; overflow-x:auto;"><code>\${codeBlockText}</code></pre>
-                        <button class="btn-copy" style="margin-top:10px; cursor:pointer;" onclick="navigator.clipboard.writeText(app.activeDiagReport.solutions['\${key}'].join('\\n')).then(() => alert('Comandos copiados al portapapeles!'))">
+                        <pre style="background: rgba(15,23,42,0.6); padding:10px 15px; border-radius:6px; font-family:'Fira Code', monospace; color:#34d399; font-size:0.9em; margin:0; overflow-x:auto;"><code>${this.escapeHtml(codeBlockText)}</code></pre>
+                        <button class="btn-copy" style="margin-top:10px; cursor:pointer;" onclick="navigator.clipboard.writeText(app.activeDiagReport.solutions['${key}'].join('\\n')).then(() => alert('Comandos copiados al portapapeles!'))">
                             <i data-lucide="copy" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>
                             <span>Copiar Comandos</span>
                         </button>
@@ -6649,7 +6888,7 @@ curl -s -X GET "http://localhost:9996/v2/workmgr/workloads"
                 }
             });
         } else {
-            panelContent.innerHTML = `<p style="opacity:0.7; font-size:0.9em; margin:0;">\${this.currentLang === 'es' ? 'No hay comandos de configuración preestablecidos para este problema.' : 'No configuration commands pre-established for this issue.'}</p>`;
+            panelContent.innerHTML = `<p style="opacity:0.7; font-size:0.9em; margin:0;">${this.currentLang === 'es' ? 'No hay comandos de configuración preestablecidos para este problema.' : 'No configuration commands pre-established for this issue.'}</p>`;
         }
 
         if (window.lucide) window.lucide.createIcons();
@@ -6664,10 +6903,10 @@ curl -s -X GET "http://localhost:9996/v2/workmgr/workloads"
         event.target.classList.add('active');
 
         const panelContent = document.getElementById('diag-sol-panel-content');
-        const codeBlockText = this.activeDiagReport.solutions[vendorKey].map(c => `$ \${c}`).join("\n");
+        const codeBlockText = this.activeDiagReport.solutions[vendorKey].map(c => `$ ${c}`).join("\n");
         panelContent.innerHTML = `
-            <pre style="background: rgba(15,23,42,0.6); padding:10px 15px; border-radius:6px; font-family:'Fira Code', monospace; color:#34d399; font-size:0.9em; margin:0; overflow-x:auto;"><code>\${codeBlockText}</code></pre>
-            <button class="btn-copy" style="margin-top:10px; cursor:pointer;" onclick="navigator.clipboard.writeText(app.activeDiagReport.solutions['\${vendorKey}'].join('\\n')).then(() => alert('Comandos copiados al portapapeles!'))">
+            <pre style="background: rgba(15,23,42,0.6); padding:10px 15px; border-radius:6px; font-family:'Fira Code', monospace; color:#34d399; font-size:0.9em; margin:0; overflow-x:auto;"><code>${this.escapeHtml(codeBlockText)}</code></pre>
+            <button class="btn-copy" style="margin-top:10px; cursor:pointer;" onclick="navigator.clipboard.writeText(app.activeDiagReport.solutions['${vendorKey}'].join('\\n')).then(() => alert('Comandos copiados al portapapeles!'))">
                 <i data-lucide="copy" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i>
                 <span>Copiar Comandos</span>
             </button>
@@ -6679,18 +6918,18 @@ curl -s -X GET "http://localhost:9996/v2/workmgr/workloads"
         if (!this.activeDiagReport) return;
         
         const report = this.activeDiagReport;
-        let noteText = `PROBLEMA DETECTADO: \${report.problem_title}\n` +
-                       `Tecnología: \${report.technology} | Severidad: \${report.severity}\n` +
-                       `RFC: \${report.rfc_reference}\n` +
-                       `Causa Raíz: \${report.architectural_cause}\n` +
-                       `Criterio de Aceptación: \${report.acceptance_criteria}`;
+        let noteText = `PROBLEMA DETECTADO: ${report.problem_title}\n` +
+                       `Tecnología: ${report.technology} | Severidad: ${report.severity}\n` +
+                       `RFC: ${report.rfc_reference}\n` +
+                       `Causa Raíz: ${report.architectural_cause}\n` +
+                       `Criterio de Aceptación: ${report.acceptance_criteria}`;
         
         if (report.solutions) {
             noteText += `\nComandos de reparación sugeridos:`;
             Object.keys(report.solutions).forEach(vk => {
-                noteText += `\n  - \${vk.toUpperCase()}:`;
+                noteText += `\n  - ${vk.toUpperCase()}:`;
                 report.solutions[vk].forEach(c => {
-                    noteText += `\n    $ \${c}`;
+                    noteText += `\n    $ ${c}`;
                 });
             });
         }
@@ -6707,7 +6946,7 @@ curl -s -X GET "http://localhost:9996/v2/workmgr/workloads"
             techKey: 'diagnostico_magico',
             techName: this.currentLang === 'es' ? 'Analizador Inteligente' : 'Intelligent Analyzer',
             stepKey: 'diagnostico_magico',
-            stepTitle: this.currentLang === 'es' ? `Diagnóstico: \${report.problem_title}` : `Diagnosis: \${report.problem_title}`,
+            stepTitle: this.currentLang === 'es' ? `Diagnóstico: ${report.problem_title}` : `Diagnosis: ${report.problem_title}`,
             note: noteText,
             timestamp: timestamp
         });
@@ -6834,10 +7073,12 @@ const uiTranslations = {
         welcomeDesc: "Plataforma interactiva para ingenieros Tier 3 y Arquitectos de Redes. Diseñada para guiar paso a paso el diagnóstico de fallas y despliegues complejos en MPLS, BGP, EVPN, VXLAN y NAT en múltiples vendors sin ejecutar comandos directamente en los equipos.",
         btnSearchStart: "Iniciar Búsqueda Global",
         btnViewSims: "Ver Simulaciones OSI",
-        statsVendors: "5+ Vendors Clave",
-        statsVendorsDesc: "Juniper JunOS, Cisco IOS-XE/XR, Fortinet, MikroTik, ADTRAN, Huawei/ZTE.",
-        statsTechs: "30+ Tecnologías",
-        statsTechsDesc: "Soporte completo desde capas de transporte MPLS hasta direccionamiento BGP y NAT.",
+        statsVendors: "21 Vendors Soportados",
+        statsVendorsDesc: "Juniper JunOS, Cisco IOS-XE/XR, Arista EOS, Huawei VRP, MikroTik v7, Fortinet, Sophos, Datacom, ADTRAN y más.",
+        statsTechs: "43 Guías TS · 36 Config",
+        statsTechsDesc: "Organizadas por dominio operativo: NOC, Routing, MPLS/VPN, Capa 2, GPON, Seguridad y Captura.",
+        lblSimTitle: "Simulador Interactivo por Capas OSI",
+        lblSimDesc: "Visualiza paso a paso cómo se encapsulan y procesan paquetes reales en escenarios de falla y operación normal.",
         statsCmds: "Comandos Dinámicos",
         statsCmdsDesc: "Copia y pega comandos reales introduciendo variables directas en el navegador.",
         accessQuickTitle: "Acceso Rápido a Tecnologías Comunes",
@@ -6940,10 +7181,12 @@ const uiTranslations = {
         welcomeDesc: "Interactive platform for Tier 3 engineers and Network Architects. Designed to guide step-by-step troubleshooting and complex deployment of MPLS, BGP, EVPN, VXLAN, and NAT across multiple vendors without running commands directly on live devices.",
         btnSearchStart: "Start Global Search",
         btnViewSims: "View OSI Simulations",
-        statsVendors: "5+ Key Vendors",
-        statsVendorsDesc: "Juniper JunOS, Cisco IOS-XE/XR, Fortinet, MikroTik, ADTRAN, Huawei/ZTE.",
-        statsTechs: "30+ Technologies",
-        statsTechsDesc: "Full support from MPLS transport layers to BGP routing and NAT.",
+        statsVendors: "21 Supported Vendors",
+        statsVendorsDesc: "Juniper JunOS, Cisco IOS-XE/XR, Arista EOS, Huawei VRP, MikroTik v7, Fortinet, Sophos, Datacom, ADTRAN & more.",
+        statsTechs: "43 TS Guides · 36 Config",
+        statsTechsDesc: "Organized by operational domain: NOC, Routing, MPLS/VPN, Layer 2, GPON, Security & Packet Capture.",
+        lblSimTitle: "Interactive OSI Layer Simulator",
+        lblSimDesc: "Step through real-world packet encapsulation and forwarding across failing and healthy network scenarios.",
         statsCmds: "Dynamic Commands",
         statsCmdsDesc: "Copy and paste real-world commands by entering variables directly in the browser.",
         accessQuickTitle: "Quick Access to Common Technologies",
